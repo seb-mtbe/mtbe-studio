@@ -2,6 +2,7 @@
 """Relève chaque jour les statistiques et les commentaires Instagram / Facebook (API officielle Meta).
 Chaque appel est isolé : une erreur est notée dans le journal, sans bloquer le reste."""
 import json, os, sys, time, urllib.parse, urllib.request
+from meta import decouvrir
 API = "https://graph.facebook.com/v25.0"
 today = time.strftime("%Y-%m-%d")
 S = json.load(open("stats.json", encoding="utf-8"))
@@ -20,9 +21,10 @@ def point(net, val):
     if val is not None and (not pts or pts[-1]["date"] != today):
         pts.append({"date": today, "valeur": val})
 
-tok, ig = os.environ.get("META_ACCESS_TOKEN"), os.environ.get("IG_USER_ID")
-page, ptok = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
-if not (tok and ig):
+tok = os.environ.get("META_ACCESS_TOKEN")
+if tok:
+    page, ptok, ig = decouvrir()
+if not tok:
     print("Clé Meta absente : rien à relever (normal avant la configuration)."); sys.exit(0)
 
 a = get(ig, fields="followers_count", access_token=tok)

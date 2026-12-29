@@ -2,6 +2,7 @@
 """Publie une vidéo de data.json sur Instagram (Reel) ou Facebook (vidéo de Page).
 Usage : publier.py ID-RESEAU (ex. v1-instagram). DRY_RUN=1 : essai à blanc."""
 import json, os, sys, time, urllib.parse, urllib.request
+from meta import decouvrir
 API = "https://graph.facebook.com/v25.0"
 SITE = "https://seb-mtbe.github.io/mtbe-studio/"
 
@@ -29,7 +30,7 @@ def main():
     print(f"[{'ESSAI' if dry else 'RÉEL'}] {net} · {url}\n{cap}")
     if dry: return
     if net == "instagram":
-        tok, ig = os.environ["META_ACCESS_TOKEN"], os.environ["IG_USER_ID"]
+        tok = os.environ["META_ACCESS_TOKEN"]; _, _, ig = decouvrir()
         c = post(f"{ig}/media", {"media_type": "REELS", "video_url": url, "caption": cap, "access_token": tok})["id"]
         for _ in range(60):
             st = get(c, {"fields": "status_code", "access_token": tok})["status_code"]
@@ -39,7 +40,7 @@ def main():
         else: sys.exit("délai dépassé")
         print("publié :", post(f"{ig}/media_publish", {"creation_id": c, "access_token": tok}))
     elif net == "facebook":
-        page, tok = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+        page, tok, _ = decouvrir()
         print("publié :", post(f"{page}/videos", {"file_url": url, "description": cap, "access_token": tok}))
     else:
         sys.exit("TikTok se publie à la main")
