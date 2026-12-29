@@ -27,3 +27,8 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:10px 12p
 .ev{font-size:10px;line-height:1;padding:4px 5px;border-radius:5px;background:var(--br);color:#111}.ev.ok{background:var(--ok)}.ev.ext{background:#fff;color:#111}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:#0c0f11;border-top:2px solid var(--br);padding:12px 16px 24px;z-index:10;border-radius:18px 18px 0 0}
 .sheet .x{float:right;padding:6px 12px}
+
+.big{font-size:34px;font-weight:800;color:var(--br)}.big small{font-size:13px;color:var(--mu);font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}th{color:var(--mu);text-align:left;font-weight:500}td,th{padding:6px 4px;border-top:1px solid #262c31}td small{color:var(--mu)}
+details{margin-top:10px}summary{color:var(--br);font-weight:600}
+nav button{font-size:14px;padding:12px 4px}
