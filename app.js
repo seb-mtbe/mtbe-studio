@@ -88,5 +88,8 @@ function render(){$('#pause').hidden=!D.pause;const el=$('#vue');
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));}
 async function togglePause(){D.pause=!D.pause;await save();}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0);});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!document.activeElement?.matches?.('input,textarea')){rl=true;location.reload();}});
+ navigator.serviceWorker.register('sw.js').then(r=>{const maj=()=>r.update().catch(()=>{});setInterval(maj,300000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){maj();if(!sel&&tab!=='reglages')load();}});}).catch(()=>{});}
 load();
