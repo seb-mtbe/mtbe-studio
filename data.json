@@ -57,5 +57,41 @@
    "statut": "à valider",
    "note": ""
   }
- ]
+ ],
+ "externes": [
+  {
+   "date": "2026-12-29",
+   "heure": "19:00",
+   "titre": "« Quel est le sentier… » (Metricool)"
+  },
+  {
+   "date": "2026-12-31",
+   "heure": "12:30",
+   "titre": "« Ton VTT te tape dans… » (Metricool)"
+  },
+  {
+   "date": "2027-01-02",
+   "heure": "12:30",
+   "titre": "« Quelle est la dernière… » (Metricool)"
+  },
+  {
+   "date": "2027-01-04",
+   "heure": "18:30",
+   "titre": "« C'est quoi TON… » (Metricool)"
+  },
+  {
+   "date": "2027-01-06",
+   "heure": "18:30",
+   "titre": "« Le VTT, c'est… » (Metricool)"
+  },
+  {
+   "date": "2027-01-08",
+   "heure": "19:00",
+   "titre": "« Vététistes, j'ai besoin… » (Metricool)"
+  }
+ ],
+ "affluence": {
+  "source": "estimation générale",
+  "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
+ }
 }

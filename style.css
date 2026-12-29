@@ -17,3 +17,13 @@ textarea,input{width:100%;font:inherit;background:#0e1114;color:var(--tx);border
 .badge.v{background:var(--ok);color:#06210f}.badge.m{background:var(--ko);color:#fff}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0c0f11;border-top:1px solid #262c31}nav button{flex:1}
 .note{color:var(--mu);font-size:13px}a{color:var(--br)}
+
+.wkbar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}.wkbar button{width:44px}
+.grid{display:grid;grid-template-columns:30px repeat(7,1fr);gap:2px;font-size:11px}
+.gh{text-align:center;color:var(--mu);padding:2px 0}.gh small{display:block;font-size:13px;color:var(--tx)}.gh.today small{color:var(--br);font-weight:800}
+.hr{color:var(--mu);text-align:right;padding-right:3px;line-height:36px}
+.cell{position:relative;height:36px;border-radius:5px;display:flex;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.cell i{position:absolute;top:1px;left:2px;font-size:8px;color:#cfe0ff;opacity:.6;font-style:italic}
+.ev{font-size:10px;line-height:1;padding:4px 5px;border-radius:5px;background:var(--br);color:#111}.ev.ok{background:var(--ok)}.ev.ext{background:#fff;color:#111}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:#0c0f11;border-top:2px solid var(--br);padding:12px 16px 24px;z-index:10;border-radius:18px 18px 0 0}
+.sheet .x{float:right;padding:6px 12px}

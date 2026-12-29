@@ -27,9 +27,34 @@ function card(v,full){return `<section class="card"><h3>${v.titre}${badge(v.stat
 ${full?['instagram','facebook','tiktok'].map(n=>`<div class="leg"><b>${n[0].toUpperCase()+n.slice(1)}</b>\n${v.legendes[n]}</div><div class="row"><button onclick="copier('${v.id}','${n}')">Copier</button>${n==='tiktok'?'<a href="https://www.tiktok.com/creator-center/upload" target="_blank" style="text-decoration:none"><button style="width:100%" class="pri">Ouvrir TikTok</button></a>':`<button class="pri" onclick="publier('${v.id}','${n}')">Publier</button>`}</div>`).join(''):''}
 <div class="row"><button class="ok" onclick="setS('${v.id}','validé')">OK</button><button class="ko" onclick="note('${v.id}')">À modifier</button></div>
 <textarea id="n-${v.id}" rows="2" placeholder="Ce qu'il faut changer…">${v.note||''}</textarea></section>`;}
+
+let wk=null,sel=null;
+const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],H0=8,H1=23;
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function lundi(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+function aff(dow,h){const b={8:35,9:45,10:55,11:70,12:90,13:80,14:60,15:55,16:60,17:70,18:85,19:95,20:90,21:70,22:45,23:25}[h];let v=b;if(dow>=5){if(h>=10&&h<=12)v=Math.max(v,85);if(h>=18)v=v-8;}return Math.max(5,Math.min(100,v));}
+function calHTML(){
+ if(!wk){const fut=D.videos.map(v=>new Date(v.date)).filter(x=>x>=new Date(Date.now()-864e5)).sort((a,b)=>a-b)[0];wk=lundi(fut||new Date());}
+ const days=[...Array(7)].map((_,i)=>{const x=new Date(wk);x.setDate(x.getDate()+i);return x;});
+ const ev={};const add=(date,h,o)=>{const k=date+'|'+parseInt(h);(ev[k]=ev[k]||[]).push(o);};
+ D.videos.forEach(v=>add(v.date,v.heure,{t:'v',v}));(D.externes||[]).forEach(e=>add(e.date,e.heure,{t:'x',e}));
+ const fmt=x=>x.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+ let h=`<div class="wkbar"><button onclick="wk.setDate(wk.getDate()-7);render()">‹</button><b>${fmt(days[0])} – ${fmt(days[6])} ${days[6].getFullYear()}</b><button onclick="wk.setDate(wk.getDate()+7);render()">›</button></div>
+ <div class="grid"><div class="gh"></div>${days.map((x,i)=>`<div class="gh ${iso(x)===iso(new Date())?'today':''}">${JOURS[i]}<small>${x.getDate()}</small></div>`).join('')}`;
+ for(let hr=H0;hr<=H1;hr++){h+=`<div class="hr">${hr}h</div>`;
+  days.forEach((x,i)=>{const p=aff(i,hr),k=iso(x)+'|'+hr,items=ev[k]||[];
+   h+=`<div class="cell" style="background:rgba(80,140,255,${(p/100*0.55).toFixed(2)})" onclick="slot('${iso(x)}',${hr})"><i>${p}%</i>${items.map(o=>o.t==='v'?`<b class="ev ${o.v.statut==='validé'?'ok':''}" onclick="event.stopPropagation();voir('${o.v.id}')">▶</b>`:`<b class="ev ext" title="${o.e.titre}" onclick="event.stopPropagation();toast('${o.e.titre.replace(/'/g,"’")} · ${o.e.heure}')">M</b>`).join('')}</div>`;});}
+ h+=`</div><p class="note">Zones bleues : affluence estimée (${D.affluence?D.affluence.source:'estimation'}). ${D.affluence?D.affluence.note:''}<br>▶ vidéo MTBE Studio · M déjà programmé dans Metricool. Touche une case pour y placer une vidéo.</p>`;
+ if(sel)h+=sheet();return h;}
+function voir(id){sel={mode:'voir',id};render();}
+function slot(date,hr){sel={mode:'place',date,hr};render();}
+function fermer(){sel=null;render();}
+function placer(id){const v=D.videos.find(x=>x.id===id);v.date=sel.date;v.heure=String(sel.hr).padStart(2,'0')+':30';sel=null;save();}
+function sheet(){if(sel.mode==='voir'){const v=D.videos.find(x=>x.id===sel.id);return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button>${card(v,false)}</div>`;}
+ const l=D.videos.filter(v=>v.statut!=='publié');return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button><h3>${new Date(sel.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${sel.hr} h</h3><p class="note">Quelle vidéo placer ici (à ${sel.hr} h 30) ?</p>${l.map(v=>`<button class="pri" style="width:100%;margin:4px 0" onclick="placer('${v.id}')">${v.titre}</button>`).join('')}</div>`;}
 function render(){$('#pause').hidden=!D.pause;const el=$('#vue');
  if(tab==='valider'){const l=D.videos.filter(v=>v.statut!=='publié');el.innerHTML=l.length?l.map(v=>card(v,true)).join(''):'<p class="note">Rien à valider pour le moment.</p>';}
- else if(tab==='calendrier'){el.innerHTML=D.videos.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(v=>`<section class="card"><h3>${v.titre}</h3><div class="meta">${fdate(v)} ${badge(v.statut)}</div></section>`).join('')+'<p class="note">Les 5 vidéos du 30/12 au 08/01 sont déjà programmées dans Metricool.</p>';}
+ else if(tab==='calendrier'){el.innerHTML=calHTML();}
  else{const c=cfg();el.innerHTML=`<section class="card"><h3>Réglages</h3>
 <label class="note">Dépôt GitHub</label><input id="r" value="${c.repo}">
 <label class="note">Jeton GitHub (reste sur ce téléphone, jamais envoyé ailleurs)</label><input id="t" type="password" value="${c.tok}" placeholder="github_pat_…">
