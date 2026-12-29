@@ -1,0 +1,32 @@
+name: Publier
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "vidéo-réseau, ex. v1-instagram"
+        required: true
+      essai_a_blanc:
+        description: "Essai à blanc (rien n'est envoyé)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: publication
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publier
+        env:
+          DRY_RUN: ${{ inputs.essai_a_blanc && '1' || '0' }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 publier.py "${{ inputs.id }}"
+      - name: Enregistrer le journal
+        if: ${{ !inputs.essai_a_blanc }}
+        run: |
+          git config user.name "MTBE Studio"; git config user.email "noreply@users.noreply.github.com"
+          git add data.json; git diff --cached --quiet || (git commit -m "Journal de publication ${{ inputs.id }}" && git push)

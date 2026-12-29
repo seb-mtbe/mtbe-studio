@@ -1,0 +1,61 @@
+{
+ "pause": false,
+ "videos": [
+  {
+   "id": "v1",
+   "titre": "Ta suspension, réglée pas à pas",
+   "date": "2027-01-11",
+   "heure": "18:30",
+   "video": "videos/suspension-pas-a-pas.mp4",
+   "legendes": {
+    "instagram": "Régler sa suspension, c'est simple quand on part des bonnes valeurs. Dans MTB Explorer, retrouve le réglage de base du fabricant selon ton poids, les molettes expliquées et la mesure du SAG. Maîtrise ton terrain. Bêta : 50 testeurs Android et 50 testeurs iPhone. Candidature : lien en bio, ou tape https://tally.so/r/yXDGL0 Captures de l'application (données de démonstration). #MTBExplorer #VTT #SuspensionVTT #MTBFrance #BetaTeam",
+    "facebook": "Régler sa suspension, c'est simple quand on part des bonnes valeurs. MTB Explorer te donne le réglage de base du fabricant selon ton poids, les molettes expliquées et la mesure du SAG. Bêta ouverte à 50 testeurs Android et 50 testeurs iPhone. Candidature : https://tally.so/r/yXDGL0 Captures de l'application (données de démonstration).",
+    "tiktok": "Régler sa suspension pas à pas : valeurs du fabricant, molettes, SAG. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #SuspensionVTT #MTBFrance #BetaTest"
+   },
+   "statut": "à valider",
+   "note": ""
+  },
+  {
+   "id": "v2",
+   "titre": "Trouve ton prochain sentier (carte 3D)",
+   "date": "2027-01-13",
+   "heure": "18:30",
+   "video": "videos/carte-3d-prochain-sentier.mp4",
+   "legendes": {
+    "instagram": "Trouve ton prochain sentier. La carte 3D de MTB Explorer montre le relief, les sentiers, les bike parks et les pumptracks de ton coin. Maîtrise ton terrain. Bêta : 50 testeurs Android et 50 testeurs iPhone. Candidature : lien en bio, ou tape https://tally.so/r/yXDGL0 Captures de l'application. #MTBExplorer #VTT #MTBFrance #Carte3D #BetaTeam",
+    "facebook": "Trouve ton prochain sentier avec la carte 3D de MTB Explorer : relief, sentiers, bike parks et pumptracks. Bêta ouverte à 50 testeurs Android et 50 testeurs iPhone. Candidature : https://tally.so/r/yXDGL0",
+    "tiktok": "Trouve ton prochain sentier sur la carte 3D. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #MTBFrance #Carte3D #BetaTest"
+   },
+   "statut": "à valider",
+   "note": ""
+  },
+  {
+   "id": "v3",
+   "titre": "Une course ce week-end ? Prépare-la en équipe",
+   "date": "2027-01-15",
+   "heure": "18:30",
+   "video": "videos/equipe-prepare-ton-week-end.mp4",
+   "legendes": {
+    "instagram": "Une course ce week-end ? Prépare-la en équipe avec MTB Explorer : calendrier de la team, to-do, billets, logement, budget, puis Trackwall et chronos pour maîtriser tes pistes. Maîtrise ton terrain. Bêta : 50 testeurs Android et 50 testeurs iPhone. Candidature : lien en bio, ou tape https://tally.so/r/yXDGL0 Captures de l'application (données de démonstration). #MTBExplorer #VTT #Enduro #MTBFrance #BetaTeam",
+    "facebook": "Une course ce week-end ? Dans l'onglet Équipe de MTB Explorer : calendrier de la team, préparation de l'événement (billets, logement, budget), Trackwall, chronos et essais GPS. Bêta ouverte à 50 testeurs Android et 50 testeurs iPhone : https://tally.so/r/yXDGL0",
+    "tiktok": "Une course ce week-end ? Prépare-la en équipe : calendrier, budget, Trackwall, chronos. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #Enduro #MTBFrance #BetaTest"
+   },
+   "statut": "à valider",
+   "note": ""
+  },
+  {
+   "id": "v4",
+   "titre": "Prêt à rouler ? Tout est au même endroit",
+   "date": "2027-01-18",
+   "heure": "18:30",
+   "video": "videos/rouler-avant-de-partir.mp4",
+   "legendes": {
+    "instagram": "Prêt à rouler ? Dans l'onglet Rouler de MTB Explorer : choisis ton vélo, affiche la carte, les chiffres ou l'écran noir, suis un itinéraire, et dépanne-toi au bord du sentier, même sans réseau. Maîtrise ton terrain. Bêta : 50 testeurs Android et 50 testeurs iPhone. Candidature : lien en bio, ou tape https://tally.so/r/yXDGL0 Captures de l'application. #MTBExplorer #VTT #MTBLife #MTBFrance #BetaTeam",
+    "facebook": "Prêt à rouler ? L'onglet Rouler de MTB Explorer réunit le choix du vélo, la carte ou les chiffres pendant la sortie, les itinéraires et le dépannage au bord du sentier (crevaison, chaîne, freins), sans réseau. Bêta ouverte à 50 testeurs Android et 50 testeurs iPhone : https://tally.so/r/yXDGL0",
+    "tiktok": "Prêt à rouler ? Vélo, carte, chiffres, itinéraire, dépannage sans réseau : tout est dans l'onglet Rouler. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #MTBFrance #BetaTest"
+   },
+   "statut": "à valider",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{"image":"26-12-ui-rouler2.png","out":"/mnt/project-files/mtb-explorer/videos/rouler-avant-de-partir.mp4",
+"hook":["Prêt à rouler ?","Tout est au même endroit.","Onglet Rouler"],
+"scenes":[
+{"end":7,"title":["Choisis","ton vélo."],"sub":"Ton VTT et ta discipline, en deux touches.","from":560,"to":560},
+{"end":12,"title":["Ce que tu veux","voir en roulant."],"sub":"Carte, chiffres ou écran noir.","from":560,"to":700},
+{"end":17,"title":["Suis un","itinéraire."],"sub":"Ou démarre une sortie libre.","from":700,"to":900},
+{"end":22,"title":["Dépannage","au bord du sentier."],"sub":"Crevaison, chaîne, patte, freins : sans réseau.","from":900,"to":1100}]}
