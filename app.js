@@ -47,10 +47,11 @@ function calHTML(){
    h+=`<div class="cell" style="background:rgba(80,140,255,${(p/100*0.55).toFixed(2)})" onclick="slot('${iso(x)}',${hr})"><i>${p}%</i>${items.map(o=>o.t==='v'?`<b class="ev ${o.v.statut==='validé'?'ok':''}" onclick="event.stopPropagation();voir('${o.v.id}')">▶</b>`:`<b class="ev ext" title="${o.e.titre}" onclick="event.stopPropagation();toast('${o.e.titre.replace(/'/g,"’")} · ${o.e.heure}')">M</b>`).join('')}</div>`;});}
  h+=`</div><p class="note">Zones bleues : affluence estimée (${D.affluence?D.affluence.source:'estimation'}). ${D.affluence?D.affluence.note:''}<br>▶ vidéo MTBE Studio · M déjà programmé dans Metricool. Touche une case pour y placer une vidéo.</p>`;
  if(sel)h+=sheet();return h;}
-function voir(id){sel={mode:'voir',id};render();}
-function slot(date,hr){sel={mode:'place',date,hr};render();}
-function fermer(){sel=null;render();}
-function placer(id){const v=D.videos.find(x=>x.id===id);v.date=sel.date;v.heure=String(sel.hr).padStart(2,'0')+':30';sel=null;save();}
+function nav(){history.pushState({tab,sel},'');}
+function voir(id){sel={mode:'voir',id};nav();render();}
+function slot(date,hr){sel={mode:'place',date,hr};nav();render();}
+function fermer(){if(history.state&&history.state.sel)history.back();else{sel=null;render();}}
+function placer(id){const v=D.videos.find(x=>x.id===id);v.date=sel.date;v.heure=String(sel.hr).padStart(2,'0')+':30';sel=null;save();if(history.state&&history.state.sel)history.back();}
 function sheet(){if(sel.mode==='voir'){const v=D.videos.find(x=>x.id===sel.id);return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button>${card(v,false)}</div>`;}
  const l=D.videos.filter(v=>v.statut!=='publié');return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button><h3>${new Date(sel.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${sel.hr} h</h3><p class="note">Quelle vidéo placer ici (à ${sel.hr} h 30) ?</p>${l.map(v=>`<button class="pri" style="width:100%;margin:4px 0" onclick="placer('${v.id}')">${v.titre}</button>`).join('')}</div>`;}
 
@@ -87,7 +88,9 @@ function render(){$('#pause').hidden=!D.pause;const el=$('#vue');
 <div class="row"><button class="${D.pause?'ok':'ko'}" onclick="togglePause()">${D.pause?'Réactiver':'Suspendre tout'}</button></div></section>`;}
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));}
 async function togglePause(){D.pause=!D.pause;await save();}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0);});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(tab===b.dataset.t&&!sel)return;sel=null;tab=b.dataset.t;if(tab!=='valider')nav();else if(history.state&&history.state.tab!=='valider')history.pushState({tab,sel:null},'');render();scrollTo(0,0);});
+history.replaceState({tab:'valider',sel:null},'');
+addEventListener('popstate',e=>{const s=e.state||{tab:'valider',sel:null};tab=s.tab||'valider';sel=s.sel||null;render();scrollTo(0,0);});
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!document.activeElement?.matches?.('input,textarea')){rl=true;location.reload();}});
  navigator.serviceWorker.register('sw.js').then(r=>{const maj=()=>r.update().catch(()=>{});setInterval(maj,300000);
