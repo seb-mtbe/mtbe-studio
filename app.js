@@ -75,15 +75,16 @@ async function addTik(){const today=new Date().toISOString().slice(0,10),r=ST.re
  if(ab)r.abonnes=r.abonnes.filter(x=>x.date!==today).concat([{date:today,valeur:+ab}]);
  if($('#tk-t').value||$('#tk-v').value)r.videos.push({id:'t'+Date.now(),titre:$('#tk-t').value,date:today,vues:+$('#tk-v').value||null,duree_moy_s:+$('#tk-d').value||null});
  try{const f=await gh('/contents/stats.json');await gh('/contents/stats.json',{method:'PUT',body:JSON.stringify({message:'Relevé TikTok',sha:f.sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(ST,null,1))))})});toast('Enregistré');}catch(e){toast('Non enregistré en ligne : '+e.message);}render();}
-function render(){$('#pause').hidden=!D.pause;const el=$('#vue');
+function render(){document.body.dataset.tab=tab;$('#pause').hidden=!D.pause;const el=$('#vue');
  if(tab==='valider'){const l=D.videos.filter(v=>v.statut!=='publié');el.innerHTML=l.length?l.map(v=>card(v,true)).join(''):'<p class="note">Rien à valider pour le moment.</p>';}
+ else if(tab==='tchat'){tchatVue(el);}
  else if(tab==='stats'){el.innerHTML=statsHTML();}
  else if(tab==='calendrier'){el.innerHTML=calHTML();}
  else{const c=cfg();el.innerHTML=`<section class="card"><h3>Réglages</h3>
 <label class="note">Dépôt GitHub</label><input id="r" value="${c.repo}">
 <label class="note">Jeton GitHub (reste sur ce téléphone, jamais envoyé ailleurs)</label><input id="t" type="password" value="${c.tok}" placeholder="github_pat_…">
-<div class="row"><button class="pri" onclick="LS.setItem('repo',$('#r').value.trim());LS.setItem('tok',$('#t').value.trim());load();toast('Enregistré')">Enregistrer</button></div>
-<p class="note">Sans jeton, l'appli sert à regarder, valider et copier les légendes.</p></section>
+<div class="row"><button class="pri" onclick="LS.setItem('repo',$('#r').value.trim());LS.setItem('tok',$('#t').value.trim());load();chargerTchat();toast('Enregistré')">Enregistrer</button></div>
+<p class="note">Sans jeton, l'appli sert à regarder, valider et copier les légendes. Le tchat a besoin du jeton : <a href="${JETON_URL}" target="_blank" rel="noopener">le créer</a>.</p></section>
 <section class="card"><h3>Tout suspendre</h3><p class="note">Bloque toute publication tant que c'est activé.</p>
 <div class="row"><button class="${D.pause?'ok':'ko'}" onclick="togglePause()">${D.pause?'Réactiver':'Suspendre tout'}</button></div></section>`;}
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));}
@@ -92,7 +93,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(tab===b.dat
 history.replaceState({tab:'valider',sel:null},'');
 addEventListener('popstate',e=>{const s=e.state||{tab:'valider',sel:null};tab=s.tab||'valider';sel=s.sel||null;render();scrollTo(0,0);});
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!document.activeElement?.matches?.('input,textarea')){rl=true;location.reload();}});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!tchatOccupe()&&!document.activeElement?.matches?.('input,textarea')){rl=true;location.reload();}});
  navigator.serviceWorker.register('sw.js').then(r=>{const maj=()=>r.update().catch(()=>{});setInterval(maj,300000);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){maj();if(!sel&&tab!=='reglages')load();}});}).catch(()=>{});}
-load();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){maj();if(!sel&&tab!=='reglages'&&tab!=='tchat')load();}});}).catch(()=>{});}
+load();chargerTchat();
