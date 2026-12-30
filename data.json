@@ -20,14 +20,16 @@
    "titre": "Trouve ton prochain sentier (carte 3D)",
    "date": "2027-01-13",
    "heure": "18:30",
-   "video": "videos/carte-3d-prochain-sentier.mp4",
+   "video": "videos/v2-2.mp4",
+   "format": "video",
+   "version": 2,
    "legendes": {
-    "instagram": "Trouve ton prochain sentier. La carte 3D de MTB Explorer montre le relief, les sentiers, les bike parks et les pumptracks de ton coin. Maîtrise ton terrain. Bêta : 50 testeurs Android et 50 testeurs iPhone. Candidature : lien en bio, ou tape https://tally.so/r/yXDGL0 Captures de l'application. #MTBExplorer #VTT #MTBFrance #Carte3D #BetaTeam",
-    "facebook": "Trouve ton prochain sentier avec la carte 3D de MTB Explorer : relief, sentiers, bike parks et pumptracks. Bêta ouverte à 50 testeurs Android et 50 testeurs iPhone. Candidature : https://tally.so/r/yXDGL0",
-    "tiktok": "Trouve ton prochain sentier sur la carte 3D. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #MTBFrance #Carte3D #BetaTest"
+    "instagram": "Trouve ton prochain sentier. Dans MTB Explorer, zoome sur la carte : les sentiers se colorent par niveau. Choisis ta discipline, ton niveau et la distance, l'appli te crée des boucles prêtes à rouler depuis ta position. Maîtrise ton terrain. Bêta : 50 testeurs Android et 50 testeurs iPhone. Candidature : lien en bio, ou tape https://tally.so/r/yXDGL0 Captures réelles de l'application. #MTBExplorer #VTT #MTBFrance #Carte3D #BetaTeam",
+    "facebook": "Trouve ton prochain sentier avec MTB Explorer : zoome sur la carte, les sentiers se colorent par niveau, et l'appli te crée des boucles prêtes à rouler depuis ta position. Bêta ouverte à 50 testeurs Android et 50 testeurs iPhone. Candidature : https://tally.so/r/yXDGL0 Captures réelles de l'application.",
+    "tiktok": "Trouve ton prochain sentier : sentiers colorés par niveau, boucles prêtes à rouler. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #MTBFrance #Carte3D #BetaTest"
    },
-   "statut": "à modifier",
-   "note": "Je pense qu'il manque un zoom ou l on voie les santier de couleur ou alors le fait que l applis crée les 7 itinaire \n"
+   "statut": "à valider",
+   "note": ""
   },
   {
    "id": "v3",
