@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Relève chaque jour les statistiques et les commentaires Instagram / Facebook (API officielle Meta).
 Chaque appel est isolé : une erreur est notée dans le journal, sans bloquer le reste."""
-import json, os, sys, time, urllib.parse, urllib.request
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from meta import decouvrir
 API = "https://graph.facebook.com/v25.0"
 today = time.strftime("%Y-%m-%d")
@@ -13,6 +13,10 @@ def get(path, **p):
     try:
         with urllib.request.urlopen(f"{API}/{path}?{urllib.parse.urlencode(p)}", timeout=60) as r:
             return json.load(r)
+    except urllib.error.HTTPError as e:
+        try: msg = json.load(e).get("error", {}).get("message", "")[:160]
+        except Exception: msg = ""
+        log.append(f"{path.split('/')[-1][:12]} {p.get('metric', '')} : HTTP {e.code} {msg}"); return None
     except Exception as e:
         log.append(f"{path.split('/')[-1][:12]} : {e}"); return None
 
