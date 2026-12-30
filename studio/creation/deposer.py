@@ -17,6 +17,7 @@ rel = neuf.get("image") or neuf["video"]; fichier = open(rel, "rb").read()
 if neuf["statut"] != "à valider" or neuf.get("publie"): sys.exit("ERREUR : seul un rendu « à valider » peut être déposé.")
 msg, corps = open(msg, encoding="utf-8").read(), open(corps, encoding="utf-8").read()
 for essai in range(4):
+    lance("git", "remote", "prune", "origin")  # la branche est supprimée en ligne après chaque fusion
     lance("git", "fetch", "-q", "origin", "main"); lance("git", "checkout", "-q", "-f", "-B", branche, "origin/main")
     d = json.load(open("data.json", encoding="utf-8")); i = next((k for k, v in enumerate(d["videos"]) if v["id"] == ident), None)
     if i is None: d["videos"].append(neuf)
