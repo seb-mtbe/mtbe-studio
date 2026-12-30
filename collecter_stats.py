@@ -55,9 +55,14 @@ if page and ptok:
         v = {"id": x["id"], "titre": (x.get("description") or "")[:60], "date": x["created_time"][:10],
              "likes": x.get("likes", {}).get("summary", {}).get("total_count"),
              "commentaires": x.get("comments", {}).get("summary", {}).get("total_count")}
-        ins = get(f"{x['id']}/video_insights", metric="total_video_views,total_video_avg_time_watched", access_token=ptok)
-        for i in (ins or {}).get("data", []):
-            v[{"total_video_views": "vues", "total_video_avg_time_watched": "duree_moy_ms"}.get(i["name"], i["name"])] = (i.get("values") or [{}])[0].get("value")
+        names = {"total_video_views": "vues", "total_video_impressions_unique": "portee",
+                 "total_video_avg_time_watched": "duree_moy_ms", "total_video_reactions_by_type_total": None}
+        for m, k in names.items():
+            if not k: continue
+            ins = get(f"{x['id']}/video_insights", metric=m, access_token=ptok)
+            vals = [(i.get("values") or [{}])[0].get("value") for i in (ins or {}).get("data", [])]
+            if vals and vals[0] is not None: v[k] = vals[0]
+            else: log.append(f"facebook {x['id'][-6:]} {m} : aucune valeur")
         out.append(v)
     if out: S["reseaux"]["facebook"]["videos"] = out
 
