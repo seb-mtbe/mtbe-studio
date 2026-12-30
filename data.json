@@ -100,6 +100,21 @@
    },
    "statut": "à valider",
    "note": ""
+  },
+  {
+   "id": "v8",
+   "titre": "Ta pire crevaison ?",
+   "date": "2027-01-03",
+   "heure": "18:30",
+   "image": "visuels/v8-1.jpg",
+   "format": "image",
+   "version": 1,
+   "legendes": {
+    "instagram": "Ta pire crevaison, c'était où ? 😅 Raconte-nous ta galère en commentaire, on a tous la nôtre. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #crevaison #MTBExplorer",
+    "facebook": "Ta pire crevaison, c'était où ? Raconte-nous ta galère en commentaire 👇 Bêta : https://tally.so/r/yXDGL0"
+   },
+   "statut": "à valider",
+   "note": ""
   }
  ],
  "externes": [
@@ -138,5 +153,5 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 7
+ "dernier": 8
 }
