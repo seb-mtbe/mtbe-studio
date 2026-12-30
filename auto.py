@@ -16,7 +16,8 @@ for v in d["videos"]:
     if now < when: continue
     if now - when > dt.timedelta(hours=24):
         print(f"{v['id']} : plus de 24 h de retard, ignoré (à replacer dans le calendrier)."); continue
-    for net in ("instagram", "facebook"):
+    nets = [n for n in ("instagram", "facebook") if n in v["legendes"]]
+    for net in nets:
         if net in v.get("publie", {}): continue
         n = v.setdefault("echecs", {}).get(net, 0)
         if n >= 2: print(f"{v['id']}-{net} : 2 échecs, abandon (voir le journal)."); continue
@@ -27,5 +28,5 @@ for v in d["videos"]:
         if net in v2.get("publie", {}): v.setdefault("publie", {})[net] = v2["publie"][net]
         else: v["echecs"][net] = n + 1
         json.dump(d, open("data.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    if all(n in v.get("publie", {}) for n in ("instagram", "facebook")): v["statut"] = "publié"
+    if nets and all(n in v.get("publie", {}) for n in nets): v["statut"] = "publié"
 json.dump(d, open("data.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

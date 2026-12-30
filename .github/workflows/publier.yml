@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Publier
         env:
           DRY_RUN: ${{ inputs.essai_a_blanc && '1' || '0' }}
@@ -26,7 +28,5 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: python3 publier.py "${{ inputs.id }}"
       - name: Enregistrer le journal
-        if: ${{ !inputs.essai_a_blanc }}
-        run: |
-          git config user.name "MTBE Studio"; git config user.email "noreply@users.noreply.github.com"
-          git add data.json; git diff --cached --quiet || (git commit -m "Journal de publication ${{ inputs.id }}" && git push)
+        if: ${{ always() && !inputs.essai_a_blanc }}
+        run: python3 journal.py "Journal de publication"

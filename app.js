@@ -2,16 +2,24 @@ const $=s=>document.querySelector(s), LS=localStorage;
 const cfg=()=>({repo:LS.getItem('repo')||'seb-mtbe/mtbe-studio',tok:LS.getItem('tok')||''});
 let D=null,ST=null,tab='valider';
 async function gh(path,opt={}){const c=cfg();if(!c.tok)throw new Error('Jeton GitHub non saisi (Réglages).');
- const r=await fetch('https://api.github.com/repos/'+c.repo+path,{...opt,headers:{Authorization:'Bearer '+c.tok,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
+ const r=await fetch('https://api.github.com/repos/'+c.repo+path,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+c.tok,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
  if(!r.ok)throw new Error('GitHub '+r.status);return r.status===204?null:r.json();}
-async function load(){try{D=await (await fetch('data.json?'+Date.now())).json();}catch(e){D={pause:false,videos:[]};}
- try{const c=cfg(); if(c.tok){const f=await gh('/contents/data.json');D=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,'')))));D._sha=f.sha;}}catch(e){}
- try{ST=await (await fetch('stats.json?'+Date.now())).json();}catch(e){ST=null;}
- const loc=JSON.parse(LS.getItem('loc')||'{}');D.videos.forEach(v=>{if(loc[v.id])Object.assign(v,loc[v.id]);});render();}
-async function save(){const loc={};D.videos.forEach(v=>loc[v.id]={statut:v.statut,note:v.note});LS.setItem('loc',JSON.stringify(loc));
- if(cfg().tok){try{const body={...D};delete body._sha;const f=await gh('/contents/data.json');
-  await gh('/contents/data.json',{method:'PUT',body:JSON.stringify({message:'Validation depuis le téléphone',sha:f.sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(body,null,1))))})});}catch(e){toast('Enregistré sur le téléphone seulement : '+e.message);}}
- render();}
+async function lireD(){const f=await gh('/contents/data.json');return {d:JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,''))))),sha:f.sha};}
+async function load(){let ok=false;
+ if(cfg().tok)try{D=(await lireD()).d;ok=true;LS.removeItem('loc');}catch(e){}
+ if(!ok){try{D=await (await fetch('data.json?'+Date.now())).json();}catch(e){D=D||{pause:false,videos:[]};}
+  const loc=JSON.parse(LS.getItem('loc')||'{}');D.videos.forEach(v=>{if(loc[v.id]&&loc[v.id].media===media(v))Object.assign(v,loc[v.id]);});}
+ try{ST=await (await fetch('stats.json?'+Date.now())).json();}catch(e){ST=null;}render();}
+const media=v=>v.image||v.video;
+// Applique UN changement sur la dernière version en ligne : n'écrase ni les ajouts de l'agent, ni le journal de publication.
+async function modifier(change){
+ if(!cfg().tok){change(D);const loc={};D.videos.forEach(v=>loc[v.id]={statut:v.statut,note:v.note,date:v.date,heure:v.heure,media:media(v)});LS.setItem('loc',JSON.stringify(loc));render();toast('Enregistré sur ce téléphone seulement : il manque le jeton (Réglages).');return true;}
+ for(let essai=0;;essai++)try{const {d,sha}=await lireD();change(d);
+   await gh('/contents/data.json',{method:'PUT',body:JSON.stringify({message:'Validation depuis le téléphone',sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(d,null,1))))})});D=d;render();return true;
+  }catch(e){if(essai<3&&/409|422/.test(e.message)){await new Promise(r=>setTimeout(r,700*(essai+1)));continue;}
+   toast('Rien n’a été enregistré : '+e.message);await load();return false;}}
+// Le changement ne vaut que pour le rendu que seb a sous les yeux.
+function modifierV(id,vu,fn){return modifier(d=>{const v=d.videos.find(x=>x.id===id);if(!v||media(v)!==vu)throw new Error('ce rendu a été remplacé par une nouvelle version, regarde-la d’abord.');fn(v);});}
 function toast(t){alert(t);}
 function fdate(v){const d=new Date(v.date+'T'+v.heure);return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+v.heure.replace(':',' h ');}
 function badge(s){return '<span class="badge '+(s==='validé'?'v':s==='à modifier'?'m':'')+'">'+s+'</span>';}
@@ -21,13 +29,14 @@ async function publier(id,net){const c=cfg();
  const v=D.videos.find(x=>x.id===id); if(v.statut!=='validé')return toast('Valide d’abord la vidéo.');
  if(!confirm('Publier pour de vrai sur '+net+' ?'))return;
  try{await gh('/actions/workflows/publier.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs:{id:id+'-'+net,essai_a_blanc:'false'}})});toast('Publication lancée sur '+net+'.');}catch(e){toast('Échec : '+e.message);}}
-function setS(id,s){const v=D.videos.find(x=>x.id===id);v.statut=s;if(s==='validé')v.note='';save();}
-function note(id){const v=D.videos.find(x=>x.id===id);const t=$('#n-'+id).value;v.statut='à modifier';v.note=t;save();}
-function card(v,full){return `<section class="card"><h3>${v.titre}${badge(v.statut)}</h3><div class="meta">${fdate(v)}</div>
-<video src="${v.video}" controls playsinline preload="metadata"></video>
-${full?['instagram','facebook','tiktok'].map(n=>`<div class="leg"><b>${n[0].toUpperCase()+n.slice(1)}</b>\n${v.legendes[n]}</div><div class="row"><button onclick="copier('${v.id}','${n}')">Copier</button>${n==='tiktok'?'<a href="https://www.tiktok.com/creator-center/upload" target="_blank" style="text-decoration:none"><button style="width:100%" class="pri">Ouvrir TikTok</button></a>':`<button class="pri" onclick="publier('${v.id}','${n}')">Publier</button>`}</div>`).join(''):''}
+const vuDe=id=>media(D.videos.find(x=>x.id===id));
+function setS(id,s){modifierV(id,vuDe(id),v=>{v.statut=s;if(s==='validé')v.note='';});}
+function note(id){const t=$('#n-'+id).value;modifierV(id,vuDe(id),v=>{v.statut='à modifier';v.note=t;});}
+function card(v,full){return `<section class="card"><h3>${esc(v.titre)}${badge(v.statut)}</h3><div class="meta">${fdate(v)}</div>
+${rendu(media(v))}
+${full?['instagram','facebook','tiktok'].filter(n=>n in v.legendes).map(n=>`<div class="leg"><b>${n[0].toUpperCase()+n.slice(1)}</b>\n${esc(v.legendes[n]||'Story : pas de légende.')}</div><div class="row"><button onclick="copier('${v.id}','${n}')">Copier</button>${n==='tiktok'?'<a href="https://www.tiktok.com/creator-center/upload" target="_blank" style="text-decoration:none"><button style="width:100%" class="pri">Ouvrir TikTok</button></a>':`<button class="pri" onclick="publier('${v.id}','${n}')">Publier</button>`}</div>`).join(''):''}
 <div class="row"><button class="ok" onclick="setS('${v.id}','validé')">OK</button><button class="ko" onclick="note('${v.id}')">À modifier</button></div>
-<textarea id="n-${v.id}" rows="2" placeholder="Ce qu'il faut changer…">${v.note||''}</textarea></section>`;}
+<textarea id="n-${v.id}" rows="2" placeholder="Ce qu'il faut changer…">${esc(v.note||'')}</textarea></section>`;}
 
 let wk=null,sel=null;
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],H0=8,H1=23;
@@ -51,9 +60,9 @@ function nav(){history.pushState({tab,sel},'');}
 function voir(id){sel={mode:'voir',id};nav();render();}
 function slot(date,hr){sel={mode:'place',date,hr};nav();render();}
 function fermer(){if(history.state&&history.state.sel)history.back();else{sel=null;render();}}
-function placer(id){const v=D.videos.find(x=>x.id===id);v.date=sel.date;v.heure=String(sel.hr).padStart(2,'0')+':30';sel=null;save();if(history.state&&history.state.sel)history.back();}
+function placer(id){const {date,hr}=sel;sel=null;modifierV(id,vuDe(id),v=>{v.date=date;v.heure=String(hr).padStart(2,'0')+':30';});if(history.state&&history.state.sel)history.back();}
 function sheet(){if(sel.mode==='voir'){const v=D.videos.find(x=>x.id===sel.id);return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button>${card(v,false)}</div>`;}
- const l=D.videos.filter(v=>v.statut!=='publié');return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button><h3>${new Date(sel.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${sel.hr} h</h3><p class="note">Quelle vidéo placer ici (à ${sel.hr} h 30) ?</p>${l.map(v=>`<button class="pri" style="width:100%;margin:4px 0" onclick="placer('${v.id}')">${v.titre}</button>`).join('')}</div>`;}
+ const l=D.videos.filter(v=>v.statut!=='publié');return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button><h3>${new Date(sel.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${sel.hr} h</h3><p class="note">Quelle vidéo placer ici (à ${sel.hr} h 30) ?</p>${l.map(v=>`<button class="pri" style="width:100%;margin:4px 0" onclick="placer('${v.id}')">${esc(v.titre)}</button>`).join('')}</div>`;}
 
 const RES={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok'};
 function spark(p){if(!p||p.length<2)return '';const w=300,h=50,max=Math.max(...p.map(x=>x.valeur),1),min=Math.min(...p.map(x=>x.valeur));
@@ -88,7 +97,7 @@ function render(){document.body.dataset.tab=tab;$('#pause').hidden=!D.pause;cons
 <section class="card"><h3>Tout suspendre</h3><p class="note">Bloque toute publication tant que c'est activé.</p>
 <div class="row"><button class="${D.pause?'ok':'ko'}" onclick="togglePause()">${D.pause?'Réactiver':'Suspendre tout'}</button></div></section>`;}
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));}
-async function togglePause(){D.pause=!D.pause;await save();}
+async function togglePause(){const p=!D.pause;await modifier(d=>{d.pause=p;});}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(tab===b.dataset.t&&!sel)return;sel=null;tab=b.dataset.t;if(tab!=='valider')nav();else if(history.state&&history.state.tab!=='valider')history.pushState({tab,sel:null},'');render();scrollTo(0,0);});
 history.replaceState({tab:'valider',sel:null},'');
 addEventListener('popstate',e=>{const s=e.state||{tab:'valider',sel:null};tab=s.tab||'valider';sel=s.sel||null;render();scrollTo(0,0);});
