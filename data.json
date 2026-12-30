@@ -56,6 +56,21 @@
    },
    "statut": "à modifier",
    "note": ""
+  },
+  {
+   "id": "v5",
+   "titre": "Ta suspension est réglée… à l'aveugle ?",
+   "date": "2026-12-30",
+   "heure": "18:30",
+   "image": "visuels/v5-1.jpg",
+   "format": "image",
+   "version": 1,
+   "legendes": {
+    "instagram": "Ta suspension est réglée… à l'aveugle ? 👀 Dis-moi en commentaire comment tu fais. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb",
+    "facebook": "Ta suspension est-elle vraiment adaptée à ton poids et à ton terrain ? Dis-nous comment tu la règles 👇 Bêta : https://tally.so/r/yXDGL0"
+   },
+   "statut": "à valider",
+   "note": ""
   }
  ],
  "externes": [
@@ -93,5 +108,6 @@
  "affluence": {
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
- }
+ },
+ "dernier": 5
 }
