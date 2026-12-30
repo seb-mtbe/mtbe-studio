@@ -41,7 +41,7 @@ async function chargerTchat(){
 function pastille(der){const b=document.querySelector('nav [data-t="tchat"]');if(b)b.classList.toggle('neuf',tab!=='tchat'&&!!der&&der>(LS.getItem('tchatVu')||''));}
 function enAttente(){return (T.msgs||[]).some(m=>!m.rep.length&&Date.now()-new Date(m.le)<36e5);}
 function planifier(){clearTimeout(T.timer);if(document.visibilityState!=='visible'||!cfg().tok)return;
- T.timer=setTimeout(chargerTchat,enAttente()?8000:tab==='tchat'?30000:180000);}
+ T.timer=setTimeout(chargerTchat,enAttente()?4000:tab==='tchat'?30000:180000);}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chargerTchat();else clearTimeout(T.timer);});
 
 function quand(iso){const d=new Date(iso),j=d.toDateString()===new Date().toDateString();
