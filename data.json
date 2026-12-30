@@ -1,5 +1,5 @@
 {
- "pause": true,
+ "pause": false,
  "videos": [
   {
    "id": "v1",
