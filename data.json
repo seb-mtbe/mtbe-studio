@@ -121,12 +121,12 @@
    "titre": "Seul ou en groupe ?",
    "date": "2027-01-05",
    "heure": "18:30",
-   "image": "visuels/v9-1.jpg",
+   "image": "visuels/v9-2.jpg",
    "format": "image",
-   "version": 1,
+   "version": 2,
    "legendes": {
-    "instagram": "Tu roules plutôt seul ou en groupe ? 🚵 Dis-nous pourquoi en commentaire. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #MTBExplorer",
-    "facebook": "Tu roules plutôt seul ou en groupe ? Dis-nous pourquoi en commentaire 👇 Bêta : https://tally.so/r/yXDGL0"
+    "instagram": "Tu roules plutôt seul ou en groupe ? 🚵 Dis-nous pourquoi en commentaire. Dans MTB Explorer, tu indiques à tes amis quand et où tu roules, et si tu roules seul, un proche peut te suivre sur son téléphone. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #MTBExplorer",
+    "facebook": "Tu roules plutôt seul ou en groupe ? Dis-nous pourquoi en commentaire 👇 Dans MTB Explorer, tu indiques à tes amis quand et où tu roules, et si tu roules seul, un proche peut te suivre sur son téléphone. Bêta : https://tally.so/r/yXDGL0"
    },
    "statut": "à valider",
    "note": ""
