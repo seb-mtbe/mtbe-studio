@@ -85,6 +85,21 @@
    },
    "statut": "à valider",
    "note": ""
+  },
+  {
+   "id": "v7",
+   "titre": "Pression des pneus : à chaque sortie ?",
+   "date": "2027-01-01",
+   "heure": "18:30",
+   "image": "visuels/v7-1.jpg",
+   "format": "image",
+   "version": 1,
+   "legendes": {
+    "instagram": "Ta pression de pneus, tu la vérifies à chaque sortie ? 🚵 Dis-nous en commentaire : toujours, parfois, ou au feeling ? Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #pressionpneus #MTBExplorer",
+    "facebook": "Ta pression de pneus, tu la vérifies à chaque sortie ? Dis-nous en commentaire : toujours, parfois, ou au feeling ? 👇 Bêta : https://tally.so/r/yXDGL0"
+   },
+   "statut": "à valider",
+   "note": ""
   }
  ],
  "externes": [
@@ -123,5 +138,5 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 6
+ "dernier": 7
 }
