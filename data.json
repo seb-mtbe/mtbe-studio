@@ -130,6 +130,21 @@
    },
    "statut": "à valider",
    "note": ""
+  },
+  {
+   "id": "v10",
+   "titre": "Ta résolution VTT 2027",
+   "date": "2027-01-07",
+   "heure": "18:30",
+   "image": "visuels/v10-1.jpg",
+   "format": "image",
+   "version": 1,
+   "legendes": {
+    "instagram": "Ta résolution VTT pour 2027 ? 🎯 Un défi, un sentier, un objectif : dis-nous en commentaire. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #2027 #MTBExplorer",
+    "facebook": "Ta résolution VTT pour 2027 ? Un défi, un sentier, un objectif : dis-nous en commentaire 👇 Bêta : https://tally.so/r/yXDGL0"
+   },
+   "statut": "à valider",
+   "note": ""
   }
  ],
  "externes": [
@@ -168,5 +183,5 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 9
+ "dernier": 10
 }
