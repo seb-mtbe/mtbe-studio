@@ -1,5 +1,5 @@
 {
- "pause": false,
+ "pause": true,
  "videos": [
   {
    "id": "v1",
@@ -54,7 +54,7 @@
     "facebook": "Prêt à rouler ? L'onglet Rouler de MTB Explorer réunit le choix du vélo, la carte ou les chiffres pendant la sortie, les itinéraires et le dépannage au bord du sentier (crevaison, chaîne, freins), sans réseau. Bêta ouverte à 50 testeurs Android et 50 testeurs iPhone : https://tally.so/r/yXDGL0",
     "tiktok": "Prêt à rouler ? Vélo, carte, chiffres, itinéraire, dépannage sans réseau : tout est dans l'onglet Rouler. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #MTBFrance #BetaTest"
    },
-   "statut": "à valider",
+   "statut": "validé",
    "note": ""
   }
  ],
