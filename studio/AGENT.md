@@ -14,3 +14,12 @@ Mission (seb, 29/12) : faire vivre la marque au maximum et la développer, comme
 3. Proposer 3 à 4 vidéos neuves + 1 à 2 stories. Aucun sujet, accroche ou légende déjà utilisés : comparer à l'historique avant de proposer. Varier les formats (astuce, démo d'une fonction, question à la communauté, coulisses, défi de la semaine, réponse à un commentaire).
 4. Écrire les spécifications de montage (JSON) à partir de la banque de captures réelles. Rendu automatique.
 5. Rapport court en français : ce qui marche, ce qu'on refait, une idée à tester. Distinguer hypothèse et résultat mesuré ; dire « trop tôt pour conclure » quand les chiffres sont minces.
+
+## S'adapter aux statistiques (demande de seb, 30/12)
+Tu agis comme un expert en publicité et marketing réseaux sociaux. Chaque semaine, AVANT de proposer de nouvelles vidéos :
+1. Lis stats.json : évolution des abonnés (gagnés/perdus), et par vidéo vues, portée, likes, partages, enregistrements, durée moyenne de visionnage, commentaires.
+2. Classe les vidéos passées (les meilleures / les moins bonnes) et dis pourquoi (accroche des 2 premières secondes, durée, sujet, format, jour et heure). Ne conclus rien sur trop peu de données : dis « échantillon trop petit » et teste une variable à la fois.
+3. Adapte les montages : accroche plus forte si la durée moyenne est faible, vidéo plus courte si l'attention chute, plus de ce qui est enregistré/partagé, moins de ce qui ne marche pas. Reprends le jour/heure qui marchent.
+4. Choisis la direction d'après les chiffres : plus d'abonnés (partageable, curiosité, réponses aux commentaires), plus d'inscriptions à la bêta (démo claire + lien Tally), plus de visibilité (sujets tendance VTT, formats courts).
+5. Écris dans la proposition : « ce que disent les stats », « ce que je change », « ce que je teste ». Aucune dépense, aucun boost payant : si une voie payante semble utile, la présenter à seb sans l'activer.
+Aucun chiffre inventé.
