@@ -115,6 +115,21 @@
    },
    "statut": "à valider",
    "note": ""
+  },
+  {
+   "id": "v9",
+   "titre": "Seul ou en groupe ?",
+   "date": "2027-01-05",
+   "heure": "18:30",
+   "image": "visuels/v9-1.jpg",
+   "format": "image",
+   "version": 1,
+   "legendes": {
+    "instagram": "Tu roules plutôt seul ou en groupe ? 🚵 Dis-nous pourquoi en commentaire. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #MTBExplorer",
+    "facebook": "Tu roules plutôt seul ou en groupe ? Dis-nous pourquoi en commentaire 👇 Bêta : https://tally.so/r/yXDGL0"
+   },
+   "statut": "à valider",
+   "note": ""
   }
  ],
  "externes": [
@@ -153,5 +168,5 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 8
+ "dernier": 9
 }
