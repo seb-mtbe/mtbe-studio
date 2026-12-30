@@ -71,6 +71,20 @@
    },
    "statut": "à valider",
    "note": ""
+  },
+  {
+   "id": "v6",
+   "titre": "Story : réglage de ta suspension",
+   "date": "2026-12-30",
+   "heure": "18:35",
+   "image": "visuels/v6-1.jpg",
+   "format": "story",
+   "version": 1,
+   "legendes": {
+    "instagram": ""
+   },
+   "statut": "à valider",
+   "note": ""
   }
  ],
  "externes": [
@@ -109,5 +123,5 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 5
+ "dernier": 6
 }
