@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  push:  # une validation depuis le téléphone part tout de suite si son heure est arrivée
+    branches: [main]
+    paths: [data.json]
 permissions:
   contents: write
 concurrency: publication
@@ -11,11 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # toujours le journal le plus récent, jamais celui du déclenchement (évite les doublons)
       - name: Publier ce qui est validé et dû
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
         run: python3 auto.py
       - name: Enregistrer le journal
-        run: |
-          git config user.name "MTBE Studio"; git config user.email "noreply@users.noreply.github.com"
-          git add data.json; git diff --cached --quiet || (git commit -m "Journal de publication automatique" && git pull -q --rebase && git push)
+        if: always()
+        run: python3 journal.py "Journal de publication automatique"

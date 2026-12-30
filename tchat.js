@@ -31,8 +31,9 @@ async function chargerTchat(){
   let com=[];
   if(fiches.length)for(let p=1;p<=5;p++){const l=await tapi(`/issues/comments?since=${fiches[0].created_at}&sort=created&direction=asc&per_page=100&page=${p}`);com=com.concat(l);if(l.length<100)break;}
   const frais=(T.msgs||[]).filter(m=>Date.now()-new Date(m.le)<12e4&&!fiches.some(i=>i.number===m.n));
-  T.msgs=fiches.map(i=>({n:i.number,le:i.created_at,...lireCorps(i.body),rep:com.filter(c=>c.issue_url.endsWith('/issues/'+i.number)).map(c=>({le:c.created_at,texte:sansPied(c.body)}))})).concat(frais);
+  T.msgs=fiches.map(i=>({n:i.number,le:i.created_at,...lireCorps(i.body),rep:com.filter(c=>c.issue_url.endsWith('/issues/'+i.number)).map(c=>({le:c.created_at,texte:sansPied(c.body),pub:lirePub(c.body)}))})).concat(frais);
   T.erreur='';
+  if(T.msgs.some(m=>m.rep.some(r=>r.pub)))D=(await lireD()).d;
  }catch(e){T.erreur=[401,403,404].includes(e.status)?'droits':e.message;}
  T.charge=false;
  const der=T.msgs&&T.msgs.flatMap(m=>m.rep).map(r=>r.le).sort().pop();
@@ -41,7 +42,7 @@ async function chargerTchat(){
 function pastille(der){const b=document.querySelector('nav [data-t="tchat"]');if(b)b.classList.toggle('neuf',tab!=='tchat'&&!!der&&der>(LS.getItem('tchatVu')||''));}
 function enAttente(){return (T.msgs||[]).some(m=>!m.rep.length&&Date.now()-new Date(m.le)<36e5);}
 function planifier(){clearTimeout(T.timer);if(document.visibilityState!=='visible'||!cfg().tok)return;
- T.timer=setTimeout(chargerTchat,enAttente()?4000:tab==='tchat'?30000:180000);}
+ T.timer=setTimeout(chargerTchat,enAttente()?4000:pubEnCours()?8000:tab==='tchat'?30000:180000);}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chargerTchat();else clearTimeout(T.timer);});
 
 function quand(iso){const d=new Date(iso),j=d.toDateString()===new Date().toDateString();
@@ -77,7 +78,7 @@ function filTchat(bas){const f=$('#fil');if(!f)return;
  if(!T.msgs)h+=T.erreur?'':'<p class="note">Chargement…</p>';
  else{h+=T.msgs.length?'':'<div class="bulle lui">Salut ! Je suis ton agent de communication. Envoie-moi une idée, une photo ou une vidéo : je te dis ce que j’en pense, comment la rendre plus forte et comment la publier.</div>';
   for(const m of T.msgs){h+=`<div class="bulle moi">${m.medias.length?`<div class="vigs">${vignettes(m.medias)}</div>`:''}${esc(m.texte)}<small>${quand(m.le)}</small></div>`;
-   for(const r of m.rep)h+=`<div class="bulle lui">${joli(r.texte)}<small>${quand(r.le)}</small></div>`;
+   for(const r of m.rep)h+=`<div class="bulle lui">${joli(r.texte)}${r.pub?cartePub(r.pub):''}<small>${quand(r.le)}</small></div>`;
    if(!m.rep.length){const min=(Date.now()-new Date(m.le))/6e4;
     h+=`<div class="bulle lui attente">${min<10?'L’agent prépare sa réponse… Tu peux fermer l’appli, elle t’attendra ici.':'Pas encore de réponse. Ton message est bien enregistré. Le quota Claude est peut-être atteint, ou l’agent n’est pas encore branché.'}</div>`;}}}
  if(f._h===h)return;const colle=bas||innerHeight+scrollY>document.body.scrollHeight-160;
@@ -140,3 +141,49 @@ async function envoyerTchat(){
   (T.msgs=T.msgs||[]).push({n:f.number,le:f.created_at,texte,medias,rep:[]});
   T.envoi='';if($('#msg')){$('#msg').value='';$('#msg').style.height='auto';}jointsVue();filTchat(true);planifier();
  }catch(e){T.info='Non envoyé : '+([401,403,404].includes(e.status)?'le jeton n’a pas les droits sur le dépôt privé (voir Réglages)':e.message)+'. Ton message est gardé, tu peux réessayer.';etat('');}}
+
+// --- Rendus à valider, directement dans le tchat ---
+function lirePub(b){const m=(b||'').match(/<!-- publication:(v\d+):((?:visuels|videos)\/v\d+-\d+\.(?:jpg|mp4)) -->/);return m?{id:m[1],media:m[2]}:null;}
+// Un rendu tout neuf met environ une minute à être en ligne : on réessaie tout seul.
+function rendu(p){const e=esc(p);return /\.jpg$/.test(p)?`<img class="rendu" src="${e}" alt="Rendu à valider" onerror="relancer(this)">`:`<video class="rendu" src="${e}" controls playsinline preload="metadata" onerror="relancer(this)"></video>`;}
+function relancer(el){const n=+(el.dataset.n||0);if(n>40)return;el.dataset.n=n+1;el.classList.add('arrive');
+ el.onloadeddata=el.onload=()=>el.classList.remove('arrive');setTimeout(()=>{if(el.isConnected)el.src=el.getAttribute('src').split('?')[0]+'?'+Date.now();},5000);}
+const heureParis=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));return {date:`${p.year}-${p.month}-${p.day}`,heure:`${p.hour}:${p.minute}`};};
+const passe=v=>{const n=heureParis(new Date());return v.date+v.heure<=n.date+n.heure;};
+const tard=v=>{const n=heureParis(new Date(Date.now()-864e5));return v.date+v.heure<n.date+n.heure;};
+const reseauxDe=v=>['instagram','facebook'].filter(n=>n in v.legendes),nomsDe=v=>reseauxDe(v).map(n=>RES[n]).join(' et ');
+const reste=v=>reseauxDe(v).filter(n=>!(v.publie||{})[n]);
+const rate=v=>reste(v).filter(n=>((v.echecs||{})[n]||0)>=2);
+function pubEnCours(){return !!D&&!D.pause&&(T.msgs||[]).some(m=>m.rep.some(r=>{const v=r.pub&&D.videos.find(x=>x.id===r.pub.id);return v&&media(v)===r.pub.media&&v.statut==='validé'&&passe(v)&&!tard(v)&&reste(v).length>rate(v).length;}));}
+function cartePub(p){const v=D&&D.videos.find(x=>x.id===p.id);
+ if(!v)return `<div class="pub"><p class="note">Ce rendu n’est plus disponible.</p></div>`;
+ if(media(v)!==p.media)return `<div class="pub"><p class="note">Remplacé par une version plus récente, plus bas.</p></div>`;
+ const a=`'${v.id}','${p.media}'`,faits=Object.keys(v.publie||{}).filter(n=>RES[n]).map(n=>RES[n]),ko=rate(v),b=(c,f,t)=>`<button class="${c}" onclick="${f}(${a})">${t}</button>`;
+ let etat='',bt='';
+ if(faits.length)etat+=`<p class="fait">✓ Publié sur ${faits.join(' et ')}</p>`;
+ if(ko.length){etat+=`<p class="rate">Échec sur ${ko.map(n=>RES[n]).join(' et ')}.</p>`;bt=b('pri','pubMaintenant','Réessayer');}
+ else if(reste(v).length){
+  if(v.statut==='validé'){
+   if(D.pause)etat+='<p class="rate">Tout est en pause (Réglages) : rien ne part.</p>';
+   else if(tard(v)){etat+='<p class="rate">L’heure prévue est dépassée de plus d’un jour : rien n’est parti.</p>';bt=b('pri','pubMaintenant','Publier maintenant');}
+   else if(passe(v))etat+=`<p class="note">Publication en cours sur ${reste(v).map(n=>RES[n]).join(' et ')}… Compte quelques minutes, l’appli peut être fermée.</p>`;
+   else{etat+=`<p class="fait">✓ Programmé ${esc(fdate(v))}</p>`;bt=b('pri','pubMaintenant','Publier maintenant')+b('','pubAnnuler','Annuler');}
+  }else bt=b('ok','pubMaintenant','Publier maintenant')+(passe(v)?'':b('pri','pubProgrammer','Programmer '+esc(fdate(v))))+b('','pubModifier','Modifier');}
+ const tk='tiktok' in v.legendes?`<div class="leg"><b>TikTok (à publier par toi)</b>\n${esc(v.legendes.tiktok)}</div><div class="row"><button onclick="copier('${v.id}','tiktok')">Copier</button><button onclick="partager(${a})">Envoyer vers TikTok</button></div>`:'';
+ return `<div class="pub">${rendu(p.media)}<b>${esc(v.titre)}</b><p class="note">${v.format==='story'?'Story Instagram':esc(nomsDe(v))}</p>
+<details><summary>Voir les légendes</summary>${reseauxDe(v).map(n=>`<div class="leg"><b>${RES[n]}</b>\n${esc(v.legendes[n]||'Story : pas de légende.')}</div>`).join('')}${tk}</details>${etat}${bt?`<div class="actions">${bt}</div>`:''}</div>`;}
+let pubOccupe=false;
+async function unSeul(f){if(pubOccupe)return;pubOccupe=true;try{await f();}finally{pubOccupe=false;}planifier();}
+function pubMaintenant(id,m){const v=D.videos.find(x=>x.id===id);
+ if(D.pause)return toast('Tout est en pause. Réactive dans Réglages.');
+ if(!confirm(`Publier « ${v.titre} » maintenant sur ${reste(v).map(n=>RES[n]).join(' et ')} ? Tout le monde pourra le voir.`))return;
+ unSeul(()=>modifierV(id,m,v=>{Object.assign(v,heureParis(new Date()),{statut:'validé',note:''});delete v.echecs;}));}
+function pubProgrammer(id,m){const v=D.videos.find(x=>x.id===id);
+ if(!confirm(`Publier « ${v.titre} » ${fdate(v)} sur ${nomsDe(v)} ? Ça partira tout seul.`))return;
+ unSeul(()=>modifierV(id,m,v=>{v.statut='validé';v.note='';}));}
+function pubAnnuler(id,m){unSeul(()=>modifierV(id,m,v=>{if(Object.keys(v.publie||{}).length)throw new Error('la publication a déjà commencé.');v.statut='à valider';}));}
+function pubModifier(id){const v=D.videos.find(x=>x.id===id),z=$('#msg');z.value=`Modifie « ${v.titre} » : `;LS.setItem('tchatBrouillon',z.value);z.focus();z.oninput();}
+async function partager(id,m){const v=D.videos.find(x=>x.id===id);
+ try{await navigator.clipboard.writeText(v.legendes.tiktok);}catch(e){}
+ try{const f=new File([await (await fetch(m)).blob()],m.split('/').pop(),{type:'video/mp4'});if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f]});throw 0;}
+ catch(e){if(e&&e.name==='AbortError')return;const l=document.createElement('a');l.href=m;l.download='';l.click();toast('Vidéo téléchargée et légende copiée : ouvre TikTok et choisis-la.');}}
