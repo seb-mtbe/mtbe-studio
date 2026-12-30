@@ -59,7 +59,7 @@ if page and ptok:
         v = {"id": x["id"], "titre": (x.get("description") or "")[:60], "date": x["created_time"][:10],
              "likes": x.get("likes", {}).get("summary", {}).get("total_count"),
              "commentaires": x.get("comments", {}).get("summary", {}).get("total_count")}
-        names = {"total_video_views": "vues", "total_video_impressions_unique": "portee",
+        names = {"total_video_views": "vues", "total_video_views_unique": "portee",
                  "total_video_avg_time_watched": "duree_moy_ms", "total_video_reactions_by_type_total": None}
         for m, k in names.items():
             if not k: continue
