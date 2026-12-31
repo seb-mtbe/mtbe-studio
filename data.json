@@ -179,6 +179,22 @@
    },
    "statut": "à valider",
    "note": ""
+  },
+  {
+   "id": "v13",
+   "titre": "Reel : bonne année 2027",
+   "date": "2026-12-31",
+   "heure": "23:00",
+   "video": "videos/v13-1.mp4",
+   "format": "video",
+   "version": 1,
+   "legendes": {
+    "instagram": "Bonne année 2027 ! 🎆 Découvrir, préparer, régler, rouler : ta saison commence maintenant. Quel est ton premier objectif VTT de l'année ? Dis-le-nous en commentaire. Maîtrise ton terrain. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #bonneannee #vtt #mtb #MTBExplorer",
+    "facebook": "Bonne année 2027 ! 🎆 Découvrir, préparer, régler, rouler : ta saison commence maintenant. Quel est ton premier objectif VTT de l'année ? Dis-le-nous en commentaire 👇 Bêta : https://tally.so/r/yXDGL0",
+    "tiktok": "Bonne année 2027 ! Quel est ton premier objectif VTT de l'année ? Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #bonneannee #vtt #mtb #MTBExplorer"
+   },
+   "statut": "à valider",
+   "note": ""
   }
  ],
  "externes": [
@@ -217,5 +233,5 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 12
+ "dernier": 13
 }
