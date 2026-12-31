@@ -163,6 +163,22 @@
    },
    "statut": "à valider",
    "note": ""
+  },
+  {
+   "id": "v12",
+   "titre": "Reel : ta résolution VTT 2027",
+   "date": "2027-01-07",
+   "heure": "18:30",
+   "video": "videos/v12-1.mp4",
+   "format": "video",
+   "version": 1,
+   "legendes": {
+    "instagram": "Ta résolution VTT pour 2027 ? 🎯 Un défi, un sentier, un objectif : dis-nous en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #2027 #MTBExplorer",
+    "facebook": "Ta résolution VTT pour 2027 ? Un défi, un sentier, un objectif : dis-nous en commentaire 👇 Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir. Bêta : https://tally.so/r/yXDGL0",
+    "tiktok": "Ta résolution VTT pour 2027 ? Dis-nous en commentaire. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #vtt #mtb #2027 #MTBExplorer"
+   },
+   "statut": "à valider",
+   "note": ""
   }
  ],
  "externes": [
@@ -201,5 +217,5 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 11
+ "dernier": 12
 }
