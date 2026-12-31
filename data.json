@@ -147,6 +147,22 @@
    },
    "statut": "validé",
    "note": ""
+  },
+  {
+   "id": "v11",
+   "titre": "Reel : ta pire crevaison ?",
+   "date": "2027-01-03",
+   "heure": "18:30",
+   "video": "videos/v11-1.mp4",
+   "format": "video",
+   "version": 1,
+   "legendes": {
+    "instagram": "Ta pire crevaison, c'était où ? 😅 Raconte-nous ta galère en commentaire. Dans MTB Explorer, tu retrouves un guide de dépannage pour te sortir d'affaire au bord du sentier. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #crevaison #MTBExplorer",
+    "facebook": "Ta pire crevaison, c'était où ? Raconte-nous ta galère en commentaire 👇 Dans MTB Explorer, tu retrouves un guide de dépannage pour te sortir d'affaire au bord du sentier. Bêta : https://tally.so/r/yXDGL0",
+    "tiktok": "Ta pire crevaison, c'était où ? Raconte en commentaire. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #vtt #mtb #crevaison #MTBExplorer"
+   },
+   "statut": "à valider",
+   "note": ""
   }
  ],
  "externes": [
@@ -185,5 +201,5 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 10
+ "dernier": 11
 }
