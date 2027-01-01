@@ -17,7 +17,7 @@ if action == "verifier":
     url = "https://seb-mtbe.github.io/mtbe-studio/" + f
     now = datetime.now(ZoneInfo("Europe/Paris")); quand = datetime.fromisoformat(f"{v['date']}T{v.get('heures', {}).get('tiktok') or v['heure']}").replace(tzinfo=now.tzinfo)
     if quand < now + timedelta(minutes=4): quand = now + timedelta(minutes=5)
-    print(json.dumps({"date": quand.isoformat(timespec="seconds"), "titre": v["titre"], "texte": v["legendes"]["tiktok"], "media": url, "ia": bool(v.get("ia")), "uuid": t.get("uuid")}, ensure_ascii=False, indent=1))
+    print(json.dumps({"date": quand.isoformat(timespec="seconds"), "titre": v["titre"], "texte": v["legendes"]["tiktok"], "media": url, "ia": bool(v.get("ia")) or "voix de synthèse" in v["legendes"]["tiktok"].lower(), "uuid": t.get("uuid")}, ensure_ascii=False, indent=1))
 elif action == "noter":
     etat, uuid, url = sys.argv[3:6]; msg, corps = (open(x, encoding="utf-8").read() for x in sys.argv[6:8])
     if etat not in ("programmé", "publié", "échec", "annulé"): sys.exit("ERREUR : état inconnu.")

@@ -33,7 +33,7 @@ Chiffres : `getBrandSettings` donne l'identifiant de la marque, puis `getAnalyti
 Programmer, quand un message contient `<!-- tiktok:ID:FICHIER -->` :
 1. `python3 studio/creation/tiktok.py verifier ID FICHIER`. REFUS : ne programme rien, explique à seb en une phrase.
 2. Regarde avec `getScheduledPosts` si cette vidéo y est déjà. Un brouillon (même uuid, ou même texte) se complète avec `updateScheduledPost` et `draft: false`. Rien : `createScheduledPost`. Jamais deux fois la même vidéo.
-3. Un seul réseau, `tiktok` : Instagram et Facebook partent déjà par l'appli. `media` = l'adresse donnée, `text` = le texte donné, `autoPublish: true`, heure de Paris, `tiktokData` : `privacyOption: PUBLIC_TO_EVERYONE`, `commercialContentOwnBrand: true`, `title` = le titre, `isAigc` = la valeur `ia`. Une image donne aussi un fichier public.
+3. Un seul réseau, `tiktok` : Instagram et Facebook partent déjà par l'appli. `media` = l'adresse donnée, `text` = le texte donné, `autoPublish: true`, heure de Paris, `tiktokData` : `privacyOption: PUBLIC_TO_EVERYONE`, `commercialContentOwnBrand: true`, `title` = le titre, `isAigc` = la valeur `ia` (vraie aussi pour une voix de synthèse). Une image donne aussi un fichier public.
 4. `tiktok.py noter ID programmé UUID - /tmp/commit.txt /tmp/corps.md`, puis confirme à seb en une phrase. Si Metricool refuse : note `échec`, donne la raison simplement, n'essaie pas une autre voie.
 Annuler (`verifier` répond ANNULER) : `updateScheduledPost` avec `draft: true` (aucune suppression possible), puis note `annulé`. Si c'est déjà publié, dis-le et note `publié`.
 Quand l'heure est passée, `getScheduledPosts` donne PUBLISHED et l'adresse : note `publié` avec l'adresse.
