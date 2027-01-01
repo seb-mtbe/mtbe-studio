@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31",
+ "maj": "2027-01-01",
  "reseaux": {
   "instagram": {
    "abonnes": [
@@ -18,32 +18,60 @@
     {
      "date": "2026-12-31",
      "valeur": 5
+    },
+    {
+     "date": "2027-01-01",
+     "valeur": 5
     }
    ],
    "videos": [
     {
+     "id": "18657757360002333",
+     "titre": "Ton VTT te tape dans les bras en descente ? 🤔\n\nFourche trop ",
+     "date": "2026-12-31",
+     "heure": "12:31",
+     "format": "Reel",
+     "likes": 0,
+     "commentaires": 0,
+     "vues": 12,
+     "portee": 13,
+     "partages": 0,
+     "enregistrements": 0,
+     "duree_moy_ms": 3196
+    },
+    {
      "id": "18122839484092868",
      "titre": "Comment tu règles ta suspension ? \nVote, et dis-nous en comm",
      "date": "2026-12-30",
+     "heure": "13:20",
+     "format": "Image",
      "likes": 1,
-     "commentaires": 2
+     "commentaires": 2,
+     "vues": 24,
+     "portee": 5,
+     "partages": 0,
+     "enregistrements": 0
     },
     {
      "id": "17983104279070706",
      "titre": "Quel est le sentier que tu rêves de découvrir près de chez t",
      "date": "2026-12-29",
+     "heure": "19:11",
+     "format": "Reel",
      "likes": 3,
      "commentaires": 0,
      "vues": 235,
      "portee": 201,
      "partages": 2,
      "enregistrements": 1,
-     "duree_moy_ms": 3894
+     "duree_moy_ms": 3882
     },
     {
      "id": "18136579867893762",
      "titre": "Et si une seule appli suffisait pour tes sorties VTT ? 🤘\nDéc",
      "date": "2026-12-27",
+     "heure": "18:32",
+     "format": "Reel",
      "likes": 3,
      "commentaires": 0,
      "vues": 109,
@@ -51,6 +79,248 @@
      "partages": 0,
      "enregistrements": 0,
      "duree_moy_ms": 4459
+    }
+   ],
+   "jours": [
+    {
+     "date": "2026-12-02",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-03",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-04",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-05",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-06",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-07",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-08",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-09",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-10",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-11",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-12",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-13",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-14",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-15",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-16",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-17",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-18",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-19",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-20",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 1,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-21",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-22",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 1,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-23",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-24",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-25",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-26",
+     "vues": 0,
+     "portee": 0,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-27",
+     "vues": 88,
+     "portee": 73,
+     "interactions": 3,
+     "visites": 1,
+     "clics": 1
+    },
+    {
+     "date": "2026-12-28",
+     "vues": 16,
+     "portee": 15,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-29",
+     "vues": 186,
+     "portee": 159,
+     "interactions": 6,
+     "visites": 3,
+     "clics": 3
+    },
+    {
+     "date": "2026-12-30",
+     "vues": 86,
+     "portee": 48,
+     "interactions": 3,
+     "visites": 2,
+     "clics": 0
+    },
+    {
+     "date": "2026-12-31",
+     "vues": 12,
+     "portee": 13,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
     }
    ]
   },
@@ -67,6 +337,10 @@
     {
      "date": "2026-12-31",
      "valeur": 3
+    },
+    {
+     "date": "2027-01-01",
+     "valeur": 4
     }
    ],
    "videos": [
@@ -139,6 +413,68 @@
      "date": "2026-12-25",
      "likes": 0,
      "commentaires": 0
+    }
+   ],
+   "jours": [
+    {
+     "date": "2026-12-22",
+     "vues": 0,
+     "interactions": 0,
+     "visites": 0
+    },
+    {
+     "date": "2026-12-23",
+     "vues": 0,
+     "interactions": 0,
+     "visites": 0
+    },
+    {
+     "date": "2026-12-24",
+     "vues": 0,
+     "interactions": 0,
+     "visites": 0
+    },
+    {
+     "date": "2026-12-25",
+     "vues": 211,
+     "interactions": 0,
+     "visites": 0
+    },
+    {
+     "date": "2026-12-26",
+     "vues": 6,
+     "interactions": 0,
+     "visites": 0
+    },
+    {
+     "date": "2026-12-27",
+     "vues": 241,
+     "interactions": 0,
+     "visites": 0
+    },
+    {
+     "date": "2026-12-28",
+     "vues": 913,
+     "interactions": 123,
+     "visites": 88
+    },
+    {
+     "date": "2026-12-29",
+     "vues": 580,
+     "interactions": 26,
+     "visites": 10
+    },
+    {
+     "date": "2026-12-30",
+     "vues": 132,
+     "interactions": 8,
+     "visites": 6
+    },
+    {
+     "date": "2026-12-31",
+     "vues": 227,
+     "interactions": 1,
+     "visites": 6
     }
    ]
   },
