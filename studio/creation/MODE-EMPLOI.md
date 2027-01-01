@@ -38,3 +38,11 @@ Programmer, quand un message contient `<!-- tiktok:ID:FICHIER -->` :
 Annuler (`verifier` répond ANNULER) : `updateScheduledPost` avec `draft: true` (aucune suppression possible), puis note `annulé`. Si c'est déjà publié, dis-le et note `publié`.
 Quand l'heure est passée, `getScheduledPosts` donne PUBLISHED et l'adresse : note `publié` avec l'adresse.
 Ne touche jamais aux autres publications de Metricool, que seb a programmées lui-même. La formule sans frais limite le nombre de publications par mois (environ 20, chaque réseau compte à part) : si Metricool parle de limite ou de paiement, arrête-toi et dis-le à seb.
+
+## Mettre en place le planning validé
+Quand un message contient `<!-- planning:ID -->`, seb a validé tout le planning affiché dans « À valider » (planning.json) :
+1. `python3 studio/creation/planning.py verifier ID`. REFUS : ne modifie rien, explique-le en une phrase.
+2. Pour chaque ligne donnée : retrouve la publication par son uuid avec `getScheduledPosts`, puis `updateScheduledPost` en gardant tous ses champs, sauf `text`, `media` et la date donnés. Cet accord est la seule exception à la règle « ne touche pas aux publications que seb a programmées ». Rien d'autre ne change.
+3. Une ligne « TIKTOK à programmer aussi » : suis la section TikTok.
+4. Relis `getScheduledPosts` pour contrôler textes, vidéos et dates, puis `planning.py noter ID /tmp/commit.txt /tmp/corps.md` et confirme à seb en deux phrases. Si une seule modification échoue, ne note rien et dis précisément laquelle.
+seb demande un changement du planning : modifie planning.json sous un NOUVEL `id` (le planning repasse alors à valider), jamais sous le même.
