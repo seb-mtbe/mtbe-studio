@@ -354,6 +354,27 @@
     "tiktok": "18:00",
     "instagram": "19:00"
    }
+  },
+  {
+   "id": "v20",
+   "heure": "18:30",
+   "note": "",
+   "version": 1,
+   "format": "video",
+   "video": "videos/v20-1.mp4",
+   "statut": "à valider",
+   "titre": "Envoie ça au pote que tu mets au défi : 40 km en une sortie",
+   "date": "2027-01-29",
+   "legendes": {
+    "instagram": "Envoie ça au pote que tu mets au défi 😏\n\n40 km en une seule sortie : c'est le défi du mois dans MTB Explorer. Ta progression s'affiche en haut de l'écran. Alors, qui le boucle en premier ?\n\nAllez, envoie-lui, et enregistre la vidéo.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #defivtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Compteurs dessinés pour la vidéo. Voix de synthèse.",
+    "facebook": "Envoie ça au pote que tu mets au défi 😏\n\n40 km en une seule sortie : c'est le défi du mois dans MTB Explorer. Ta progression s'affiche en haut de l'écran. Alors, qui le boucle en premier ?\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Compteurs dessinés pour la vidéo. Voix de synthèse.",
+    "tiktok": "Envoie ça au pote que tu mets au défi 😏 40 km en une seule sortie : le défi du mois. Qui le boucle en premier ?\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #defivtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Compteurs dessinés pour la vidéo. Voix de synthèse."
+   },
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   }
   }
  ],
  "externes": [
@@ -427,7 +448,7 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 19,
+ "dernier": 20,
  "pointes": {
   "facebook": "12:00",
   "tiktok": "18:00",
