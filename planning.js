@@ -4,8 +4,10 @@ let PL=null;
 const plEtat=()=>PL&&D&&D.planning&&D.planning.id===PL.id?D.planning.etat:'proposé';
 const plJour=p=>new Date(p.date+'T'+p.heure).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})+' · '+p.heure.replace(':',' h ');
 const plOuverts=new Set();
+// Une vidéo « à fabriquer » affiche son avancement réel dès que son rendu est déposé à la même date.
+function plAvance(p){if(p.etat!=='à fabriquer')return p.etat;const v=D.videos.find(x=>x.date===p.date&&!['écarté','à modifier'].includes(x.statut)&&(p.remplace?x.id===p.remplace:!PL.publications.some(q=>q.remplace===x.id)));return v?(v.statut==='à valider'?'rendu prêt, à valider plus bas':v.statut):p.etat;}
 function plHTML(){if(!PL)return '';const e=plEtat();
- const l=PL.publications.map((p,i)=>`<details class="pl" ${plOuverts.has(i)?'open':''} ontoggle="this.open?plOuverts.add(${i}):plOuverts.delete(${i})"><summary><small>${esc(plJour(p))}</small><b>${esc(p.titre)}</b><small>But : ${esc(p.but)} · ${esc(p.etat)}</small></summary><p class="note">${esc(p.pourquoi)} ${p.reseaux.map(n=>RES[n]).join(', ')}.</p>${p.video?rendu(p.video):''}${p.legendes?`<div class="leg">${esc(p.legendes.instagram)}</div>`:''}</details>`).join('');
+ const l=PL.publications.map((p,i)=>`<details class="pl" ${plOuverts.has(i)?'open':''} ontoggle="this.open?plOuverts.add(${i}):plOuverts.delete(${i})"><summary><small>${esc(plJour(p))}</small><b>${esc(p.titre)}</b><small>But : ${esc(p.but)} · ${esc(plAvance(p))}</small></summary><p class="note">${esc(p.pourquoi)} ${p.reseaux.map(n=>RES[n]).join(', ')}.</p>${p.video?rendu(p.video):''}${p.legendes?`<div class="leg">${esc(p.legendes.instagram)}</div>`:''}</details>`).join('');
  const corps=`<h4>Ce que je vois</h4><p>${esc(PL.constat)}</p><h4>Ce que je décide</h4><ul>${PL.decisions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Le calendrier</h4>${l}
 <h4>Ce que je retire</h4><p class="note">${Object.entries(PL.ecarter).map(([i,r])=>{const v=D.videos.find(x=>x.id===i);return v?`${esc(v.titre)} (${esc(r)})`:'';}).filter(Boolean).join(' · ')}</p>
 <h4>Comment je vérifie</h4><ul>${PL.objectifs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
