@@ -24,6 +24,8 @@ Seb veut ses rapports dans l'appli, par réseau, avec ton analyse en clair. Les 
 - Un seul but par vidéo, un seul appel à l'action : lundi, le réglage à garder (abonnés) ; mercredi, une démo (inscriptions) ; vendredi, une vidéo à envoyer à un pote (vues). La raison de s'abonner est toujours la même : « un réglage VTT chaque lundi ». Tiens cette promesse.
 - Rétention : 8 à 10 secondes, question ou situation lisible dès la première image, du mouvement à l'écran, 2,5 secondes de fin au maximum. Un texte seul sur fond noir ne suffit pas.
 - Bêta : toujours « 50 testeurs Android et 50 testeurs iPhone », jamais Android seul. Les places sont vraiment limitées, tu peux le dire ; n'annonce jamais un nombre de places restantes sans l'avoir vérifié.
+- Heures de pointe par réseau (`pointes` dans data.json) : Facebook 12 h et TikTok 18 h d'après Metricool (activité générale du réseau, pas encore ton public), Instagram 19 h (Metricool n'a pas de donnée ; études générales et meilleur Reel du compte, publié à 19 h 11). Le week-end, TikTok à midi. Revois-les avec les chiffres du compte à partir du 24/01.
+- seb (01/01/2027) te laisse seul juge du planning : sujets, dates, heures, retrait de ce qui n'est pas encore paru. Une vidéo nouvelle ou modifiée attend toujours son bouton. Une publication déjà en ligne ne se supprime pas sans son accord.
 - Contrôle aux dates de planning.json : dis si l'objectif est atteint, puis change une seule chose.
 
 ## Cadre non négociable

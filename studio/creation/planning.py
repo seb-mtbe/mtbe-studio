@@ -16,14 +16,12 @@ if action == "verifier":
     if p["id"] != ident or not accord(d): sys.exit("REFUS : pas d'accord de seb pour ce planning.")
     now = datetime.now(ZoneInfo("Europe/Paris"))
     for x in p["publications"]:
-        if "metricool" not in x: continue
-        quand = datetime.fromisoformat(f"{x['date']}T{x['heure']}").replace(tzinfo=now.tzinfo)
-        if quand < now + timedelta(minutes=10): print(f"DÉJÀ PASSÉ, ne rien modifier : {x['titre']}"); continue
-        for n, u in x["metricool"].items():
+        for n, u in x.get("metricool", {}).items():
+            quand = datetime.fromisoformat(f"{x['date']}T{x['heures'][n]}").replace(tzinfo=now.tzinfo)
+            if quand < now + timedelta(minutes=10): print(f"DÉJÀ PASSÉ, ne rien modifier : {x['titre']} ({n})"); continue
             print(json.dumps({"reseau": n, "uuid": u, "date": quand.strftime("%Y-%m-%dT%H:%M:%S"), "media": "https://seb-mtbe.github.io/mtbe-studio/" + x["video"], "texte": x["legendes"][n]}, ensure_ascii=False))
-    for i in p["tiktok"]:
-        v = next((v for v in d["videos"] if v["id"] == i), {})
-        if v.get("tiktok", {}).get("etat") == "demandé": print(f"TIKTOK à programmer aussi (voir tiktok.py) : {i} {v.get('video') or v.get('image')}")
+    for v in d["videos"]:
+        if v.get("tiktok", {}).get("etat") == "demandé" and v["statut"] in ("validé", "publié"): print(f"TIKTOK à programmer (voir tiktok.py) : {v['id']} {v.get('video') or v.get('image')}")
 elif action == "noter":
     msg, corps = (open(x, encoding="utf-8").read() for x in sys.argv[3:5])
     def change():

@@ -23,7 +23,10 @@ async function modifier(change){
 // Le changement ne vaut que pour le rendu que seb a sous les yeux.
 function modifierV(id,vu,fn){return modifier(d=>{const v=d.videos.find(x=>x.id===id);if(!v||media(v)!==vu)throw new Error('ce rendu a été remplacé par une nouvelle version, regarde-la d’abord.');fn(v);});}
 function toast(t){alert(t);}
-function fdate(v){const d=new Date(v.date+'T'+v.heure);return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+v.heure.replace(':',' h ');}
+// Chaque réseau peut avoir son heure de pointe (v.heures) ; v.heure reste l'heure commune par défaut.
+const heureDe=(v,n)=>(v.heures||{})[n]||v.heure, hTxt=h=>h.replace(':',' h ').replace(' h 00',' h');
+function fheures(v,nets){const l=(nets||Object.keys(v.legendes||{})).map(n=>[heureDe(v,n),n]).sort();return new Set(l.map(x=>x[0])).size>1?l.map(([h,n])=>`${RES[n]} ${hTxt(h)}`).join(', '):hTxt(l.length?l[0][0]:v.heure);}
+function fdate(v,n){return new Date(v.date+'T'+v.heure).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+(n?' à '+hTxt(heureDe(v,n)):' · '+fheures(v));}
 function badge(s){return '<span class="badge '+(s==='validé'?'v':s==='à modifier'?'m':'')+'">'+s+'</span>';}
 async function copier(id,net){const v=D.videos.find(x=>x.id===id);try{await navigator.clipboard.writeText(v.legendes[net]);toast('Légende copiée');}catch(e){toast('Copie impossible : sélectionne le texte.');}}
 async function publier(id,net){const c=cfg();
@@ -37,7 +40,7 @@ function note(id){const t=$('#n-'+id).value;modifierV(id,vuDe(id),v=>{v.statut='
 function card(v,full){return `<section class="card"><h3>${esc(v.titre)}${badge(v.statut)}</h3><div class="meta">${fdate(v)}</div>
 ${rendu(media(v))}
 ${full?['instagram','facebook','tiktok'].filter(n=>n in v.legendes).map(n=>`<div class="leg"><b>${n[0].toUpperCase()+n.slice(1)}</b>\n${esc(v.legendes[n]||'Story : pas de légende.')}</div><div class="row"><button onclick="copier('${v.id}','${n}')">Copier</button>${n==='tiktok'?'':`<button class="pri" onclick="publier('${v.id}','${n}')">Publier</button>`}</div>${n==='tiktok'?tkHTML(v):''}`).join(''):''}
-<div class="row"><button class="ok" onclick="setS('${v.id}','validé')">OK</button><button class="ko" onclick="note('${v.id}')">À modifier</button></div>
+<div class="row"><button class="ok" onclick="${v.statut!=='validé'&&!passe(v)?`pubProgrammer('${v.id}','${media(v)}')`:`setS('${v.id}','validé')`}">OK</button><button class="ko" onclick="note('${v.id}')">À modifier</button></div>
 <textarea id="n-${v.id}" rows="2" placeholder="Ce qu'il faut changer…">${esc(v.note||'')}</textarea></section>`;}
 
 let wk=null,sel=null;
@@ -49,7 +52,7 @@ function calHTML(){
  if(!wk){const fut=D.videos.map(v=>new Date(v.date)).filter(x=>x>=new Date(Date.now()-864e5)).sort((a,b)=>a-b)[0];wk=lundi(fut||new Date());}
  const days=[...Array(7)].map((_,i)=>{const x=new Date(wk);x.setDate(x.getDate()+i);return x;});
  const ev={};const add=(date,h,o)=>{const k=date+'|'+parseInt(h);(ev[k]=ev[k]||[]).push(o);};
- D.videos.filter(v=>v.statut!=='écarté').forEach(v=>add(v.date,v.heure,{t:'v',v}));(D.externes||[]).forEach(e=>add(e.date,e.heure,{t:'x',e}));
+ D.videos.filter(v=>v.statut!=='écarté').forEach(v=>{for(const h of new Set(Object.keys(v.legendes).map(n=>heureDe(v,n))))add(v.date,h,{t:'v',v});});(D.externes||[]).forEach(e=>add(e.date,e.heure,{t:'x',e}));
  const fmt=x=>x.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
  let h=`<div class="wkbar"><button onclick="wk.setDate(wk.getDate()-7);render()">‹</button><b>${fmt(days[0])} – ${fmt(days[6])} ${days[6].getFullYear()}</b><button onclick="wk.setDate(wk.getDate()+7);render()">›</button></div>
  <div class="grid"><div class="gh"></div>${days.map((x,i)=>`<div class="gh ${iso(x)===iso(new Date())?'today':''}">${JOURS[i]}<small>${x.getDate()}</small></div>`).join('')}`;
@@ -62,7 +65,7 @@ function nav(){history.pushState({tab,sel},'');}
 function voir(id){sel={mode:'voir',id};nav();render();}
 function slot(date,hr){sel={mode:'place',date,hr};nav();render();}
 function fermer(){if(history.state&&history.state.sel)history.back();else{sel=null;render();}}
-function placer(id){const {date,hr}=sel;sel=null;modifierV(id,vuDe(id),v=>{v.date=date;v.heure=String(hr).padStart(2,'0')+':30';});if(history.state&&history.state.sel)history.back();}
+function placer(id){const {date,hr}=sel;sel=null;modifierV(id,vuDe(id),v=>{v.date=date;v.heure=String(hr).padStart(2,'0')+':30';delete v.heures;});if(history.state&&history.state.sel)history.back();}
 function sheet(){if(sel.mode==='voir'){const v=D.videos.find(x=>x.id===sel.id);return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button>${card(v,false)}</div>`;}
  const l=D.videos.filter(v=>!['publié','écarté'].includes(v.statut));return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button><h3>${new Date(sel.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${sel.hr} h</h3><p class="note">Quelle vidéo placer ici (à ${sel.hr} h 30) ?</p>${l.map(v=>`<button class="pri" style="width:100%;margin:4px 0" onclick="placer('${v.id}')">${esc(v.titre)}</button>`).join('')}</div>`;}
 

@@ -171,6 +171,7 @@ def main():
     quand = dt.datetime.fromisoformat(f"{q['date']}T{q['heure']}").replace(tzinfo=ZoneInfo("Europe/Paris"))
     if not re.fullmatch(r"\d\d:\d\d", q["heure"]) or quand < dt.datetime.now(ZoneInfo("Europe/Paris")) - dt.timedelta(minutes=5): stop("date ou heure passée ou mal écrite (AAAA-MM-JJ, HH:MM, heure de Paris).")
     chemin = os.path.join(RACINE, "data.json"); d = json.load(open(chemin, encoding="utf-8"))
+    heures = {} if fmt == "story" or q.get("heure_unique") else {n: h for n, h in {**d.get("pointes", {}), **q.get("heures", {})}.items() if n in leg}
     v = next((x for x in d["videos"] if x["id"] == q.get("id")), None)
     if q.get("id") and not v: stop(f"{q['id']} introuvable.")
     if v and (v["statut"] == "publié" or v.get("publie")): stop("déjà publié : crée une nouvelle publication.")
@@ -179,7 +180,7 @@ def main():
     cle, ext, dos = ("video", "mp4", "videos") if fmt == "video" else ("image", "jpg", "visuels")
     rel = f"{dos}/{ident}-{n}.{ext}"; os.makedirs(os.path.join(RACINE, dos), exist_ok=True); sortie = os.path.join(RACINE, rel)
     video(q, sortie) if fmt == "video" else image(q, sortie, fmt)
-    neuf = {"id": ident, "titre": q["titre"], "date": q["date"], "heure": q["heure"], cle: rel, "format": fmt, "version": n, "legendes": leg, "statut": "à valider", "note": ""}
+    neuf = {"id": ident, "titre": q["titre"], "date": q["date"], "heure": q["heure"], **({"heures": heures} if heures else {}), cle: rel, "format": fmt, "version": n, "legendes": leg, "statut": "à valider", "note": ""}
     if v: v.clear(); v.update(neuf)
     else: d["videos"].append(neuf)
     d["dernier"] = max(d.get("dernier", 0), int(ident[1:]) if ident[1:].isdigit() else 0)

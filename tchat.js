@@ -154,8 +154,8 @@ function tkHTML(v){const e=tkEtat(v),t=v.tiktok||{},a=`'${v.id}','${media(v)}'`,
  if(e==='publié')h=`<p class="fait">✓ Publié sur TikTok${/^https:\/\/www\.tiktok\.com\//.test(t.url||'')?` · <a href="${esc(t.url)}" target="_blank" rel="noopener">voir</a>`:''}</p>`;
  else if(e==='demandé')h='<p class="note">TikTok : accord transmis, l’agent programme la publication…</p>';
  else if(e==='annulation')h='<p class="note">TikTok : annulation transmise à l’agent…</p>';
- else if(e==='programmé'){h=passe(v)?'<p class="note">TikTok : l’heure prévue est passée. L’agent confirmera au prochain relevé.</p>':`<p class="fait">✓ TikTok programmé ${esc(fdate(v))}</p>`;if(!passe(v))bt=b('','tkAnnuler','Annuler TikTok');}
- else{if(e==='échec')h='<p class="rate">TikTok : échec, regarde la réponse de l’agent.</p>';bt=b('pri','tkDemander',passe(v)?'Publier sur TikTok maintenant':'Programmer aussi sur TikTok');}
+ else if(e==='programmé'){h=passe(v,'tiktok')?'<p class="note">TikTok : l’heure prévue est passée. L’agent confirmera au prochain relevé.</p>':`<p class="fait">✓ TikTok programmé ${esc(fdate(v,'tiktok'))}</p>`;if(!passe(v,'tiktok'))bt=b('','tkAnnuler','Annuler TikTok');}
+ else{if(e==='échec')h='<p class="rate">TikTok : échec, regarde la réponse de l’agent.</p>';bt=b('pri','tkDemander',passe(v,'tiktok')?'Publier sur TikTok maintenant':'Programmer aussi sur TikTok');}
  return h+(bt?`<div class="actions">${bt}</div>`:'');}
 // L'accord est d'abord enregistré avec le rendu, puis transmis ; sans lui, l'agent refuse de programmer.
 async function tkEnvoyer(id,m,etat,phrase){const avant=(D.videos.find(x=>x.id===id)||{}).tiktok;
@@ -163,9 +163,9 @@ async function tkEnvoyer(id,m,etat,phrase){const avant=(D.videos.find(x=>x.id===
  const v=D.videos.find(x=>x.id===id);
  try{await direAgent(phrase(v),`tiktok:${id}:${m}`);return true;}
  catch(e){await modifierV(id,m,v=>{if(avant)v.tiktok=avant;else delete v.tiktok;});toast('TikTok : l’accord n’a pas pu être transmis ('+e.message+'). Réessaie.');return false;}}
-const tkAccord=(id,m)=>tkEnvoyer(id,m,'demandé',v=>passe(v)?`Publie « ${v.titre} » sur TikTok maintenant.`:`Programme « ${v.titre} » sur TikTok, ${fdate(v)}.`);
+const tkAccord=(id,m)=>tkEnvoyer(id,m,'demandé',v=>passe(v,'tiktok')?`Publie « ${v.titre} » sur TikTok maintenant.`:`Programme « ${v.titre} » sur TikTok, ${fdate(v,'tiktok')}.`);
 function tkDemander(id,m){const v=D.videos.find(x=>x.id===id);if(D.pause)return toast('Tout est en pause. Réactive dans Réglages.');
- if(!confirm(`Publier « ${v.titre} » sur TikTok ${passe(v)?'maintenant':fdate(v)} ? Tout le monde pourra le voir.`))return;unSeul(()=>tkAccord(id,m));}
+ if(!confirm(`Publier « ${v.titre} » sur TikTok ${passe(v,'tiktok')?'maintenant':fdate(v,'tiktok')} ? Tout le monde pourra le voir.`))return;unSeul(()=>tkAccord(id,m));}
 function tkAnnuler(id,m){unSeul(()=>tkEnvoyer(id,m,'annulation',v=>`Annule la publication TikTok de « ${v.titre} ».`));}
 // TikTok suit l'accord donné pour les autres réseaux, puisque la question posée le nomme.
 const tkSuit=v=>['à demander','échec','annulé'].includes(tkEtat(v)),tkActif=v=>['demandé','programmé'].includes(tkEtat(v));
@@ -178,12 +178,14 @@ function rendu(p){const e=esc(p);return /\.jpg$/.test(p)?`<img class="rendu" src
 function relancer(el){const n=+(el.dataset.n||0);if(n>40)return;el.dataset.n=n+1;el.classList.add('arrive');
  el.onloadeddata=el.onload=()=>el.classList.remove('arrive');setTimeout(()=>{if(el.isConnected)el.src=el.getAttribute('src').split('?')[0]+'?'+Date.now();},5000);}
 const heureParis=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));return {date:`${p.year}-${p.month}-${p.day}`,heure:`${p.hour}:${p.minute}`};};
-const passe=v=>{const n=heureParis(new Date());return v.date+v.heure<=n.date+n.heure;};
-const tard=v=>{const n=heureParis(new Date(Date.now()-864e5));return v.date+v.heure<n.date+n.heure;};
+// sans réseau : vrai dès que la première heure prévue est passée
+const passe=(v,r)=>{const n=heureParis(new Date());return v.date+(r?heureDe(v,r):Object.keys(v.legendes||{}).map(x=>heureDe(v,x)).sort()[0]||v.heure)<=n.date+n.heure;};
+const tard=v=>{const n=heureParis(new Date(Date.now()-864e5));return reste(v).every(x=>v.date+heureDe(v,x)<n.date+n.heure);};
 const reseauxDe=v=>['instagram','facebook'].filter(n=>n in v.legendes),nomsDe=v=>reseauxDe(v).map(n=>RES[n]).join(' et ');
+const dus=v=>reste(v).filter(n=>passe(v,n));
 const reste=v=>reseauxDe(v).filter(n=>!(v.publie||{})[n]);
 const rate=v=>reste(v).filter(n=>((v.echecs||{})[n]||0)>=2);
-function pubEnCours(){return !!D&&!D.pause&&(T.msgs||[]).some(m=>m.rep.some(r=>{const v=r.pub&&D.videos.find(x=>x.id===r.pub.id);return v&&media(v)===r.pub.media&&v.statut==='validé'&&passe(v)&&!tard(v)&&reste(v).length>rate(v).length;}));}
+function pubEnCours(){return !!D&&!D.pause&&(T.msgs||[]).some(m=>m.rep.some(r=>{const v=r.pub&&D.videos.find(x=>x.id===r.pub.id);return v&&media(v)===r.pub.media&&v.statut==='validé'&&!tard(v)&&dus(v).length>rate(v).length;}));}
 function cartePub(p){const v=D&&D.videos.find(x=>x.id===p.id);
  if(!v)return `<div class="pub"><p class="note">Ce rendu n’est plus disponible.</p></div>`;
  if(media(v)!==p.media)return `<div class="pub"><p class="note">Remplacé par une version plus récente, plus bas.</p></div>`;
@@ -195,8 +197,8 @@ function cartePub(p){const v=D&&D.videos.find(x=>x.id===p.id);
   if(v.statut==='validé'){
    if(D.pause)etat+='<p class="rate">Tout est en pause (Réglages) : rien ne part.</p>';
    else if(tard(v)){etat+='<p class="rate">L’heure prévue est dépassée de plus d’un jour : rien n’est parti.</p>';bt=b('pri','pubMaintenant','Publier maintenant');}
-   else if(passe(v))etat+=`<p class="note">Publication en cours sur ${reste(v).map(n=>RES[n]).join(' et ')}… Compte quelques minutes, l’appli peut être fermée.</p>`;
-   else{etat+=`<p class="fait">✓ Programmé ${esc(fdate(v))}</p>`;bt=b('pri','pubMaintenant','Publier maintenant')+b('','pubAnnuler','Annuler');}
+   else if(dus(v).length)etat+=`<p class="note">Publication en cours sur ${dus(v).map(n=>RES[n]).join(' et ')}… Compte quelques minutes, l’appli peut être fermée.</p>`;
+   else{etat+=`<p class="fait">✓ Programmé ${esc(fdate({...v,legendes:Object.fromEntries(reste(v).map(n=>[n,'']))}))}</p>`;bt=b('pri','pubMaintenant','Publier maintenant')+(faits.length?'':b('','pubAnnuler','Annuler'));}
   }else bt=b('ok','pubMaintenant','Publier maintenant')+(passe(v)?'':b('pri','pubProgrammer','Programmer '+esc(fdate(v))))+b('','pubModifier','Modifier');}
  const tk='tiktok' in v.legendes?`<div class="leg"><b>TikTok</b>\n${esc(v.legendes.tiktok)}</div><div class="row"><button onclick="copier('${v.id}','tiktok')">Copier</button><button onclick="partager(${a})">Envoyer vers TikTok</button></div>`:'';
  return `<div class="pub">${rendu(p.media)}<b>${esc(v.titre)}</b><p class="note">${v.format==='story'?'Story Instagram':esc(nomsDe(v))}</p>
@@ -207,7 +209,7 @@ function pubMaintenant(id,m){const v=D.videos.find(x=>x.id===id);
  if(D.pause)return toast('Tout est en pause. Réactive dans Réglages.');
  if(!confirm(`Publier « ${v.titre} » maintenant sur ${[...reste(v).map(n=>RES[n]),...(tkSuit(v)?['TikTok']:[])].join(', ')} ? Tout le monde pourra le voir.`))return;
  const tk=tkSuit(v);
- unSeul(async()=>{if(await modifierV(id,m,v=>{Object.assign(v,heureParis(new Date()),{statut:'validé',note:''});delete v.echecs;})&&tk)await tkAccord(id,m);});}
+ unSeul(async()=>{if(await modifierV(id,m,v=>{Object.assign(v,heureParis(new Date()),{statut:'validé',note:''});delete v.echecs;delete v.heures;})&&tk)await tkAccord(id,m);});}
 function pubProgrammer(id,m){const v=D.videos.find(x=>x.id===id);
  if(!confirm(`Publier « ${v.titre} » ${fdate(v)} sur ${[...reseauxDe(v).map(n=>RES[n]),...(tkSuit(v)?['TikTok']:[])].join(', ')} ? Ça partira tout seul.`))return;const tk=tkSuit(v);
  unSeul(async()=>{if(await modifierV(id,m,v=>{v.statut='validé';v.note='';})&&tk)await tkAccord(id,m);});}
