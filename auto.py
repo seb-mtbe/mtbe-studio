@@ -8,12 +8,13 @@ from horaires import prevu
 d = json.load(open("data.json", encoding="utf-8"))
 if d.get("pause") or os.path.exists("PAUSE"):
     print("En pause : rien n'est publié."); sys.exit(0)
-if not os.environ.get("META_ACCESS_TOKEN"):
-    print("Clé Meta absente."); sys.exit(0)
+from meta import COMPTES, compte_de, jeton
 now = dt.datetime.now(ZoneInfo("Europe/Paris"))
 for v in d["videos"]:
     if v.get("statut") not in ("validé", "publié"): continue
-    nets = [n for n in ("instagram", "facebook") if n in v["legendes"]]
+    cpt = compte_de(v)
+    if not jeton(cpt): print(f"{v['id']} : clé Meta de « {COMPTES[cpt]['nom']} » absente, ignoré."); continue
+    nets = [n for n in COMPTES[cpt]["reseaux"] if n in v["legendes"]]
     for net in nets:
         if net in v.get("publie", {}): continue
         when = prevu(v, net)

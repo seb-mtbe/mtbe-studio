@@ -10,6 +10,7 @@ def charge(t): return next((v for v in json.loads(t)["videos"] if v["id"] == ide
 action, ident = sys.argv[1:3]
 if action == "verifier":
     lance("git", "fetch", "-q", "origin", "main"); d = lance("git", "show", "origin/main:data.json").stdout; v = charge(d); t = v.get("tiktok", {}); f = v.get("video") or v.get("image")
+    if (v.get("compte") or "mtbe") != "mtbe": sys.exit("REFUS : ce n'est pas une publication MTB Explorer. Le TikTok perso de seb (@mtb.roue.carree) ne passe JAMAIS par la marque Metricool de MTB Explorer : publication à la main.")
     if json.loads(d).get("pause"): sys.exit("REFUS : tout est en pause.")
     if t.get("etat") == "annulation": print("ANNULER dans Metricool, uuid", t.get("uuid", "à retrouver par le texte")); sys.exit()
     if t.get("etat") != "demandé" or t.get("media") != f or sys.argv[3] != f: sys.exit("REFUS : pas d'accord de seb pour ce rendu précis.")

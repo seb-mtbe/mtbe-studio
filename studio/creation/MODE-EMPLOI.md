@@ -50,3 +50,10 @@ seb demande un changement du planning : modifie planning.json sous un NOUVEL `id
 ## Retirer une publication déjà en ligne
 
 Seulement si seb le demande : c'est définitif. Liste dans `retraits.json` (réseau, identifiant de `stats.json`, début du texte, raison), fusionne, puis lance `retirer.yml` à blanc (`essai_a_blanc=true`), lis le résultat, et seulement ensuite pour de vrai. La trace et les derniers chiffres restent dans `retires.json`. TikTok : aucun outil ne le permet, seb le fait dans l'appli TikTok.
+
+## Compte perso « Roue Carrée » (seb, 01/01/2027) : séparation stricte
+- Deux comptes : `mtbe` (par défaut : MTB Explorer, @mtbexplorer.fr, TikTok @mtb.explorer.fr) et `roue-carree` (perso de seb : Instagram @roue.carree, TikTok @mtb.roue.carree). Champ `compte` de chaque publication dans data.json ; le filtre « Roue Carrée » de l'appli n'affiche que le perso.
+- Une vidéo du projet « compte perso roue caree » arrive par `python3 studio/creation/externe.py demande.json commit.txt corps.md` (format en tête du fichier ; `--essai` pour tester sans rien mettre en ligne). Elle est déposée « à valider » sous le compte perso, jamais publiée sans le bouton de seb. Refusé : autre compte, mention de MTB Explorer ou du lien Tally dans la légende, Reel qui n'est pas 1080×1920 de 3 à 90 s.
+- Publication : Instagram seulement, par l'appli, avec la clé `RC_META_ACCESS_TOKEN` (saisie par seb dans les secrets GitHub, jamais dans le chat). Le code vérifie que le compte Instagram trouvé est bien @roue.carree (et @mtbexplorer.fr pour l'autre) : sinon rien ne part. TikTok et Facebook perso : à la main (la formule sans frais de Metricool n'accepte qu'UNE marque, celle de MTB Explorer) ; `tiktok.py` refuse tout ce qui n'est pas MTB Explorer.
+- Ton de l'agent pour le perso : voix de seb, simple, sans slogan MTB Explorer, sans lien bêta, sans rapports de croissance.
+- Pas encore de relevé de statistiques pour le perso (à ajouter une fois la clé en place).

@@ -13,6 +13,14 @@ async function load(){let ok=false;
  try{AN=await (await fetch('analyse.json?'+Date.now())).json();}catch(e){AN=null;}
  try{PL=await (await fetch('planning.json?'+Date.now())).json();}catch(e){PL=null;}render();}
 const media=v=>v.image||v.video;
+// Deux comptes séparés : MTB Explorer (par défaut) et Roue Carrée (perso de seb). Tout ce qui est perso porte compte:'roue-carree'.
+const CPT={'mtbe':{nom:'MTB Explorer',ig:'mtbexplorer.fr'},'roue-carree':{nom:'Roue Carrée (perso)',ig:'roue.carree',tk:'mtb.roue.carree'}};
+const cptDe=v=>CPT[v.compte||'mtbe']?(v.compte||'mtbe'):'mtbe';
+const cptBadge=v=>`<span class="cpt ${cptDe(v)}">${CPT[cptDe(v)].nom}</span>`;
+let cpt=LS.getItem('cpt')||'tous';
+const duCompte=v=>cpt==='tous'||cptDe(v)===cpt;
+function setCpt(c){cpt=c;LS.setItem('cpt',c);render();}
+const cptBar=()=>segm([['tous','Tous'],['mtbe','MTB Explorer'],['roue-carree','Roue Carrée']],cpt,'setCpt');
 // Applique UN changement sur la dernière version en ligne : n'écrase ni les ajouts de l'agent, ni le journal de publication.
 async function modifier(change){
  if(!cfg().tok){change(D);const loc={};D.videos.forEach(v=>loc[v.id]={statut:v.statut,note:v.note,date:v.date,heure:v.heure,media:media(v)});LS.setItem('loc',JSON.stringify(loc));render();toast('Enregistré sur ce téléphone seulement : il manque le jeton (Réglages).');return true;}
@@ -32,12 +40,12 @@ async function copier(id,net){const v=D.videos.find(x=>x.id===id);try{await navi
 async function publier(id,net){const c=cfg();
  if(D.pause){return toast('Tout est en pause. Réactive dans Réglages.');}
  const v=D.videos.find(x=>x.id===id); if(v.statut!=='validé')return toast('Valide d’abord la vidéo.');
- if(!confirm('Publier pour de vrai sur '+net+' ?'))return;
+ if(!confirm('Publier pour de vrai sur '+net+' du compte « '+CPT[cptDe(v)].nom+' » (@'+CPT[cptDe(v)].ig+') ?'))return;
  try{await gh('/actions/workflows/publier.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs:{id:id+'-'+net,essai_a_blanc:'false'}})});toast('Publication lancée sur '+net+'.');}catch(e){toast('Échec : '+e.message);}}
 const vuDe=id=>media(D.videos.find(x=>x.id===id));
 function setS(id,s){modifierV(id,vuDe(id),v=>{v.statut=s;if(s==='validé')v.note='';});}
 function note(id){const t=$('#n-'+id).value;modifierV(id,vuDe(id),v=>{v.statut='à modifier';v.note=t;});}
-function card(v,full){return `<section class="card"><h3>${esc(v.titre)}${badge(v.statut)}</h3><div class="meta">${fdate(v)}</div>
+function card(v,full){return `<section class="card"><h3>${esc(v.titre)}${badge(v.statut)}</h3><div class="meta">${cptBadge(v)} @${CPT[cptDe(v)].ig} · ${fdate(v)}</div>
 ${rendu(media(v))}
 ${full?['instagram','facebook','tiktok'].filter(n=>n in v.legendes).map(n=>`<div class="leg"><b>${n[0].toUpperCase()+n.slice(1)}</b>\n${esc(v.legendes[n]||'Story : pas de légende.')}</div><div class="row"><button onclick="copier('${v.id}','${n}')">Copier</button>${n==='tiktok'?'':`<button class="pri" onclick="publier('${v.id}','${n}')">Publier</button>`}</div>${n==='tiktok'?tkHTML(v):''}`).join(''):''}
 <div class="row"><button class="ok" onclick="${v.statut!=='validé'&&!passe(v)?`pubProgrammer('${v.id}','${media(v)}')`:`setS('${v.id}','validé')`}">OK</button><button class="ko" onclick="note('${v.id}')">À modifier</button></div>
@@ -52,7 +60,7 @@ function calHTML(){
  if(!wk){const fut=D.videos.map(v=>new Date(v.date)).filter(x=>x>=new Date(Date.now()-864e5)).sort((a,b)=>a-b)[0];wk=lundi(fut||new Date());}
  const days=[...Array(7)].map((_,i)=>{const x=new Date(wk);x.setDate(x.getDate()+i);return x;});
  const ev={};const add=(date,h,o)=>{const k=date+'|'+parseInt(h);(ev[k]=ev[k]||[]).push(o);};
- D.videos.filter(v=>v.statut!=='écarté').forEach(v=>{for(const h of new Set(Object.keys(v.legendes).map(n=>heureDe(v,n))))add(v.date,h,{t:'v',v});});(D.externes||[]).forEach(e=>add(e.date,e.heure,{t:'x',e}));
+ D.videos.filter(v=>v.statut!=='écarté'&&duCompte(v)).forEach(v=>{for(const h of new Set(Object.keys(v.legendes).map(n=>heureDe(v,n))))add(v.date,h,{t:'v',v});});(cpt==='roue-carree'?[]:(D.externes||[])).forEach(e=>add(e.date,e.heure,{t:'x',e}));
  const fmt=x=>x.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
  let h=`<div class="wkbar"><button onclick="wk.setDate(wk.getDate()-7);render()">‹</button><b>${fmt(days[0])} – ${fmt(days[6])} ${days[6].getFullYear()}</b><button onclick="wk.setDate(wk.getDate()+7);render()">›</button></div>
  <div class="grid"><div class="gh"></div>${days.map((x,i)=>`<div class="gh ${iso(x)===iso(new Date())?'today':''}">${JOURS[i]}<small>${x.getDate()}</small></div>`).join('')}`;
@@ -70,10 +78,10 @@ function sheet(){if(sel.mode==='voir'){const v=D.videos.find(x=>x.id===sel.id);r
  const l=D.videos.filter(v=>!['publié','écarté'].includes(v.statut));return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button><h3>${new Date(sel.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${sel.hr} h</h3><p class="note">Quelle vidéo placer ici (à ${sel.hr} h 30) ?</p>${l.map(v=>`<button class="pri" style="width:100%;margin:4px 0" onclick="placer('${v.id}')">${esc(v.titre)}</button>`).join('')}</div>`;}
 
 function render(){document.body.dataset.tab=tab;$('#pause').hidden=!D.pause;const el=$('#vue');
- if(tab==='valider'){const l=D.videos.filter(v=>!['publié','écarté'].includes(v.statut));el.innerHTML=plHTML()+(l.length?l.map(v=>card(v,true)).join(''):'<p class="note">Rien d’autre à valider pour le moment.</p>')+ecartesHTML();}
+ if(tab==='valider'){const l=D.videos.filter(v=>!['publié','écarté'].includes(v.statut)&&duCompte(v));el.innerHTML=cptBar()+(cpt==='roue-carree'?'':plHTML())+(l.length?l.map(v=>card(v,true)).join(''):'<p class="note">Rien d’autre à valider pour le moment.</p>')+ecartesHTML();}
  else if(tab==='tchat'){tchatVue(el);}
- else if(tab==='stats'){el.innerHTML=statsHTML();}
- else if(tab==='calendrier'){el.innerHTML=calHTML();}
+ else if(tab==='stats'){el.innerHTML=cptBar()+(cpt==='roue-carree'?'<section class="card"><h3>Roue Carrée (perso)</h3><p class="note">Pas encore de relevé pour ce compte : les statistiques de l’appli (onglets Tout, Instagram, TikTok, Facebook) sont celles de MTB Explorer uniquement et ne sont jamais mélangées avec le perso. Le relevé Roue Carrée sera ajouté quand sa clé Meta sera en place.</p></section>':statsHTML());}
+ else if(tab==='calendrier'){el.innerHTML=cptBar()+calHTML();}
  else{const c=cfg();el.innerHTML=`<section class="card"><h3>Réglages</h3>
 <label class="note">Dépôt GitHub</label><input id="r" value="${c.repo}">
 <label class="note">Jeton GitHub (reste sur ce téléphone, jamais envoyé ailleurs)</label><input id="t" type="password" value="${c.tok}" placeholder="github_pat_…">

@@ -2,7 +2,7 @@
 """Publie un élément de data.json : vidéo (Reel Instagram, vidéo de Page Facebook), image ou story (Instagram).
 Usage : publier.py ID-RESEAU (ex. v1-instagram). DRY_RUN=1 : essai à blanc."""
 import json, os, sys, time, urllib.parse, urllib.request
-from meta import decouvrir
+from meta import decouvrir, compte_de, jeton, COMPTES
 API = "https://graph.facebook.com/v25.0"
 SITE = "https://seb-mtbe.github.io/mtbe-studio/"
 
@@ -25,11 +25,13 @@ def main():
     if not v: sys.exit(f"vidéo {vid} introuvable")
     if v["statut"] not in ("validé", "publié"): sys.exit(f"statut « {v['statut']} » : validation de seb requise.")
     if net in v.get("publie", {}): sys.exit(f"{net} déjà publié le {v['publie'][net]}.")
+    cpt = compte_de(v)
+    if net not in COMPTES[cpt]["reseaux"]: sys.exit(f"{net} : pas prévu pour le compte « {COMPTES[cpt]['nom']} » (TikTok et Facebook de ce compte : à la main).")
     img, story = v.get("image"), v.get("format") == "story"
     cap, url = v["legendes"].get(net), SITE + (img or v["video"])
     if net not in ("instagram", "facebook") or cap is None or (not cap and not story): sys.exit("réseau non prévu pour cet élément (TikTok se publie à la main)")
     if story and net != "instagram": sys.exit("les stories ne partent que sur Instagram")
-    print(f"[{'ESSAI' if dry else 'RÉEL'}] {net} · {url}\n{cap}")
+    print(f"[{'ESSAI' if dry else 'RÉEL'}] {COMPTES[cpt]['nom']} · {net} · {url}\n{cap}")
     if dry: return
     for _ in range(20):  # le fichier doit être en ligne avant que Meta vienne le chercher
         try:
@@ -37,7 +39,7 @@ def main():
         except OSError: time.sleep(15)
     else: sys.exit("fichier pas encore en ligne")
     if net == "instagram":
-        tok = os.environ["META_ACCESS_TOKEN"]; _, _, ig = decouvrir()
+        _, _, ig = decouvrir(cpt); tok = jeton(cpt)
         c = post(f"{ig}/media", {**({"media_type": "STORIES", "image_url": url} if story else {"image_url": url, "caption": cap} if img
             else {"media_type": "REELS", "video_url": url, "caption": cap}), "access_token": tok})["id"]
         for _ in range(60):
@@ -48,7 +50,7 @@ def main():
         else: sys.exit("délai dépassé")
         print("publié :", post(f"{ig}/media_publish", {"creation_id": c, "access_token": tok}))
     elif net == "facebook":
-        page, tok, _ = decouvrir()
+        page, tok, _ = decouvrir(cpt)
         print("publié :", post(f"{page}/photos", {"url": url, "caption": cap, "access_token": tok}) if img
               else post(f"{page}/videos", {"file_url": url, "description": cap, "access_token": tok}))
     else:

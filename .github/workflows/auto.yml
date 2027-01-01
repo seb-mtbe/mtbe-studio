@@ -19,6 +19,7 @@ jobs:
       - name: Publier ce qui est validé et dû
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          RC_META_ACCESS_TOKEN: ${{ secrets.RC_META_ACCESS_TOKEN }}
         run: python3 auto.py
       - name: Enregistrer le journal
         if: always()

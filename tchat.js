@@ -148,7 +148,7 @@ async function direAgent(texte,marque=''){
  (T.msgs=T.msgs||[]).push({n:f.number,le:f.created_at,texte,medias:[],rep:[]});if(tab==='tchat')filTchat(true);planifier();}
 
 // --- TikTok, programmé par l'agent dans Metricool, seulement après l'accord donné ici ---
-const tkEtat=v=>'tiktok' in v.legendes?((v.tiktok||{}).etat||'à demander'):null;
+const tkEtat=v=>v.compte==='roue-carree'?null:'tiktok' in v.legendes?((v.tiktok||{}).etat||'à demander'):null;
 function tkHTML(v){const e=tkEtat(v),t=v.tiktok||{},a=`'${v.id}','${media(v)}'`,b=(c,f,x)=>`<button class="${c}" onclick="${f}(${a})">${x}</button>`;if(!e)return '';
  let h='',bt='';
  if(e==='publié')h=`<p class="fait">✓ Publié sur TikTok${/^https:\/\/www\.tiktok\.com\//.test(t.url||'')?` · <a href="${esc(t.url)}" target="_blank" rel="noopener">voir</a>`:''}</p>`;
@@ -201,7 +201,7 @@ function cartePub(p){const v=D&&D.videos.find(x=>x.id===p.id);
    else{etat+=`<p class="fait">✓ Programmé ${esc(fdate({...v,legendes:Object.fromEntries(reste(v).map(n=>[n,'']))}))}</p>`;bt=b('pri','pubMaintenant','Publier maintenant')+(faits.length?'':b('','pubAnnuler','Annuler'));}
   }else bt=b('ok','pubMaintenant','Publier maintenant')+(passe(v)?'':b('pri','pubProgrammer','Programmer '+esc(fdate(v))))+b('','pubModifier','Modifier');}
  const tk='tiktok' in v.legendes?`<div class="leg"><b>TikTok</b>\n${esc(v.legendes.tiktok)}</div><div class="row"><button onclick="copier('${v.id}','tiktok')">Copier</button><button onclick="partager(${a})">Envoyer vers TikTok</button></div>`:'';
- return `<div class="pub">${rendu(p.media)}<b>${esc(v.titre)}</b><p class="note">${v.format==='story'?'Story Instagram':esc(nomsDe(v))}</p>
+ return `<div class="pub">${rendu(p.media)}<b>${esc(v.titre)}</b><p class="note">${cptBadge(v)} ${v.format==='story'?'Story Instagram':esc(nomsDe(v))}</p>
 <details><summary>Voir les légendes</summary>${reseauxDe(v).map(n=>`<div class="leg"><b>${RES[n]}</b>\n${esc(v.legendes[n]||'Story : pas de légende.')}</div>`).join('')}${tk}</details>${etat}${bt?`<div class="actions">${bt}</div>`:''}${v.statut==='validé'||v.statut==='publié'||!['à demander',null].includes(tkEtat(v))?tkHTML(v):''}</div>`;}
 let pubOccupe=false;
 async function unSeul(f){if(pubOccupe)return;pubOccupe=true;try{await f();}finally{pubOccupe=false;}planifier();}

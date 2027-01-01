@@ -23,6 +23,7 @@ jobs:
         env:
           DRY_RUN: ${{ inputs.essai_a_blanc && '1' || '0' }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          RC_META_ACCESS_TOKEN: ${{ secrets.RC_META_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
