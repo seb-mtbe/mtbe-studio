@@ -35,7 +35,7 @@ function setS(id,s){modifierV(id,vuDe(id),v=>{v.statut=s;if(s==='validé')v.note
 function note(id){const t=$('#n-'+id).value;modifierV(id,vuDe(id),v=>{v.statut='à modifier';v.note=t;});}
 function card(v,full){return `<section class="card"><h3>${esc(v.titre)}${badge(v.statut)}</h3><div class="meta">${fdate(v)}</div>
 ${rendu(media(v))}
-${full?['instagram','facebook','tiktok'].filter(n=>n in v.legendes).map(n=>`<div class="leg"><b>${n[0].toUpperCase()+n.slice(1)}</b>\n${esc(v.legendes[n]||'Story : pas de légende.')}</div><div class="row"><button onclick="copier('${v.id}','${n}')">Copier</button>${n==='tiktok'?'<a href="https://www.tiktok.com/creator-center/upload" target="_blank" style="text-decoration:none"><button style="width:100%" class="pri">Ouvrir TikTok</button></a>':`<button class="pri" onclick="publier('${v.id}','${n}')">Publier</button>`}</div>`).join(''):''}
+${full?['instagram','facebook','tiktok'].filter(n=>n in v.legendes).map(n=>`<div class="leg"><b>${n[0].toUpperCase()+n.slice(1)}</b>\n${esc(v.legendes[n]||'Story : pas de légende.')}</div><div class="row"><button onclick="copier('${v.id}','${n}')">Copier</button>${n==='tiktok'?'':`<button class="pri" onclick="publier('${v.id}','${n}')">Publier</button>`}</div>${n==='tiktok'?tkHTML(v):''}`).join(''):''}
 <div class="row"><button class="ok" onclick="setS('${v.id}','validé')">OK</button><button class="ko" onclick="note('${v.id}')">À modifier</button></div>
 <textarea id="n-${v.id}" rows="2" placeholder="Ce qu'il faut changer…">${esc(v.note||'')}</textarea></section>`;}
 

@@ -465,46 +465,76 @@
   "tiktok": {
    "abonnes": [
     {
-     "date": "2026-12-27",
+     "date": "2026-12-24",
      "valeur": 1
+    },
+    {
+     "date": "2026-12-28",
+     "valeur": 1
+    },
+    {
+     "date": "2026-12-31",
+     "valeur": 3
     }
    ],
    "videos": [
     {
-     "id": "tk-2026-12-29",
-     "titre": "Quel est le sentier que tu rêves de découvrir",
-     "date": "2026-12-29",
+     "id": "tk-2026-12-31",
+     "titre": "Ton VTT te tape dans les bras en descente ? 🤔",
+     "date": "2026-12-31",
+     "heure": "12:31",
      "format": "Vidéo",
-     "vues": 107,
+     "vues": 233,
+     "likes": 2,
+     "commentaires": 0,
+     "partages": 0
+    },
+    {
+     "id": "tk-2026-12-30",
+     "titre": "Comment tu règles ta suspension ?",
+     "date": "2026-12-30",
+     "heure": "13:30",
+     "format": "Image",
+     "vues": 72,
      "likes": 1,
      "commentaires": 0,
-     "partages": 0,
-     "approx": true
+     "partages": 0
+    },
+    {
+     "id": "tk-2026-12-29",
+     "titre": "Quel est le sentier que tu rêves de découvrir près de chez toi ?",
+     "date": "2026-12-29",
+     "heure": "19:09",
+     "format": "Vidéo",
+     "vues": 222,
+     "likes": 4,
+     "commentaires": 0,
+     "partages": 0
     },
     {
      "id": "tk-2026-12-27",
-     "titre": "Et si une seule appli suffisait pour tes sorties VTT ?",
+     "titre": "Et si une seule appli suffisait pour tes sorties VTT ? 🤘",
      "date": "2026-12-27",
+     "heure": "18:32",
      "format": "Vidéo",
-     "vues": 243,
+     "vues": 246,
      "likes": 6,
      "commentaires": 2,
-     "partages": 0,
-     "approx": true
+     "partages": 0
     },
     {
      "id": "tk-2026-12-25",
-     "titre": "Vidéo du 25 décembre",
+     "titre": "🎄 Joyeux Noël les riders !",
      "date": "2026-12-25",
+     "heure": "18:30",
      "format": "Vidéo",
-     "vues": 232,
+     "vues": 234,
      "likes": 5,
      "commentaires": 0,
-     "partages": 0,
-     "approx": true
+     "partages": 0
     }
    ],
-   "source": "Captures Metricool du 31/12/2026 : total exact (582 vues), répartition par vidéo lue sur la courbe."
+   "source": "Chiffres Metricool du 1er janvier 2027."
   }
  },
  "note": "Relevés du 27/12 repris du dossier de passation. Instagram et Facebook se remplissent seuls une fois la clé Meta saisie ; TikTok se saisit à la main."

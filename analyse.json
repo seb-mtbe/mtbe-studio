@@ -1,8 +1,8 @@
 {
  "maj": "2027-01-01",
  "general": {
-  "constat": "Facebook amène le plus de vues (933), devant TikTok (582) et Instagram (380). Mais Facebook ne fait réagir personne : 0 interaction, contre 14 sur TikTok et 12 sur Instagram.",
-  "sens": "Les trois réseaux n’ont pas le même rôle. Facebook montre la marque, TikTok et Instagram créent l’échange. Partout, la vidéo est regardée 2 à 4 secondes : l’accroche est le point faible. Avec 3 à 5 publications par réseau, ce sont des tendances, pas des certitudes.",
+  "constat": "TikTok amène le plus de vues (1 007), devant Facebook (933) et Instagram (380). Instagram fait le mieux réagir : 3 interactions pour 100 vues, contre 2 sur TikTok et aucune sur Facebook.",
+  "sens": "Chaque réseau montre tes vidéos à un premier petit public, puis s’arrête là. Instagram et Facebook disent pourquoi : on regarde 2 à 4 secondes. L’accroche est donc le point faible. Avec 4 ou 5 publications par réseau, ce sont des tendances, pas des certitudes.",
   "decision": "Je publie chaque vidéo sur les trois réseaux, en Reels de 8 secondes avec l’accroche dans les 2 premières. Je garde le rythme d’une publication tous les deux jours et j’arrête les images après le 7 janvier.",
   "controle": {
    "date": "2027-01-10",
@@ -19,12 +19,12 @@
   }
  },
  "tiktok": {
-  "constat": "582 vues pour 3 vidéos, 12 j’aime, 2 commentaires, aucun partage, aucun nouvel abonné. La vidéo « une seule appli » fait environ 243 vues, la question sur le sentier rêvé environ 107.",
-  "sens": "C’est l’inverse d’Instagram : ici, montrer l’appli marche mieux que poser une question. Et on regarde sans s’abonner, parce que rien n’annonce la prochaine vidéo.",
-  "decision": "J’alterne une vidéo qui montre l’appli et une vidéo question, au lieu de ne faire que des questions. Celle du 13 janvier, la carte avec ses sentiers colorés, sert de test.",
+  "constat": "1 007 vues pour 5 publications. Les 4 vidéos font presque le même score, 222 à 246 vues, quel que soit le sujet. L’image n’en fait que 72. Tu as 3 abonnés au lieu de 1.",
+  "sens": "TikTok donne à chaque vidéo un premier public d’environ 230 personnes, puis ne pousse pas plus loin : aucune n’a été partagée. Le sujet n’est pas en cause, il manque une raison de rester et de partager.",
+  "decision": "Plus d’images sur TikTok, seulement des vidéos. Je les raccourcis à 8 secondes et je vise le partage : une situation que tout vététiste veut envoyer à un pote. La crevaison du 3 janvier sert de test.",
   "controle": {
-   "date": "2027-01-15",
-   "critere": "La vidéo de la carte au-dessus de 250 vues, et un premier nouvel abonné."
+   "date": "2027-01-10",
+   "critere": "Une vidéo au-dessus de 300 vues et un premier partage."
   }
  },
  "facebook": {

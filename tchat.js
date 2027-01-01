@@ -142,6 +142,35 @@ async function envoyerTchat(){
   T.envoi='';if($('#msg')){$('#msg').value='';$('#msg').style.height='auto';}jointsVue();filTchat(true);planifier();
  }catch(e){T.info='Non envoyé : '+([401,403,404].includes(e.status)?'le jeton n’a pas les droits sur le dépôt privé (voir Réglages)':e.message)+'. Ton message est gardé, tu peux réessayer.';etat('');}}
 
+// Message envoyé par un bouton de l'appli : même chemin qu'un message écrit, donc même réponse rapide de l'agent.
+async function direAgent(texte,marque=''){
+ const f=await tapi('/issues',{method:'POST',body:JSON.stringify({title:'Tchat du '+new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}),labels:[TCHAT_LABEL],body:texte+(marque?`\n\n<!-- ${marque} -->`:'')})});
+ (T.msgs=T.msgs||[]).push({n:f.number,le:f.created_at,texte,medias:[],rep:[]});if(tab==='tchat')filTchat(true);planifier();}
+
+// --- TikTok, programmé par l'agent dans Metricool, seulement après l'accord donné ici ---
+const tkEtat=v=>'tiktok' in v.legendes?((v.tiktok||{}).etat||'à demander'):null;
+function tkHTML(v){const e=tkEtat(v),t=v.tiktok||{},a=`'${v.id}','${media(v)}'`,b=(c,f,x)=>`<button class="${c}" onclick="${f}(${a})">${x}</button>`;if(!e)return '';
+ let h='',bt='';
+ if(e==='publié')h=`<p class="fait">✓ Publié sur TikTok${/^https:\/\/www\.tiktok\.com\//.test(t.url||'')?` · <a href="${esc(t.url)}" target="_blank" rel="noopener">voir</a>`:''}</p>`;
+ else if(e==='demandé')h='<p class="note">TikTok : accord transmis, l’agent programme la publication…</p>';
+ else if(e==='annulation')h='<p class="note">TikTok : annulation transmise à l’agent…</p>';
+ else if(e==='programmé'){h=passe(v)?'<p class="note">TikTok : l’heure prévue est passée. L’agent confirmera au prochain relevé.</p>':`<p class="fait">✓ TikTok programmé ${esc(fdate(v))}</p>`;if(!passe(v))bt=b('','tkAnnuler','Annuler TikTok');}
+ else{if(e==='échec')h='<p class="rate">TikTok : échec, regarde la réponse de l’agent.</p>';bt=b('pri','tkDemander',passe(v)?'Publier sur TikTok maintenant':'Programmer aussi sur TikTok');}
+ return h+(bt?`<div class="actions">${bt}</div>`:'');}
+// L'accord est d'abord enregistré avec le rendu, puis transmis ; sans lui, l'agent refuse de programmer.
+async function tkEnvoyer(id,m,etat,phrase){const avant=(D.videos.find(x=>x.id===id)||{}).tiktok;
+ if(!await modifierV(id,m,v=>{v.tiktok={...(v.tiktok||{}),etat,media:m};}))return false;
+ const v=D.videos.find(x=>x.id===id);
+ try{await direAgent(phrase(v),`tiktok:${id}:${m}`);return true;}
+ catch(e){await modifierV(id,m,v=>{if(avant)v.tiktok=avant;else delete v.tiktok;});toast('TikTok : l’accord n’a pas pu être transmis ('+e.message+'). Réessaie.');return false;}}
+const tkAccord=(id,m)=>tkEnvoyer(id,m,'demandé',v=>passe(v)?`Publie « ${v.titre} » sur TikTok maintenant.`:`Programme « ${v.titre} » sur TikTok, ${fdate(v)}.`);
+function tkDemander(id,m){const v=D.videos.find(x=>x.id===id);if(D.pause)return toast('Tout est en pause. Réactive dans Réglages.');
+ if(!confirm(`Publier « ${v.titre} » sur TikTok ${passe(v)?'maintenant':fdate(v)} ? Tout le monde pourra le voir.`))return;unSeul(()=>tkAccord(id,m));}
+function tkAnnuler(id,m){unSeul(()=>tkEnvoyer(id,m,'annulation',v=>`Annule la publication TikTok de « ${v.titre} ».`));}
+// TikTok suit l'accord donné pour les autres réseaux, puisque la question posée le nomme.
+const tkSuit=v=>['à demander','échec','annulé'].includes(tkEtat(v)),tkActif=v=>['demandé','programmé'].includes(tkEtat(v));
+const rafraichirTk=()=>unSeul(async()=>{try{await direAgent('Actualise mes chiffres TikTok et ton analyse.');toast('Demande envoyée : réponse dans le tchat, puis rouvre les rapports.');}catch(e){toast('Non envoyé : '+e.message);}});
+
 // --- Rendus à valider, directement dans le tchat ---
 function lirePub(b){const m=(b||'').match(/<!-- publication:(v\d+):((?:visuels|videos)\/v\d+-\d+\.(?:jpg|mp4)) -->/);return m?{id:m[1],media:m[2]}:null;}
 // Un rendu tout neuf met environ une minute à être en ligne : on réessaie tout seul.
@@ -169,19 +198,21 @@ function cartePub(p){const v=D&&D.videos.find(x=>x.id===p.id);
    else if(passe(v))etat+=`<p class="note">Publication en cours sur ${reste(v).map(n=>RES[n]).join(' et ')}… Compte quelques minutes, l’appli peut être fermée.</p>`;
    else{etat+=`<p class="fait">✓ Programmé ${esc(fdate(v))}</p>`;bt=b('pri','pubMaintenant','Publier maintenant')+b('','pubAnnuler','Annuler');}
   }else bt=b('ok','pubMaintenant','Publier maintenant')+(passe(v)?'':b('pri','pubProgrammer','Programmer '+esc(fdate(v))))+b('','pubModifier','Modifier');}
- const tk='tiktok' in v.legendes?`<div class="leg"><b>TikTok (à publier par toi)</b>\n${esc(v.legendes.tiktok)}</div><div class="row"><button onclick="copier('${v.id}','tiktok')">Copier</button><button onclick="partager(${a})">Envoyer vers TikTok</button></div>`:'';
+ const tk='tiktok' in v.legendes?`<div class="leg"><b>TikTok</b>\n${esc(v.legendes.tiktok)}</div><div class="row"><button onclick="copier('${v.id}','tiktok')">Copier</button><button onclick="partager(${a})">Envoyer vers TikTok</button></div>`:'';
  return `<div class="pub">${rendu(p.media)}<b>${esc(v.titre)}</b><p class="note">${v.format==='story'?'Story Instagram':esc(nomsDe(v))}</p>
-<details><summary>Voir les légendes</summary>${reseauxDe(v).map(n=>`<div class="leg"><b>${RES[n]}</b>\n${esc(v.legendes[n]||'Story : pas de légende.')}</div>`).join('')}${tk}</details>${etat}${bt?`<div class="actions">${bt}</div>`:''}</div>`;}
+<details><summary>Voir les légendes</summary>${reseauxDe(v).map(n=>`<div class="leg"><b>${RES[n]}</b>\n${esc(v.legendes[n]||'Story : pas de légende.')}</div>`).join('')}${tk}</details>${etat}${bt?`<div class="actions">${bt}</div>`:''}${v.statut==='validé'||v.statut==='publié'||!['à demander',null].includes(tkEtat(v))?tkHTML(v):''}</div>`;}
 let pubOccupe=false;
 async function unSeul(f){if(pubOccupe)return;pubOccupe=true;try{await f();}finally{pubOccupe=false;}planifier();}
 function pubMaintenant(id,m){const v=D.videos.find(x=>x.id===id);
  if(D.pause)return toast('Tout est en pause. Réactive dans Réglages.');
- if(!confirm(`Publier « ${v.titre} » maintenant sur ${reste(v).map(n=>RES[n]).join(' et ')} ? Tout le monde pourra le voir.`))return;
- unSeul(()=>modifierV(id,m,v=>{Object.assign(v,heureParis(new Date()),{statut:'validé',note:''});delete v.echecs;}));}
+ if(!confirm(`Publier « ${v.titre} » maintenant sur ${[...reste(v).map(n=>RES[n]),...(tkSuit(v)?['TikTok']:[])].join(', ')} ? Tout le monde pourra le voir.`))return;
+ const tk=tkSuit(v);
+ unSeul(async()=>{if(await modifierV(id,m,v=>{Object.assign(v,heureParis(new Date()),{statut:'validé',note:''});delete v.echecs;})&&tk)await tkAccord(id,m);});}
 function pubProgrammer(id,m){const v=D.videos.find(x=>x.id===id);
- if(!confirm(`Publier « ${v.titre} » ${fdate(v)} sur ${nomsDe(v)} ? Ça partira tout seul.`))return;
- unSeul(()=>modifierV(id,m,v=>{v.statut='validé';v.note='';}));}
-function pubAnnuler(id,m){unSeul(()=>modifierV(id,m,v=>{if(Object.keys(v.publie||{}).length)throw new Error('la publication a déjà commencé.');v.statut='à valider';}));}
+ if(!confirm(`Publier « ${v.titre} » ${fdate(v)} sur ${[...reseauxDe(v).map(n=>RES[n]),...(tkSuit(v)?['TikTok']:[])].join(', ')} ? Ça partira tout seul.`))return;const tk=tkSuit(v);
+ unSeul(async()=>{if(await modifierV(id,m,v=>{v.statut='validé';v.note='';})&&tk)await tkAccord(id,m);});}
+function pubAnnuler(id,m){const tk=tkActif(D.videos.find(x=>x.id===id));
+ unSeul(async()=>{if(await modifierV(id,m,v=>{if(Object.keys(v.publie||{}).length)throw new Error('la publication a déjà commencé.');v.statut='à valider';})&&tk)await tkEnvoyer(id,m,'annulation',v=>`Annule la publication TikTok de « ${v.titre} ».`);});}
 function pubModifier(id){const v=D.videos.find(x=>x.id===id),z=$('#msg');z.value=`Modifie « ${v.titre} » : `;LS.setItem('tchatBrouillon',z.value);z.focus();z.oninput();}
 async function partager(id,m){const v=D.videos.find(x=>x.id===id);
  try{await navigator.clipboard.writeText(v.legendes.tiktok);}catch(e){}
