@@ -485,7 +485,42 @@
      "valeur": 1
     }
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "tk-2026-12-29",
+     "titre": "Quel est le sentier que tu rêves de découvrir",
+     "date": "2026-12-29",
+     "format": "Vidéo",
+     "vues": 107,
+     "likes": 1,
+     "commentaires": 0,
+     "partages": 0,
+     "approx": true
+    },
+    {
+     "id": "tk-2026-12-27",
+     "titre": "Et si une seule appli suffisait pour tes sorties VTT ?",
+     "date": "2026-12-27",
+     "format": "Vidéo",
+     "vues": 243,
+     "likes": 6,
+     "commentaires": 2,
+     "partages": 0,
+     "approx": true
+    },
+    {
+     "id": "tk-2026-12-25",
+     "titre": "Vidéo du 25 décembre",
+     "date": "2026-12-25",
+     "format": "Vidéo",
+     "vues": 232,
+     "likes": 5,
+     "commentaires": 0,
+     "partages": 0,
+     "approx": true
+    }
+   ],
+   "source": "Captures Metricool du 31/12/2026 : total exact (582 vues), répartition par vidéo lue sur la courbe."
   }
  },
  "note": "Relevés du 27/12 repris du dossier de passation. Instagram et Facebook se remplissent seuls une fois la clé Meta saisie ; TikTok se saisit à la main."

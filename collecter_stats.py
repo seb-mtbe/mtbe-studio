@@ -90,23 +90,22 @@ if page and ptok:
     f = get(page, fields="followers_count,fan_count", access_token=ptok)
     if f: point("facebook", f.get("followers_count", f.get("fan_count")))
     out = []
-    for quoi, champs, fmt in (("videos", "id,description,created_time,post_id,views,length,likes.summary(true),comments.summary(true)", "Vidéo"),
-                              ("photos", "id,name,created_time,page_story_id,likes.summary(true),comments.summary(true)", "Image")):
-        r = get(f"{page}/{quoi}", fields=champs, limit=25, access_token=ptok, **({"type": "uploaded"} if quoi == "photos" else {}))
-        for x in (r or {}).get("data", []):
-            v = {"id": x["id"], "titre": (x.get("description") or x.get("name") or "")[:60], **quand(x["created_time"]), "format": fmt,
-                 "likes": x.get("likes", {}).get("summary", {}).get("total_count"), "commentaires": x.get("comments", {}).get("summary", {}).get("total_count")}
-            post = x.get("post_id") or x.get("page_story_id") or ""
-            if post and "_" not in post: post = f"{page}_{post}"
-            log.append(f"ESSAI {quoi} {x['id'][-6:]} {v['date']} views={x.get('views')} long={x.get('length')} post={post[-6:]}")
-            if len(out) < 4:
-                for m in ("post_media_view", "post_total_media_view_unique", "post_reactions_by_type_total", "post_clicks"):
-                    if post: log.append(f"   {m} {valeurs(get(f'{post}/insights', metric=m, access_token=ptok))}")
-                if quoi == "videos":
-                    i = get(f"{x['id']}/video_insights", access_token=ptok); log.append(f"   tout {valeurs(i)}")
-                    for m in ("blue_reels_play_count", "fb_reels_total_plays", "post_video_avg_time_watched", "post_video_social_actions"):
-                        log.append(f"   {m} {valeurs(get(x['id'] + '/video_insights', metric=m, access_token=ptok))}")
-            out.append(v)
+    nb = lambda x, c: x.get(c, {}).get("summary", {}).get("total_count")
+    f = get(f"{page}/videos", fields="id,description,created_time,views,likes.summary(true),comments.summary(true)", limit=25, access_token=ptok)
+    for x in (f or {}).get("data", []):
+        v = {"id": x["id"], "titre": (x.get("description") or "")[:60], **quand(x["created_time"]), "format": "Reel",
+             "likes": nb(x, "likes"), "commentaires": nb(x, "comments"), "vues": x.get("views")}
+        vieux = v["date"] < (datetime.now(PARIS) - timedelta(days=2)).strftime("%Y-%m-%d")
+        if vieux and not (v["vues"] or v["likes"] or v["commentaires"]): continue  # jamais diffusée : doublon ou brouillon
+        d = valeurs(get(f"{x['id']}/video_insights", metric="post_video_avg_time_watched", access_token=ptok)).get("post_video_avg_time_watched")
+        if d: v["duree_moy_ms"] = d
+        out.append(v)
+    f = get(f"{page}/photos", type="uploaded", fields="id,name,created_time,page_story_id,album{type},likes.summary(true),comments.summary(true)", limit=25, access_token=ptok)
+    for x in (f or {}).get("data", []):
+        if x.get("album", {}).get("type") in ("profile", "cover") or not x.get("page_story_id"): continue
+        ins = valeurs(get(f"{x['page_story_id']}/insights", metric="post_media_view", access_token=ptok))
+        out.append({"id": x["id"], "titre": (x.get("name") or "")[:60], **quand(x["created_time"]), "format": "Image",
+                    "likes": nb(x, "likes"), "commentaires": nb(x, "comments"), "vues": ins.get("post_media_view")})
     if out: S["reseaux"]["facebook"]["videos"] = out
     FBJ = {"page_media_view": "vues", "page_post_engagements": "interactions", "page_views_total": "visites"}
     jours("facebook", lambda a, b: {FBJ[k]: v for m in FBJ for k, v in valeurs(get(f"{page}/insights/{m}", period="day",
