@@ -1,5 +1,5 @@
 {
- "id": "2027-01b",
+ "id": "2027-01c",
  "titre": "Ton planning complet, du 1er janvier au 8 février",
  "constat": "On regarde tes vidéos 2 à 4 secondes, alors que celles de début janvier durent environ 21 secondes. Et le planning répétait trois sujets en une semaine.",
  "decisions": [
@@ -30,16 +30,16 @@
    "date": "2027-01-02",
    "titre": "Ta dernière panne, c’était quoi ?",
    "but": "commentaires",
-   "pourquoi": "Tout vététiste a une panne à raconter. Refaite sur ton modèle : l’ancienne vidéo ne partira pas.",
+   "pourquoi": "Tout vététiste a une panne à raconter. Refaite sur ton modèle.",
    "reseaux": [
     "instagram",
     "facebook",
     "tiktok"
    ],
    "legendes": {
-    "instagram": "Ta dernière panne en VTT, c'était quoi ? 🔧\n\nCrevaison, chaîne, frein : raconte en commentaire. Dans MTB Explorer, tu suis l'entretien de ton vélo et tu as un guide de dépannage pour le bord du sentier.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #entretienvtt #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
-    "facebook": "Ta dernière panne en VTT, c'était quoi ? 🔧\n\nCrevaison, chaîne, frein : raconte en commentaire. Dans MTB Explorer, tu suis l'entretien de ton vélo et tu as un guide de dépannage pour le bord du sentier.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
-    "tiktok": "Ta dernière panne en VTT, c'était quoi ? 🔧\n\nCrevaison, chaîne, frein : raconte en commentaire. Dans MTB Explorer, tu suis l'entretien de ton vélo et tu as un guide de dépannage pour le bord du sentier.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #entretienvtt #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA."
+    "instagram": "Ta dernière panne en VTT, c'était quoi ? 🔧\n\nCrevaison, chaîne, frein : raconte en commentaire. Dans MTB Explorer, tu suis l'entretien de ton vélo et tu as un guide de dépannage pour le bord du sentier.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #entretienvtt #MTBExplorer\n\nCaptures réelles de l'application (données de démonstration). Voix de synthèse.",
+    "facebook": "Ta dernière panne en VTT, c'était quoi ? 🔧\n\nCrevaison, chaîne, frein : raconte en commentaire. Dans MTB Explorer, tu suis l'entretien de ton vélo et tu as un guide de dépannage pour le bord du sentier.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCaptures réelles de l'application (données de démonstration). Voix de synthèse.",
+    "tiktok": "Ta dernière panne en VTT, c'était quoi ? 🔧\n\nCrevaison, chaîne, frein : raconte en commentaire. Dans MTB Explorer, tu suis l'entretien de ton vélo et tu as un guide de dépannage pour le bord du sentier.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #entretienvtt #MTBExplorer\n\nCaptures réelles de l'application (données de démonstration). Voix de synthèse."
    },
    "heures": {
     "facebook": "12:00",
@@ -47,11 +47,12 @@
     "instagram": "19:00"
    },
    "id": "m02",
-   "metricool_attente": {
+   "metricool": {
     "instagram": "-7663852091929377960",
     "facebook": "-3479366560330529068",
     "tiktok": "-7664059258990211313"
-   }
+   },
+   "video": "videos/m02-1.mp4"
   },
   {
    "date": "2027-01-04",

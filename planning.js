@@ -4,11 +4,11 @@ let PL=null;
 const plV=p=>p.id&&D.videos.find(v=>v.id===p.id);
 const plEtat=()=>PL&&D&&D.planning&&D.planning.id===PL.id?D.planning.etat:'proposé';
 const plJour=p=>new Date(p.date+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})+' · '+Object.entries(p.heures).sort((a,b)=>a[1]<b[1]?-1:1).map(([n,h])=>RES[n]+' '+hTxt(h)).join(', ');
-// Ce qui attend un accord : les rendus « à valider » à venir, et les versions courtes des publications Metricool.
+// Ce qui attend un accord : les rendus « à valider » à venir, et les vidéos des publications Metricool.
 const plAVenir=p=>p.date+Object.values(p.heures).sort()[0]>Object.values(heureParis(new Date())).join('');
 const plRendus=()=>PL.publications.filter(p=>plAVenir(p)&&plV(p)&&plV(p).statut==='à valider'&&plV(p).date===p.date);
 const plCourtes=()=>plEtat()==='proposé'?PL.publications.filter(p=>p.metricool&&plAVenir(p)):[];
-function plAvance(p){if(p.metricool)return {proposé:'déjà programmée, version courte à valider','à transmettre':'version courte validée',accepté:'version courte en cours de mise en place',appliqué:'version courte programmée'}[plEtat()];
+function plAvance(p){if(p.metricool)return {proposé:'à valider','à transmettre':'validée',accepté:'validée, mise en place en cours',appliqué:'programmée'}[plEtat()];
  const v=plV(p);return !v?'en fabrication':v.statut==='validé'?'validée':v.statut==='publié'?'publiée':v.statut;}
 const plOuverts=new Set();
 function plLigne(p,i){const v=plV(p),m=p.video||(v&&media(v)),l=p.legendes||(v&&v.legendes)||{};
@@ -21,7 +21,7 @@ function plAccepter(){
  if(!cfg().tok)return toast('Il manque le jeton (Réglages) : rien n’a été enregistré.');
  if(D.pause)return toast('Tout est en pause. Réactive dans Réglages.');
  const r=plRendus().map(p=>({id:p.id,m:media(plV(p)),t:plV(p).titre})),c=plCourtes();
- if(!confirm(`Valider ces vidéos pour Instagram, Facebook et TikTok ? Elles partiront toutes seules aux dates prévues.\n\n${[...c.map(p=>p.titre+' (version courte)'),...r.map(x=>x.t)].map(x=>'• '+x).join('\n')}`))return;
+ if(!confirm(`Valider ces vidéos pour Instagram, Facebook et TikTok ? Elles partiront toutes seules aux dates prévues.\n\n${[...c.map(p=>p.titre),...r.map(x=>x.t)].map(x=>'• '+x).join('\n')}`))return;
  const id=PL.id,vu=JSON.stringify(PL);
  unSeul(async()=>{
   let enLigne;try{enLigne=JSON.stringify(await (await fetch('planning.json?'+Date.now())).json());}catch(e){return toast('Pas de connexion : rien n’a été enregistré.');}
