@@ -10,7 +10,8 @@ async function load(){let ok=false;
  if(!ok){try{D=await (await fetch('data.json?'+Date.now())).json();}catch(e){D=D||{pause:false,videos:[]};}
   const loc=JSON.parse(LS.getItem('loc')||'{}');D.videos.forEach(v=>{if(loc[v.id]&&loc[v.id].media===media(v))Object.assign(v,loc[v.id]);});}
  try{ST=await (await fetch('stats.json?'+Date.now())).json();}catch(e){ST=null;}
- try{AN=await (await fetch('analyse.json?'+Date.now())).json();}catch(e){AN=null;}render();}
+ try{AN=await (await fetch('analyse.json?'+Date.now())).json();}catch(e){AN=null;}
+ try{PL=await (await fetch('planning.json?'+Date.now())).json();}catch(e){PL=null;}render();}
 const media=v=>v.image||v.video;
 // Applique UN changement sur la dernière version en ligne : n'écrase ni les ajouts de l'agent, ni le journal de publication.
 async function modifier(change){
@@ -48,7 +49,7 @@ function calHTML(){
  if(!wk){const fut=D.videos.map(v=>new Date(v.date)).filter(x=>x>=new Date(Date.now()-864e5)).sort((a,b)=>a-b)[0];wk=lundi(fut||new Date());}
  const days=[...Array(7)].map((_,i)=>{const x=new Date(wk);x.setDate(x.getDate()+i);return x;});
  const ev={};const add=(date,h,o)=>{const k=date+'|'+parseInt(h);(ev[k]=ev[k]||[]).push(o);};
- D.videos.forEach(v=>add(v.date,v.heure,{t:'v',v}));(D.externes||[]).forEach(e=>add(e.date,e.heure,{t:'x',e}));
+ D.videos.filter(v=>v.statut!=='écarté').forEach(v=>add(v.date,v.heure,{t:'v',v}));(D.externes||[]).forEach(e=>add(e.date,e.heure,{t:'x',e}));
  const fmt=x=>x.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
  let h=`<div class="wkbar"><button onclick="wk.setDate(wk.getDate()-7);render()">‹</button><b>${fmt(days[0])} – ${fmt(days[6])} ${days[6].getFullYear()}</b><button onclick="wk.setDate(wk.getDate()+7);render()">›</button></div>
  <div class="grid"><div class="gh"></div>${days.map((x,i)=>`<div class="gh ${iso(x)===iso(new Date())?'today':''}">${JOURS[i]}<small>${x.getDate()}</small></div>`).join('')}`;
@@ -63,10 +64,10 @@ function slot(date,hr){sel={mode:'place',date,hr};nav();render();}
 function fermer(){if(history.state&&history.state.sel)history.back();else{sel=null;render();}}
 function placer(id){const {date,hr}=sel;sel=null;modifierV(id,vuDe(id),v=>{v.date=date;v.heure=String(hr).padStart(2,'0')+':30';});if(history.state&&history.state.sel)history.back();}
 function sheet(){if(sel.mode==='voir'){const v=D.videos.find(x=>x.id===sel.id);return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button>${card(v,false)}</div>`;}
- const l=D.videos.filter(v=>v.statut!=='publié');return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button><h3>${new Date(sel.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${sel.hr} h</h3><p class="note">Quelle vidéo placer ici (à ${sel.hr} h 30) ?</p>${l.map(v=>`<button class="pri" style="width:100%;margin:4px 0" onclick="placer('${v.id}')">${esc(v.titre)}</button>`).join('')}</div>`;}
+ const l=D.videos.filter(v=>!['publié','écarté'].includes(v.statut));return `<div class="sheet"><button class="x" onclick="fermer()">Fermer</button><h3>${new Date(sel.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${sel.hr} h</h3><p class="note">Quelle vidéo placer ici (à ${sel.hr} h 30) ?</p>${l.map(v=>`<button class="pri" style="width:100%;margin:4px 0" onclick="placer('${v.id}')">${esc(v.titre)}</button>`).join('')}</div>`;}
 
 function render(){document.body.dataset.tab=tab;$('#pause').hidden=!D.pause;const el=$('#vue');
- if(tab==='valider'){const l=D.videos.filter(v=>v.statut!=='publié');el.innerHTML=l.length?l.map(v=>card(v,true)).join(''):'<p class="note">Rien à valider pour le moment.</p>';}
+ if(tab==='valider'){const l=D.videos.filter(v=>!['publié','écarté'].includes(v.statut));el.innerHTML=plHTML()+(l.length?l.map(v=>card(v,true)).join(''):'<p class="note">Rien d’autre à valider pour le moment.</p>')+ecartesHTML();}
  else if(tab==='tchat'){tchatVue(el);}
  else if(tab==='stats'){el.innerHTML=statsHTML();}
  else if(tab==='calendrier'){el.innerHTML=calHTML();}
