@@ -1,0 +1,31 @@
+name: Retirer des publications
+on:
+  workflow_dispatch:
+    inputs:
+      essai_a_blanc:
+        description: "Essai à blanc (rien n'est supprimé)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: retrait
+jobs:
+  retirer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Retirer
+        env:
+          DRY_RUN: ${{ inputs.essai_a_blanc && '1' || '0' }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 retirer.py
+      - name: Garder une trace
+        if: ${{ always() && !inputs.essai_a_blanc }}
+        run: |
+          git config user.name "MTBE Studio"; git config user.email "noreply@users.noreply.github.com"
+          git add retires.json; git diff --cached --quiet || (git commit -qm "Publications retirées" && git pull -q --rebase origin main && git push -q origin HEAD:main)
