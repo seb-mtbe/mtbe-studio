@@ -90,24 +90,23 @@ if page and ptok:
     f = get(page, fields="followers_count,fan_count", access_token=ptok)
     if f: point("facebook", f.get("followers_count", f.get("fan_count")))
     out = []
-    po = get(f"{page}/published_posts", fields="id,message,created_time,attachments{media_type,target},shares,reactions.summary(total_count),comments.summary(total_count)", limit=25, access_token=ptok)
-    for x in (po or {}).get("data", []):
-        att = (x.get("attachments", {}).get("data") or [{}])[0]
-        v = {"id": x["id"], "titre": (x.get("message") or "")[:60], **quand(x["created_time"]),
-             "format": {"video": "Vidéo", "photo": "Image", "album": "Album"}.get(att.get("media_type"), "Texte"),
-             "likes": x.get("reactions", {}).get("summary", {}).get("total_count"),
-             "commentaires": x.get("comments", {}).get("summary", {}).get("total_count"), "partages": x.get("shares", {}).get("count", 0)}
-        for metric in ("post_media_view", "post_total_media_view_unique"):
-            ins = valeurs(get(f"{x['id']}/insights", metric=metric, access_token=ptok))
-            if metric in ins: v["vues" if metric == "post_media_view" else "portee"] = ins[metric]
-        vid = att.get("target", {}).get("id") if v["format"] == "Vidéo" else None
-        if vid:
-            ins = valeurs(get(f"{vid}/video_insights", metric="blue_reels_play_count,post_video_avg_time_watched", access_token=ptok))
-            log.append(f"facebook vidéo {vid[-6:]} : {ins}")
-            if ins.get("post_video_avg_time_watched"): v["duree_moy_ms"] = ins["post_video_avg_time_watched"]
-            if not v.get("vues") and ins.get("blue_reels_play_count"): v["vues"] = ins["blue_reels_play_count"]
-        log.append(f"facebook {v}")
-        out.append(v)
+    for quoi, champs, fmt in (("videos", "id,description,created_time,post_id,views,length,likes.summary(true),comments.summary(true)", "Vidéo"),
+                              ("photos", "id,name,created_time,page_story_id,likes.summary(true),comments.summary(true)", "Image")):
+        r = get(f"{page}/{quoi}", fields=champs, limit=25, access_token=ptok, **({"type": "uploaded"} if quoi == "photos" else {}))
+        for x in (r or {}).get("data", []):
+            v = {"id": x["id"], "titre": (x.get("description") or x.get("name") or "")[:60], **quand(x["created_time"]), "format": fmt,
+                 "likes": x.get("likes", {}).get("summary", {}).get("total_count"), "commentaires": x.get("comments", {}).get("summary", {}).get("total_count")}
+            post = x.get("post_id") or x.get("page_story_id") or ""
+            if post and "_" not in post: post = f"{page}_{post}"
+            log.append(f"ESSAI {quoi} {x['id'][-6:]} {v['date']} views={x.get('views')} long={x.get('length')} post={post[-6:]}")
+            if len(out) < 4:
+                for m in ("post_media_view", "post_total_media_view_unique", "post_reactions_by_type_total", "post_clicks"):
+                    if post: log.append(f"   {m} {valeurs(get(f'{post}/insights', metric=m, access_token=ptok))}")
+                if quoi == "videos":
+                    i = get(f"{x['id']}/video_insights", access_token=ptok); log.append(f"   tout {valeurs(i)}")
+                    for m in ("blue_reels_play_count", "fb_reels_total_plays", "post_video_avg_time_watched", "post_video_social_actions"):
+                        log.append(f"   {m} {valeurs(get(x['id'] + '/video_insights', metric=m, access_token=ptok))}")
+            out.append(v)
     if out: S["reseaux"]["facebook"]["videos"] = out
     FBJ = {"page_media_view": "vues", "page_post_engagements": "interactions", "page_views_total": "visites"}
     jours("facebook", lambda a, b: {FBJ[k]: v for m in FBJ for k, v in valeurs(get(f"{page}/insights/{m}", period="day",
