@@ -236,6 +236,22 @@
    },
    "statut": "à valider",
    "note": ""
+  },
+  {
+   "id": "v16",
+   "heure": "18:30",
+   "note": "",
+   "version": 1,
+   "format": "video",
+   "video": "videos/v16-1.mp4",
+   "statut": "à valider",
+   "titre": "Ton vélo te catapulte ? Regarde ton rebond",
+   "date": "2027-01-25",
+   "legendes": {
+    "instagram": "Ton vélo te catapulte ? Regarde ton rebond 🔧\n\nLe rebond, c'est la vitesse à laquelle ta suspension se détend. Trop rapide : la fourche te renvoie comme un ressort. Trop lent : elle reste enfoncée et tu perds le grip. Pars du réglage du fabricant, affiché dans MTB Explorer, puis ajuste clic par clic.\n\nEnregistre pour ton prochain réglage. Abonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #rebond #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse.",
+    "facebook": "Ton vélo te catapulte ? Regarde ton rebond 🔧\n\nLe rebond, c'est la vitesse à laquelle ta suspension se détend. Trop rapide : la fourche te renvoie comme un ressort. Trop lent : elle reste enfoncée et tu perds le grip. Pars du réglage du fabricant, affiché dans MTB Explorer, puis ajuste clic par clic.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse.",
+    "tiktok": "Ton vélo te catapulte ? Regarde ton rebond 🔧 Trop rapide : la fourche te renvoie comme un ressort. Trop lent : elle reste enfoncée et tu perds le grip. Pars du réglage du fabricant, puis ajuste clic par clic.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #rebond #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse."
+   }
   }
  ],
  "externes": [
@@ -274,5 +290,5 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 15
+ "dernier": 16
 }
