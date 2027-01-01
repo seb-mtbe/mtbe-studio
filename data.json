@@ -35,17 +35,19 @@
   },
   {
    "id": "v3",
-   "titre": "Une course ce week-end ? Prépare-la en équipe",
-   "date": "2027-01-15",
+   "titre": "Envoie ça à celui qui organise toujours les sorties",
+   "date": "2027-01-22",
    "heure": "18:30",
-   "video": "videos/equipe-prepare-ton-week-end.mp4",
+   "video": "videos/v3-2.mp4",
    "legendes": {
-    "instagram": "Une course ce week-end ? Prépare-la en équipe avec MTB Explorer : calendrier de la team, to-do, billets, logement, budget, puis Trackwall et chronos pour maîtriser tes pistes. Maîtrise ton terrain. Bêta : 50 testeurs Android et 50 testeurs iPhone. Candidature : lien en bio, ou tape https://tally.so/r/yXDGL0 Captures de l'application (données de démonstration). #MTBExplorer #VTT #Enduro #MTBFrance #BetaTeam",
-    "facebook": "Une course ce week-end ? Dans l'onglet Équipe de MTB Explorer : calendrier de la team, préparation de l'événement (billets, logement, budget), Trackwall, chronos et essais GPS. Bêta ouverte à 50 testeurs Android et 50 testeurs iPhone : https://tally.so/r/yXDGL0",
-    "tiktok": "Une course ce week-end ? Prépare-la en équipe : calendrier, budget, Trackwall, chronos. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #Enduro #MTBFrance #BetaTest"
+    "instagram": "Envoie ça à celui qui organise toujours les sorties 😅\n\nQui vient ? On dort où ? Ça coûte combien ? C'est toujours lui qui gère. Dans MTB Explorer, l'espace Équipe range tout au même endroit : inscriptions, logement, budget, rappels.\n\nAllez, envoie-lui.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #sortievtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Discussion dessinée pour la vidéo. Voix de synthèse.",
+    "facebook": "Envoie ça à celui qui organise toujours les sorties 😅\n\nQui vient ? On dort où ? Ça coûte combien ? C'est toujours lui qui gère. Dans MTB Explorer, l'espace Équipe range tout au même endroit : inscriptions, logement, budget, rappels.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Discussion dessinée pour la vidéo. Voix de synthèse.",
+    "tiktok": "Envoie ça à celui qui organise toujours les sorties 😅 Qui vient ? On dort où ? Ça coûte combien ? L'espace Équipe range tout au même endroit.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #sortievtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Discussion dessinée pour la vidéo. Voix de synthèse."
    },
    "statut": "à valider",
-   "note": ""
+   "note": "",
+   "version": 2,
+   "format": "video"
   },
   {
    "id": "v4",
