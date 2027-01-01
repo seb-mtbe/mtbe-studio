@@ -375,6 +375,27 @@
     "tiktok": "18:00",
     "instagram": "19:00"
    }
+  },
+  {
+   "id": "v21",
+   "heure": "18:30",
+   "note": "",
+   "version": 1,
+   "format": "video",
+   "video": "videos/v21-1.mp4",
+   "statut": "à valider",
+   "titre": "Chambre à air ou tubeless : t'es dans quel camp ?",
+   "date": "2027-01-03",
+   "legendes": {
+    "instagram": "Chambre à air ou tubeless : t'es dans quel camp ? 🛞\n\nChacun a ses arguments. Mais personne n'est à l'abri d'une crevaison : dans MTB Explorer, le guide de dépannage est rangé dans ton garage.\n\nÉcris ton camp en commentaire 👇\n\n#vtt #mtb #tubeless #crevaison #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse.",
+    "facebook": "Chambre à air ou tubeless : t'es dans quel camp ?\n\nChacun a ses arguments. Mais personne n'est à l'abri d'une crevaison : dans MTB Explorer, le guide de dépannage est rangé dans ton garage.\n\nÉcris ton camp en commentaire.\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse.",
+    "tiktok": "Chambre à air ou tubeless : t'es dans quel camp ? 🛞 Écris-le en commentaire 👇\n\n#vtt #mtb #tubeless #crevaison #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse."
+   },
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   }
   }
  ],
  "externes": [
@@ -448,7 +469,7 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 20,
+ "dernier": 21,
  "pointes": {
   "facebook": "12:00",
   "tiktok": "18:00",
