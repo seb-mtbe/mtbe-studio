@@ -3,16 +3,18 @@
  "videos": [
   {
    "id": "v1",
-   "titre": "Ta suspension, réglée pas à pas",
+   "titre": "Tu comptes tes clics à l'envers ?",
    "date": "2027-01-11",
    "heure": "18:30",
-   "video": "videos/suspension-pas-a-pas.mp4",
+   "video": "videos/v1-2.mp4",
+   "format": "video",
+   "version": 2,
    "legendes": {
-    "instagram": "Régler sa suspension, c'est simple quand on part des bonnes valeurs. Dans MTB Explorer, retrouve le réglage de base du fabricant selon ton poids, les molettes expliquées et la mesure du SAG. Maîtrise ton terrain. Bêta : 50 testeurs Android et 50 testeurs iPhone. Candidature : lien en bio, ou tape https://tally.so/r/yXDGL0 Captures de l'application (données de démonstration). #MTBExplorer #VTT #SuspensionVTT #MTBFrance #BetaTeam",
-    "facebook": "Régler sa suspension, c'est simple quand on part des bonnes valeurs. MTB Explorer te donne le réglage de base du fabricant selon ton poids, les molettes expliquées et la mesure du SAG. Bêta ouverte à 50 testeurs Android et 50 testeurs iPhone. Candidature : https://tally.so/r/yXDGL0 Captures de l'application (données de démonstration).",
-    "tiktok": "Régler sa suspension pas à pas : valeurs du fabricant, molettes, SAG. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #SuspensionVTT #MTBFrance #BetaTest"
+    "instagram": "Tu comptes tes clics à l'envers ? 🔧\n\nSur une molette de suspension, on compte toujours depuis la position fermée. Visse à fond sans forcer : c'est le zéro. Puis dévisse en comptant chaque clic. Dans MTB Explorer, la fiche conseil te le montre molette par molette, avec les valeurs du fabricant.\n\nEnregistre pour ton prochain réglage. Abonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #suspensionvtt #reglagevtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Molette animée dessinée pour la vidéo.",
+    "facebook": "Tu comptes tes clics à l'envers ? 🔧\n\nSur une molette de suspension, on compte toujours depuis la position fermée. Visse à fond sans forcer : c'est le zéro. Puis dévisse en comptant chaque clic. Dans MTB Explorer, la fiche conseil te le montre molette par molette, avec les valeurs du fabricant.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Molette animée dessinée pour la vidéo.",
+    "tiktok": "Tu comptes tes clics à l'envers ? 🔧\n\nVisse à fond sans forcer : c'est le zéro. Puis dévisse en comptant chaque clic. MTB Explorer te le montre molette par molette.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #suspensionvtt #reglagevtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Molette animée dessinée pour la vidéo."
    },
-   "statut": "à modifier",
+   "statut": "à valider",
    "note": ""
   },
   {
