@@ -49,17 +49,19 @@
   },
   {
    "id": "v4",
-   "titre": "Prêt à rouler ? Tout est au même endroit",
-   "date": "2027-01-18",
+   "titre": "3 choses à voir avant de partir",
+   "date": "2027-01-20",
    "heure": "18:30",
-   "video": "videos/rouler-avant-de-partir.mp4",
+   "video": "videos/v4-2.mp4",
    "legendes": {
-    "instagram": "Prêt à rouler ? Dans l'onglet Rouler de MTB Explorer : choisis ton vélo, affiche la carte, les chiffres ou l'écran noir, suis un itinéraire, et dépanne-toi au bord du sentier, même sans réseau. Maîtrise ton terrain. Bêta : 50 testeurs Android et 50 testeurs iPhone. Candidature : lien en bio, ou tape https://tally.so/r/yXDGL0 Captures de l'application. #MTBExplorer #VTT #MTBLife #MTBFrance #BetaTeam",
-    "facebook": "Prêt à rouler ? L'onglet Rouler de MTB Explorer réunit le choix du vélo, la carte ou les chiffres pendant la sortie, les itinéraires et le dépannage au bord du sentier (crevaison, chaîne, freins), sans réseau. Bêta ouverte à 50 testeurs Android et 50 testeurs iPhone : https://tally.so/r/yXDGL0",
-    "tiktok": "Prêt à rouler ? Vélo, carte, chiffres, itinéraire, dépannage sans réseau : tout est dans l'onglet Rouler. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #MTBFrance #BetaTest"
+    "instagram": "3 choses à voir avant de partir rouler 👇\n\n1. Ton vélo et ta discipline.\n2. Ce que tu veux à l'écran pendant la sortie : la carte, les chiffres ou l'écran noir.\n3. L'itinéraire à suivre.\nEt tu démarres. Tout est sur l'écran Rouler de MTB Explorer.\n\nLa bêta est ouverte : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #sortievtt #MTBExplorer #BetaTeam\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse.",
+    "facebook": "3 choses à voir avant de partir rouler : ton vélo et ta discipline, ce que tu veux à l'écran pendant la sortie (la carte, les chiffres ou l'écran noir), et l'itinéraire à suivre. Tout est sur l'écran Rouler de MTB Explorer.\n\nLa bêta est ouverte : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse.",
+    "tiktok": "3 choses à voir avant de partir rouler 👇 Ton vélo et ta discipline, ce que tu veux à l'écran, l'itinéraire à suivre. Et tu démarres.\n\nLa bêta est ouverte : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #sortievtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse."
    },
-   "statut": "à modifier",
-   "note": ""
+   "statut": "à valider",
+   "note": "",
+   "version": 2,
+   "format": "video"
   },
   {
    "id": "v5",
