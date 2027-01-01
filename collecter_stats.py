@@ -68,7 +68,7 @@ if a: point("instagram", a.get("followers_count"))
 vids = []
 m = get(f"{ig}/media", fields="id,caption,timestamp,media_type,media_product_type,like_count,comments_count", limit=25, access_token=tok)
 for x in (m or {}).get("data", []):
-    v = {"id": x["id"], "titre": (x.get("caption") or "")[:60], **quand(x["timestamp"]),
+    v = {"id": x["id"], "titre": (x.get("caption") or "")[:90], **quand(x["timestamp"]),
          "format": "Reel" if x.get("media_product_type") == "REELS" else {"VIDEO": "Vidéo", "CAROUSEL_ALBUM": "Carrousel"}.get(x.get("media_type"), "Image"),
          "likes": x.get("like_count"), "commentaires": x.get("comments_count")}
     ins = get(f"{x['id']}/insights", metric="views,reach,shares,saved" + (",ig_reels_avg_watch_time" if v["format"] == "Reel" else ""), access_token=tok)
@@ -93,7 +93,7 @@ if page and ptok:
     nb = lambda x, c: x.get(c, {}).get("summary", {}).get("total_count")
     f = get(f"{page}/videos", fields="id,description,created_time,views,likes.summary(true),comments.summary(true)", limit=25, access_token=ptok)
     for x in (f or {}).get("data", []):
-        v = {"id": x["id"], "titre": (x.get("description") or "")[:60], **quand(x["created_time"]), "format": "Reel",
+        v = {"id": x["id"], "titre": (x.get("description") or "")[:90], **quand(x["created_time"]), "format": "Reel",
              "likes": nb(x, "likes"), "commentaires": nb(x, "comments"), "vues": x.get("views")}
         vieux = v["date"] < (datetime.now(PARIS) - timedelta(days=2)).strftime("%Y-%m-%d")
         if vieux and not (v["vues"] or v["likes"] or v["commentaires"]): continue  # jamais diffusée : doublon ou brouillon
@@ -104,7 +104,7 @@ if page and ptok:
     for x in (f or {}).get("data", []):
         if x.get("album", {}).get("type") in ("profile", "cover") or not x.get("page_story_id"): continue
         ins = valeurs(get(f"{x['page_story_id']}/insights", metric="post_media_view", access_token=ptok))
-        out.append({"id": x["id"], "titre": (x.get("name") or "")[:60], **quand(x["created_time"]), "format": "Image",
+        out.append({"id": x["id"], "titre": (x.get("name") or "")[:90], **quand(x["created_time"]), "format": "Image",
                     "likes": nb(x, "likes"), "commentaires": nb(x, "comments"), "vues": ins.get("post_media_view")})
     if out: S["reseaux"]["facebook"]["videos"] = out
     FBJ = {"page_media_view": "vues", "page_post_engagements": "interactions", "page_views_total": "visites"}

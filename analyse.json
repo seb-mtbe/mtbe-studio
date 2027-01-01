@@ -1,0 +1,39 @@
+{
+ "maj": "2027-01-01",
+ "general": {
+  "constat": "Facebook amène le plus de vues (933), devant TikTok (582) et Instagram (380). Mais Facebook ne fait réagir personne : 0 interaction, contre 14 sur TikTok et 12 sur Instagram.",
+  "sens": "Les trois réseaux n’ont pas le même rôle. Facebook montre la marque, TikTok et Instagram créent l’échange. Partout, la vidéo est regardée 2 à 4 secondes : l’accroche est le point faible. Avec 3 à 5 publications par réseau, ce sont des tendances, pas des certitudes.",
+  "decision": "Je publie chaque vidéo sur les trois réseaux, en Reels de 8 secondes avec l’accroche dans les 2 premières. Je garde le rythme d’une publication tous les deux jours et j’arrête les images après le 7 janvier.",
+  "controle": {
+   "date": "2027-01-10",
+   "critere": "Plus de 5 secondes regardées en moyenne sur les Reels du 3 et du 7 janvier. Sinon, je change l’accroche."
+  }
+ },
+ "instagram": {
+  "constat": "380 vues, dont 356 par les Reels. L’image avec sondage n’a fait que 24 vues, mais 3 réactions. Le profil a reçu 8 visites et 4 clics sur le lien.",
+  "sens": "Les Reels font venir, les questions font réagir. Une visite de profil sur deux mène au lien : c’est le meilleur signal pour remplir la bêta, à confirmer avec plus de visites.",
+  "decision": "Je fusionne les deux : des Reels construits autour d’une question. La vidéo sur le sentier rêvé (235 vues, 2 partages) sert de modèle.",
+  "controle": {
+   "date": "2027-01-10",
+   "critere": "Au moins 5 commentaires au total sur les Reels du 3 et du 7 janvier."
+  }
+ },
+ "tiktok": {
+  "constat": "582 vues pour 3 vidéos, 12 j’aime, 2 commentaires, aucun partage, aucun nouvel abonné. La vidéo « une seule appli » fait environ 243 vues, la question sur le sentier rêvé environ 107.",
+  "sens": "C’est l’inverse d’Instagram : ici, montrer l’appli marche mieux que poser une question. Et on regarde sans s’abonner, parce que rien n’annonce la prochaine vidéo.",
+  "decision": "J’alterne une vidéo qui montre l’appli et une vidéo question, au lieu de ne faire que des questions. Celle du 13 janvier, la carte avec ses sentiers colorés, sert de test.",
+  "controle": {
+   "date": "2027-01-15",
+   "critere": "La vidéo de la carte au-dessus de 250 vues, et un premier nouvel abonné."
+  }
+ },
+ "facebook": {
+  "constat": "933 vues pour 5 publications, presque toutes par les Reels : 155 à 278 chacun. Aucun j’aime ni commentaire sur ces publications, et 1,7 à 2,9 secondes regardées.",
+  "sens": "Facebook diffuse bien les Reels, y compris à des gens qui ne suivent pas la Page, mais ils passent sans s’arrêter. Les 88 visites du 28 décembre tombent le jour d’un pic isolé : je ne m’appuie pas dessus.",
+  "decision": "Je garde Facebook comme vitrine, avec les mêmes Reels et aucune création à part. Mon effort va à l’accroche, commune aux trois réseaux.",
+  "controle": {
+   "date": "2027-01-15",
+   "critere": "Une première réaction et plus de 3 secondes regardées."
+  }
+ }
+}

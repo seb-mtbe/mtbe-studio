@@ -23,3 +23,6 @@ Correction d'un rendu existant : même chose avec `"id": "v5"` dans la demande. 
  "legendes":{"instagram":"…","facebook":"…","tiktok":"…"}}
 ```
 Vidéo avec les images de seb : `"video_fond":"/chemin/video.mp4"`, `"debut":4` (secondes), `"son":true` pour garder le son. La fin MTBE (logo, inscription) s'ajoute seule ; `"fin":false` la retire. Captures réelles disponibles : `studio/captures/` (regarde-les avant de les choisir, elles contiennent des données de démonstration : dis-le dans la légende).
+
+## Mettre à jour les rapports
+`python3 studio/creation/analyser.py /tmp/demande.json /tmp/commit.txt /tmp/corps.md` enregistre ton analyse et les chiffres TikTok dans l'onglet Stats (format en tête du fichier).
