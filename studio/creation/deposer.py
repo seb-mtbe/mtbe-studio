@@ -3,7 +3,7 @@
 Usage : python3 studio/creation/deposer.py ID message-commit.txt corps-demande-de-fusion.md
 Repart toujours de la dernière version en ligne : ne défait ni une validation de seb ni le journal."""
 import json, os, sys
-from commun import lance, branche_de_travail, fusionner
+from commun import lance, branche_de_travail, fusionner, pointes
 ident, msg, corps = sys.argv[1:4]
 branche_de_travail()
 neuf = next(v for v in json.load(open("data.json", encoding="utf-8"))["videos"] if v["id"] == ident)
@@ -12,7 +12,7 @@ if neuf["statut"] != "à valider" or neuf.get("publie"): sys.exit("ERREUR : seul
 msg, corps = open(msg, encoding="utf-8").read(), open(corps, encoding="utf-8").read()
 def change():
     d = json.load(open("data.json", encoding="utf-8"))
-    if neuf.get("format") != "story": neuf.setdefault("heures", {n: h for n, h in d.get("pointes", {}).items() if n in neuf["legendes"]})  # heures de pointe par réseau
+    if neuf.get("format") != "story": neuf.setdefault("heures", {n: h for n, h in pointes(d, neuf["date"]).items() if n in neuf["legendes"]})  # heures de pointe par réseau
     i = next((k for k, v in enumerate(d["videos"]) if v["id"] == ident), None)
     if i is None: d["videos"].append(neuf)
     else:

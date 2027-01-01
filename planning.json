@@ -1,5 +1,5 @@
 {
- "id": "2027-01c",
+ "id": "2027-01d",
  "titre": "Ton planning complet, du 1er janvier au 8 février",
  "constat": "On regarde tes vidéos 2 à 4 secondes, alors que celles de début janvier durent environ 21 secondes. Et le planning répétait trois sujets en une semaine.",
  "decisions": [
@@ -55,19 +55,36 @@
    "video": "videos/m02-1.mp4"
   },
   {
+   "date": "2027-01-03",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "12:00",
+    "instagram": "19:00"
+   },
+   "id": "v21",
+   "titre": "Chambre à air ou tubeless : t’es dans quel camp ?",
+   "but": "commentaires",
+   "pourquoi": "Un débat où chacun a son avis, pour faire parler.",
+   "reseaux": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ]
+  },
+  {
    "date": "2027-01-04",
    "titre": "Ton objectif VTT pour 2027 ?",
    "but": "commentaires",
-   "pourquoi": "La question du moment, le premier lundi de l’année. Refaite sur ton modèle : l’ancienne vidéo ne partira pas.",
+   "pourquoi": "La question du moment, le premier lundi de l’année. Refaite sur ton modèle.",
    "reseaux": [
     "instagram",
     "facebook",
     "tiktok"
    ],
    "legendes": {
-    "instagram": "Ton objectif VTT pour 2027 ? 🎯\n\nUn sentier, une distance, une peur à passer : écris-le en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #objectif2027 #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
-    "facebook": "Ton objectif VTT pour 2027 ? 🎯\n\nUn sentier, une distance, une peur à passer : écris-le en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
-    "tiktok": "Ton objectif VTT pour 2027 ? 🎯\n\nUn sentier, une distance, une peur à passer : écris-le en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #objectif2027 #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA."
+    "instagram": "Ton objectif VTT pour 2027 ? 🎯\n\nUn sentier, une distance, une peur à passer : écris-le en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #objectif2027 #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Compteur dessiné pour la vidéo. Voix de synthèse.",
+    "facebook": "Ton objectif VTT pour 2027 ? 🎯\n\nUn sentier, une distance, une peur à passer : écris-le en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Compteur dessiné pour la vidéo. Voix de synthèse.",
+    "tiktok": "Ton objectif VTT pour 2027 ? 🎯\n\nUn sentier, une distance, une peur à passer : écris-le en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #objectif2027 #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Compteur dessiné pour la vidéo. Voix de synthèse."
    },
    "heures": {
     "facebook": "12:00",
@@ -75,26 +92,27 @@
     "instagram": "19:00"
    },
    "id": "m04",
-   "metricool_attente": {
+   "metricool": {
     "instagram": "8075271371024322390",
     "facebook": "-5035491591450375864",
     "tiktok": "8844999175740017545"
-   }
+   },
+   "video": "videos/m04-1.mp4"
   },
   {
    "date": "2027-01-06",
    "titre": "Tu roules solo ou avec ta team ?",
    "but": "partages",
-   "pourquoi": "On l’envoie naturellement à ses potes de sortie. Refaite sur ton modèle : l’ancienne vidéo ne partira pas.",
+   "pourquoi": "On l’envoie naturellement à ses potes de sortie. Refaite sur ton modèle.",
    "reseaux": [
     "instagram",
     "facebook",
     "tiktok"
    ],
    "legendes": {
-    "instagram": "Tu roules solo ou avec ta team ? 🚵\n\nEnvoie cette vidéo à celui avec qui tu roules toujours. Dans MTB Explorer, tu retrouves tes amis, une discussion et la carte des pistes pour préparer la prochaine sortie.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #vttentrepotes #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
-    "facebook": "Tu roules solo ou avec ta team ? 🚵\n\nEnvoie cette vidéo à celui avec qui tu roules toujours. Dans MTB Explorer, tu retrouves tes amis, une discussion et la carte des pistes pour préparer la prochaine sortie.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
-    "tiktok": "Tu roules solo ou avec ta team ? 🚵\n\nEnvoie cette vidéo à celui avec qui tu roules toujours. Dans MTB Explorer, tu retrouves tes amis, une discussion et la carte des pistes pour préparer la prochaine sortie.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #vttentrepotes #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA."
+    "instagram": "Tu roules solo ou avec ta team ? 🚵\n\nEnvoie cette vidéo à celui avec qui tu roules toujours. Dans MTB Explorer, tu retrouves tes amis, une discussion et la carte des pistes pour préparer la prochaine sortie.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #vttentrepotes #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse.",
+    "facebook": "Tu roules solo ou avec ta team ? 🚵\n\nEnvoie cette vidéo à celui avec qui tu roules toujours. Dans MTB Explorer, tu retrouves tes amis, une discussion et la carte des pistes pour préparer la prochaine sortie.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse.",
+    "tiktok": "Tu roules solo ou avec ta team ? 🚵\n\nEnvoie cette vidéo à celui avec qui tu roules toujours. Dans MTB Explorer, tu retrouves tes amis, une discussion et la carte des pistes pour préparer la prochaine sortie.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #vttentrepotes #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse."
    },
    "heures": {
     "facebook": "12:00",
@@ -102,26 +120,27 @@
     "instagram": "19:00"
    },
    "id": "m06",
-   "metricool_attente": {
+   "metricool": {
     "instagram": "4883381671664176799",
     "facebook": "-6051595075812569446",
     "tiktok": "3832119579810156071"
-   }
+   },
+   "video": "videos/m06-1.mp4"
   },
   {
    "date": "2027-01-08",
    "titre": "On cherche 100 testeurs : 50 Android, 50 iPhone",
    "but": "inscriptions",
-   "pourquoi": "L’ancienne version ne parlait que d’Android. Refaite sur ton modèle : l’ancienne vidéo ne partira pas.",
+   "pourquoi": "L’ancienne version ne parlait que d’Android. Refaite sur ton modèle.",
    "reseaux": [
     "instagram",
     "facebook",
     "tiktok"
    ],
    "legendes": {
-    "instagram": "On cherche des riders comme toi : 50 sur Android, 50 sur iPhone. 🤘\n\nTous niveaux. Pendant 14 jours, tu testes MTB Explorer sur tes sorties et tu nous dis ce qui va et ce qui ne va pas. Les places sont limitées à 50 par téléphone.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #betatest #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
-    "facebook": "On cherche des riders comme toi : 50 sur Android, 50 sur iPhone. 🤘\n\nTous niveaux. Pendant 14 jours, tu testes MTB Explorer sur tes sorties et tu nous dis ce qui va et ce qui ne va pas. Les places sont limitées à 50 par téléphone.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
-    "tiktok": "On cherche des riders comme toi : 50 sur Android, 50 sur iPhone. 🤘\n\nTous niveaux. Pendant 14 jours, tu testes MTB Explorer sur tes sorties et tu nous dis ce qui va et ce qui ne va pas. Les places sont limitées à 50 par téléphone.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #betatest #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA."
+    "instagram": "On cherche des riders comme toi : 50 sur Android, 50 sur iPhone. 🤘\n\nTous niveaux. Pendant 14 jours, tu testes MTB Explorer sur tes sorties et tu nous dis ce qui va et ce qui ne va pas. Les places sont limitées à 50 par téléphone.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #betatest #MTBExplorer\n\nVoix de synthèse.",
+    "facebook": "On cherche des riders comme toi : 50 sur Android, 50 sur iPhone. 🤘\n\nTous niveaux. Pendant 14 jours, tu testes MTB Explorer sur tes sorties et tu nous dis ce qui va et ce qui ne va pas. Les places sont limitées à 50 par téléphone.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nVoix de synthèse.",
+    "tiktok": "On cherche des riders comme toi : 50 sur Android, 50 sur iPhone. 🤘\n\nTous niveaux. Pendant 14 jours, tu testes MTB Explorer sur tes sorties et tu nous dis ce qui va et ce qui ne va pas. Les places sont limitées à 50 par téléphone.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #betatest #MTBExplorer\n\nVoix de synthèse."
    },
    "heures": {
     "facebook": "12:00",
@@ -129,11 +148,12 @@
     "instagram": "19:00"
    },
    "id": "m08",
-   "metricool_attente": {
+   "metricool": {
     "instagram": "2081013683639372635",
     "facebook": "756244854015083129",
     "tiktok": "3300868831735661288"
-   }
+   },
+   "video": "videos/m08-1.mp4"
   },
   {
    "date": "2027-01-11",

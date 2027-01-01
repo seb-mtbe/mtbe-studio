@@ -393,7 +393,7 @@
    },
    "heures": {
     "facebook": "12:00",
-    "tiktok": "18:00",
+    "tiktok": "12:00",
     "instagram": "19:00"
    }
   }
@@ -474,5 +474,8 @@
   "facebook": "12:00",
   "tiktok": "18:00",
   "instagram": "19:00"
+ },
+ "pointes_weekend": {
+  "tiktok": "12:00"
  }
 }

@@ -7,6 +7,7 @@ import json, math, os, re, subprocess, sys
 import datetime as dt
 from zoneinfo import ZoneInfo
 import numpy as np
+from commun import pointes
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -171,7 +172,7 @@ def main():
     quand = dt.datetime.fromisoformat(f"{q['date']}T{q['heure']}").replace(tzinfo=ZoneInfo("Europe/Paris"))
     if not re.fullmatch(r"\d\d:\d\d", q["heure"]) or quand < dt.datetime.now(ZoneInfo("Europe/Paris")) - dt.timedelta(minutes=5): stop("date ou heure passée ou mal écrite (AAAA-MM-JJ, HH:MM, heure de Paris).")
     chemin = os.path.join(RACINE, "data.json"); d = json.load(open(chemin, encoding="utf-8"))
-    heures = {} if fmt == "story" or q.get("heure_unique") else {n: h for n, h in {**d.get("pointes", {}), **q.get("heures", {})}.items() if n in leg}
+    heures = {} if fmt == "story" or q.get("heure_unique") else {n: h for n, h in {**pointes(d, q["date"]), **q.get("heures", {})}.items() if n in leg}
     v = next((x for x in d["videos"] if x["id"] == q.get("id")), None)
     if q.get("id") and not v: stop(f"{q['id']} introuvable.")
     if v and (v["statut"] == "publié" or v.get("publie")): stop("déjà publié : crée une nouvelle publication.")

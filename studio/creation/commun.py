@@ -24,3 +24,8 @@ def fusionner(change, titre, msg, corps):
             if lance("gh", "api", "-X", "PUT", f"{DEPOT}/pulls/{n}/merge", "-f", "merge_method=squash", ok=False).returncode == 0: return n
             time.sleep(2)
     sys.exit("ERREUR : mise en ligne impossible après plusieurs essais.")
+
+def pointes(d, date):
+    """Heures de pointe par réseau pour ce jour-là (le week-end peut avoir les siennes)."""
+    from datetime import date as jour
+    return {**d.get("pointes", {}), **(d.get("pointes_weekend", {}) if jour.fromisoformat(date).weekday() >= 5 else {})}
