@@ -14,12 +14,16 @@
     "facebook": "Tu comptes tes clics à l'envers ? 🔧\n\nSur une molette de suspension, on compte toujours depuis la position fermée. Visse à fond sans forcer : c'est le zéro. Puis dévisse en comptant chaque clic. Dans MTB Explorer, la fiche conseil te le montre molette par molette, avec les valeurs du fabricant.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Molette animée dessinée pour la vidéo. Voix de synthèse.",
     "tiktok": "Tu comptes tes clics à l'envers ? 🔧\n\nVisse à fond sans forcer : c'est le zéro. Puis dévisse en comptant chaque clic. MTB Explorer te le montre molette par molette.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #suspensionvtt #reglagevtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Molette animée dessinée pour la vidéo. Voix de synthèse."
    },
-   "statut": "à valider",
+   "statut": "validé",
    "note": "",
    "heures": {
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v1-10.mp4"
    }
   },
   {
@@ -35,12 +39,16 @@
     "facebook": "Tu cherches un nouveau sentier près de chez toi ? Zoome sur la carte de MTB Explorer : les sentiers se colorent par niveau. Choisis ta discipline, ton niveau et la distance, l'appli te crée des boucles prêtes à rouler au départ de ta position.\n\nLa bêta est ouverte : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCaptures réelles de l'application. Voix de synthèse.",
     "tiktok": "Tu cherches un nouveau sentier près de chez toi ? 🗺️ Sentiers colorés par niveau, boucles prêtes à rouler au départ de ta position.\n\nLa bêta est ouverte : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #sentiervtt #MTBExplorer\n\nCaptures réelles de l'application. Voix de synthèse."
    },
-   "statut": "à valider",
+   "statut": "validé",
    "note": "",
    "heures": {
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v2-3.mp4"
    }
   },
   {
@@ -54,7 +62,7 @@
     "facebook": "Envoie ça à celui qui organise toujours les sorties 😅\n\nQui vient ? On dort où ? Ça coûte combien ? C'est toujours lui qui gère. Dans MTB Explorer, l'espace Équipe range tout au même endroit : inscriptions, logement, budget, rappels.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Discussion dessinée pour la vidéo. Voix de synthèse.",
     "tiktok": "Envoie ça à celui qui organise toujours les sorties 😅 Qui vient ? On dort où ? Ça coûte combien ? L'espace Équipe range tout au même endroit.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #sortievtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Discussion dessinée pour la vidéo. Voix de synthèse."
    },
-   "statut": "à valider",
+   "statut": "validé",
    "note": "",
    "version": 4,
    "format": "video",
@@ -62,6 +70,10 @@
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v3-4.mp4"
    }
   },
   {
@@ -75,7 +87,7 @@
     "facebook": "3 choses à voir avant de partir rouler : ton vélo et ta discipline, ce que tu veux à l'écran pendant la sortie (la carte, les chiffres ou l'écran noir), et l'itinéraire à suivre. Tout est sur l'écran Rouler de MTB Explorer.\n\nLa bêta est ouverte : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse.",
     "tiktok": "3 choses à voir avant de partir rouler 👇 Ton vélo et ta discipline, ce que tu veux à l'écran, l'itinéraire à suivre. Et tu démarres.\n\nLa bêta est ouverte : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #sortievtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse."
    },
-   "statut": "à valider",
+   "statut": "validé",
    "note": "",
    "version": 4,
    "format": "video",
@@ -83,6 +95,10 @@
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v4-4.mp4"
    }
   },
   {
@@ -242,12 +258,16 @@
     "facebook": "Envoie ça au pote qui part sans chambre à air 😅\n\nOn en a tous un. Crevé au milieu de nulle part, et pas de réseau. Dans MTB Explorer, le dépannage au bord du sentier marche sans réseau : crevaison, chaîne, patte de dérailleur, freins. L'appli ne remplace pas la chambre à air, mais elle lui dit quoi faire.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Roue animée dessinée pour la vidéo. Voix de synthèse.",
     "tiktok": "Envoie ça au pote qui part sans chambre à air 😅\n\nCrevé, et pas de réseau. Dans MTB Explorer, le dépannage au bord du sentier marche sans réseau. L'appli ne remplace pas la chambre à air, mais elle lui dit quoi faire. Envoie-lui.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #crevaison #depannagevtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Roue animée dessinée pour la vidéo. Voix de synthèse."
    },
-   "statut": "à valider",
+   "statut": "validé",
    "note": "",
    "heures": {
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v14-9.mp4"
    }
   },
   {
@@ -263,12 +283,16 @@
     "facebook": "Ton SAG : mesuré ou au pif ? 🔧\n\nLe SAG, c'est l'enfoncement de ta suspension sous ton poids. Monte sur le vélo : le joint remonte. Redescends : il reste en place. L'écart, c'est ton SAG. Dans MTB Explorer, tu le saisis et tu le compares à la valeur conseillée par le fabricant de ta fourche.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse.",
     "tiktok": "Ton SAG : mesuré ou au pif ? 🔧\n\nMonte sur le vélo : le joint remonte. Redescends : il reste en place. L'écart, c'est ton SAG. MTB Explorer le compare à la valeur conseillée pour ta fourche.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #sag #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse."
    },
-   "statut": "à valider",
+   "statut": "validé",
    "note": "",
    "heures": {
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v15-8.mp4"
    }
   },
   {
@@ -278,7 +302,7 @@
    "version": 4,
    "format": "video",
    "video": "videos/v16-4.mp4",
-   "statut": "à valider",
+   "statut": "validé",
    "titre": "Ton vélo te catapulte ? Regarde ton rebond",
    "date": "2027-01-25",
    "legendes": {
@@ -290,6 +314,10 @@
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v16-4.mp4"
    }
   },
   {
@@ -299,7 +327,7 @@
    "version": 1,
    "format": "video",
    "video": "videos/v17-1.mp4",
-   "statut": "à valider",
+   "statut": "validé",
    "titre": "Tu mesures ton SAG molettes fermées ?",
    "date": "2027-02-01",
    "legendes": {
@@ -311,6 +339,10 @@
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v17-1.mp4"
    }
   },
   {
@@ -320,7 +352,7 @@
    "version": 1,
    "format": "video",
    "video": "videos/v18-1.mp4",
-   "statut": "à valider",
+   "statut": "validé",
    "titre": "Ta fourche : trop dure ou trop molle ?",
    "date": "2027-02-08",
    "legendes": {
@@ -332,6 +364,10 @@
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v18-1.mp4"
    }
   },
   {
@@ -341,7 +377,7 @@
    "version": 1,
    "format": "video",
    "video": "videos/v19-1.mp4",
-   "statut": "à valider",
+   "statut": "validé",
    "titre": "Tu sais ce que tu as vraiment roulé cette semaine ?",
    "date": "2027-01-27",
    "legendes": {
@@ -353,6 +389,10 @@
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v19-1.mp4"
    }
   },
   {
@@ -362,7 +402,7 @@
    "version": 1,
    "format": "video",
    "video": "videos/v20-1.mp4",
-   "statut": "à valider",
+   "statut": "validé",
    "titre": "Envoie ça au pote que tu mets au défi : 40 km en une sortie",
    "date": "2027-01-29",
    "legendes": {
@@ -374,6 +414,10 @@
     "facebook": "12:00",
     "tiktok": "18:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v20-1.mp4"
    }
   },
   {
@@ -383,7 +427,7 @@
    "version": 2,
    "format": "video",
    "video": "videos/v21-2.mp4",
-   "statut": "à valider",
+   "statut": "validé",
    "titre": "Chambre à air ou tubeless : t'es dans quel camp ?",
    "date": "2027-01-03",
    "legendes": {
@@ -395,6 +439,10 @@
     "facebook": "12:00",
     "tiktok": "12:00",
     "instagram": "19:00"
+   },
+   "tiktok": {
+    "etat": "demandé",
+    "media": "videos/v21-2.mp4"
    }
   }
  ],
@@ -477,5 +525,10 @@
  },
  "pointes_weekend": {
   "tiktok": "12:00"
+ },
+ "planning": {
+  "id": "2027-01d",
+  "etat": "accepté",
+  "accord": "Accord écrit de seb le 01/01/2027 à 13 h 48 (fil vidéo) : publier tout sans validation dans l’appli."
  }
 }
