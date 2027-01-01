@@ -333,6 +333,27 @@
     "tiktok": "18:00",
     "instagram": "19:00"
    }
+  },
+  {
+   "id": "v19",
+   "heure": "18:30",
+   "note": "",
+   "version": 1,
+   "format": "video",
+   "video": "videos/v19-1.mp4",
+   "statut": "à valider",
+   "titre": "Tu sais ce que tu as vraiment roulé cette semaine ?",
+   "date": "2027-01-27",
+   "legendes": {
+    "instagram": "Tu sais ce que tu as vraiment roulé cette semaine ? 📈\n\nDans MTB Explorer, tout est compté : tes kilomètres, ton dénivelé, ton temps de selle. Et pour chaque sortie, la trace sur la carte et le profil d'altitude.\n\nLa bêta est ouverte : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #sortievtt #MTBExplorer #BetaTeam\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse.",
+    "facebook": "Tu sais ce que tu as vraiment roulé cette semaine ? Dans MTB Explorer, tout est compté : tes kilomètres, ton dénivelé, ton temps de selle. Et pour chaque sortie, la trace sur la carte et le profil d'altitude.\n\nLa bêta est ouverte : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse.",
+    "tiktok": "Tu sais ce que tu as vraiment roulé cette semaine ? 📈 Kilomètres, dénivelé, temps de selle, trace et profil de chaque sortie.\n\nLa bêta est ouverte : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #sortievtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Voix de synthèse."
+   },
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   }
   }
  ],
  "externes": [
@@ -406,7 +427,7 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 18,
+ "dernier": 19,
  "pointes": {
   "facebook": "12:00",
   "tiktok": "18:00",
