@@ -169,7 +169,7 @@
    "id": "v2",
    "titre": "Trouve ton prochain sentier",
    "but": "inscriptions",
-   "pourquoi": "La carte est ce qui montre le mieux l’appli. Elle est en train d’être refaite sur ton nouveau modèle.",
+   "pourquoi": "La carte est ce qui montre le mieux l’appli. Refaite sur ton nouveau modèle.",
    "reseaux": [
     "instagram",
     "facebook",
@@ -268,7 +268,7 @@
     "tiktok": "18:00",
     "instagram": "19:00"
    },
-   "id": null,
+   "id": "v19",
    "titre": "Tu sais ce que tu as vraiment roulé cette semaine ?",
    "but": "inscriptions",
    "pourquoi": "Le résumé de sortie : kilomètres, dénivelé, profil.",
@@ -285,7 +285,7 @@
     "tiktok": "18:00",
     "instagram": "19:00"
    },
-   "id": null,
+   "id": "v20",
    "titre": "Mets ton pote au défi : 40 km en une sortie",
    "but": "partages",
    "pourquoi": "Le défi du mois de l’appli, à envoyer à un ami.",
