@@ -268,6 +268,22 @@
     "facebook": "Tu mesures ton SAG molettes fermées ? 🔧\n\nAvant de mesurer : note tes clics, puis ouvre tout. Dévisse à fond la compression et la détente. Les molettes freinent le mouvement, elles ne portent pas ton poids. Mesure ton SAG, puis remets tes clics avant de rouler. La marche à suivre est dans MTB Explorer.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Molette et fourche animées dessinées pour la vidéo. Voix de synthèse.",
     "tiktok": "Tu mesures ton SAG molettes fermées ? 🔧 Note tes clics, dévisse à fond la compression et la détente, mesure, puis remets tes clics avant de rouler.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #sag #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Molette et fourche animées dessinées pour la vidéo. Voix de synthèse."
    }
+  },
+  {
+   "id": "v18",
+   "heure": "18:30",
+   "note": "",
+   "version": 1,
+   "format": "video",
+   "video": "videos/v18-1.mp4",
+   "statut": "à valider",
+   "titre": "Ta fourche : trop dure ou trop molle ?",
+   "date": "2027-02-08",
+   "legendes": {
+    "instagram": "Ta fourche : trop dure ou trop molle ? 🔧\n\nLa pression dépend de ton poids, équipé : casque, sac et eau compris. Pars de la valeur du fabricant. Exemple affiché dans MTB Explorer pour une FOX 36 et un pilote de 85 kg : 89 psi. Ensuite, vérifie ton SAG et ajuste.\n\nEnregistre pour ton prochain réglage. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #fourche #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse.",
+    "facebook": "Ta fourche : trop dure ou trop molle ? 🔧\n\nLa pression dépend de ton poids, équipé : casque, sac et eau compris. Pars de la valeur du fabricant. Exemple affiché dans MTB Explorer pour une FOX 36 et un pilote de 85 kg : 89 psi. Ensuite, vérifie ton SAG et ajuste.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse.",
+    "tiktok": "Ta fourche : trop dure ou trop molle ? 🔧 La pression dépend de ton poids équipé. Pars de la valeur du fabricant (exemple : FOX 36, 85 kg, 89 psi), vérifie ton SAG et ajuste.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #fourche #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse."
+   }
   }
  ],
  "externes": [
@@ -306,5 +322,5 @@
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 17
+ "dernier": 18
 }
