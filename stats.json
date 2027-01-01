@@ -349,99 +349,44 @@
      "titre": "Ton VTT te tape dans les bras en descente ? 🤔\n\nFourche trop ",
      "date": "2026-12-31",
      "heure": "12:31",
-     "format": "Vidéo",
+     "format": "Reel",
      "likes": 0,
-     "commentaires": 0
+     "commentaires": 0,
+     "vues": 155,
+     "duree_moy_ms": 2542
     },
     {
      "id": "2579086905949301",
      "titre": "Quel est le sentier que tu rêves de découvrir près de chez t",
      "date": "2026-12-29",
      "heure": "19:11",
-     "format": "Vidéo",
+     "format": "Reel",
      "likes": 0,
-     "commentaires": 0
+     "commentaires": 0,
+     "vues": 278,
+     "duree_moy_ms": 2453
     },
     {
      "id": "1130467500012682",
      "titre": "Et si une seule appli suffisait pour tes sorties VTT ? 🤘\nDéc",
      "date": "2026-12-27",
      "heure": "18:30",
-     "format": "Vidéo",
+     "format": "Reel",
      "likes": 0,
-     "commentaires": 0
+     "commentaires": 0,
+     "vues": 260,
+     "duree_moy_ms": 2850
     },
     {
      "id": "2397277207738541",
      "titre": "🎄 Joyeux Noël à tous les riders !\n\nCette année, une nouvelle",
      "date": "2026-12-25",
      "heure": "18:30",
-     "format": "Vidéo",
+     "format": "Reel",
      "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "1063878832701164",
-     "titre": "🚵 Tu veux rejoindre la MTB Explorer Beta Team ?\n\n1️⃣ Remplis",
-     "date": "2026-12-25",
-     "heure": "16:20",
-     "format": "Vidéo",
-     "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "2597408324102667",
-     "titre": "🚵 Le flow, la vitesse, le plaisir de rouler !\n\nC'est pour ce",
-     "date": "2026-12-25",
-     "heure": "16:19",
-     "format": "Vidéo",
-     "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "3562452323925918",
-     "titre": "🚵 Les meilleures sorties VTT, c'est aussi celles qu'on parta",
-     "date": "2026-12-25",
-     "heure": "16:18",
-     "format": "Vidéo",
-     "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "1849544182983463",
-     "titre": "🚵 Tu roules régulièrement avec tes potes ?\n\nMTB Explorer pro",
-     "date": "2026-12-25",
-     "heure": "16:14",
-     "format": "Vidéo",
-     "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "1742157187645093",
-     "titre": "🏔️ Petit retour sur les sentiers des Deux Alpes !\n\nQuel est ",
-     "date": "2026-12-25",
-     "heure": "16:12",
-     "format": "Vidéo",
-     "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "4511359132471180",
-     "titre": "🔧 Un VTT bien entretenu, c'est plus de plaisir sur les senti",
-     "date": "2026-12-25",
-     "heure": "16:09",
-     "format": "Vidéo",
-     "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "1181082757636158",
-     "titre": "🚵 Rochers, racines, sentiers rapides… Quel est ton terrain p",
-     "date": "2026-12-25",
-     "heure": "12:26",
-     "format": "Vidéo",
-     "likes": 0,
-     "commentaires": 0
+     "commentaires": 0,
+     "vues": 228,
+     "duree_moy_ms": 1690
     },
     {
      "id": "122102600337600568",
@@ -450,52 +395,8 @@
      "heure": "13:20",
      "format": "Image",
      "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "122101925895600568",
-     "titre": "",
-     "date": "2026-12-29",
-     "heure": "18:32",
-     "format": "Image",
-     "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "122101915041600568",
-     "titre": "",
-     "date": "2026-12-29",
-     "heure": "18:17",
-     "format": "Image",
-     "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "122097588819600568",
-     "titre": "",
-     "date": "2026-12-25",
-     "heure": "10:50",
-     "format": "Image",
-     "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "122097588813600568",
-     "titre": "",
-     "date": "2026-12-25",
-     "heure": "10:50",
-     "format": "Image",
-     "likes": 0,
-     "commentaires": 0
-    },
-    {
-     "id": "122097584535600568",
-     "titre": "",
-     "date": "2026-12-25",
-     "heure": "10:44",
-     "format": "Image",
-     "likes": 0,
-     "commentaires": 0
+     "commentaires": 0,
+     "vues": 12
     }
    ],
    "jours": [
