@@ -42,7 +42,11 @@ Ne touche jamais aux autres publications de Metricool, que seb a programmées lu
 ## Mettre en place le planning validé
 Quand un message contient `<!-- planning:ID -->`, seb a validé les vidéos prêtes du planning affiché dans « À valider » (planning.json) :
 1. `python3 studio/creation/planning.py verifier ID`. REFUS : ne modifie rien, explique-le en une phrase.
-2. Pour chaque ligne Metricool donnée (versions courtes du 2 au 8 janvier) : retrouve la publication par son uuid avec `getScheduledPosts`, puis `updateScheduledPost` en gardant tous ses champs, sauf `text`, `media` et la date donnés. Cet accord est la seule exception à la règle « ne touche pas aux publications que seb a programmées ». Rien d'autre ne change.
+2. Pour chaque ligne Metricool donnée (versions courtes du 2 au 8 janvier) : retrouve la publication par son uuid avec `getScheduledPosts`, puis `updateScheduledPost` en gardant tous ses champs, sauf `text`, `media` et la date donnés, et avec `draft: false` (elles sont en brouillon depuis le 1er janvier : l'ancien style ne doit plus partir). Cet accord est la seule exception à la règle « ne touche pas aux publications que seb a programmées ». Rien d'autre ne change.
 3. Pour chaque ligne « TIKTOK à programmer » : suis la section TikTok. Si Metricool annonce une limite, arrête-toi, note les vidéos programmées et dis à seb lesquelles restent.
 4. Relis `getScheduledPosts` pour contrôler textes, vidéos et dates, puis `planning.py noter ID /tmp/commit.txt /tmp/corps.md` et confirme à seb en deux phrases. Si une seule modification échoue, ne note rien et dis précisément laquelle.
 seb demande un changement du planning : modifie planning.json sous un NOUVEL `id` (le planning repasse alors à valider), jamais sous le même.
+
+## Retirer une publication déjà en ligne
+
+Seulement si seb le demande : c'est définitif. Liste dans `retraits.json` (réseau, identifiant de `stats.json`, début du texte, raison), fusionne, puis lance `retirer.yml` à blanc (`essai_a_blanc=true`), lis le résultat, et seulement ensuite pour de vrai. La trace et les derniers chiffres restent dans `retires.json`. TikTok : aucun outil ne le permet, seb le fait dans l'appli TikTok.
