@@ -7,7 +7,7 @@ Correction d'un rendu existant : même chose avec `"id": "v5"` dans la demande. 
 
 ## Formats
 - `image` : publication 1080×1350, Instagram et Facebook. `story` : image 1080×1920, Instagram seulement, sans sondage ni lien cliquable (impossibles automatiquement). `video` : Reel 1080×1920 de 3 à 60 s, Instagram et Facebook, plus TikTok préparé.
-- `heure` et `date` : heure de Paris, dans le futur. Chaque réseau part à son heure de pointe (`pointes` dans data.json), ajoutée toute seule ; `"heures":{"tiktok":"12:00"}` la change pour un réseau, `"heure_unique":true` garde `heure` partout.
+- `heure` et `date` : heure de Paris, dans le futur. Chaque réseau part à son heure de pointe (`pointes` et `pointes_weekend` dans data.json), ajoutée toute seule ; `"heures":{"tiktok":"12:00"}` la change pour un réseau, `"heure_unique":true` garde `heure` partout.
 - `fond` (facultatif) : photo. Sans fond, courbes de niveau MTBE.
 - `"ia": true` si un visuel est généré par IA ; écris alors « Visuel généré par IA » dans chaque légende.
 
