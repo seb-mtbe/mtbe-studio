@@ -1,18 +1,18 @@
 {
- "id": "2027-01",
- "titre": "Planning de janvier : vues, abonnés, inscriptions",
- "constat": "On regarde tes vidéos 2 à 4 secondes, alors qu’elles durent environ 21 secondes et finissent par 7 secondes d’image fixe. Et du 1er au 8 janvier, trois sujets passent deux fois.",
+ "id": "2027-01b",
+ "titre": "Ton planning complet, du 1er janvier au 8 février",
+ "constat": "On regarde tes vidéos 2 à 4 secondes, alors que celles de début janvier durent environ 21 secondes. Et le planning répétait trois sujets en une semaine.",
  "decisions": [
-  "Une seule publication par jour, sans sujet en double.",
-  "Tes 4 vidéos Metricool passent de 21 secondes à 8 ou 10, avec la question dès la première image.",
-  "À partir du 11 janvier, 3 vidéos par semaine avec un seul but chacune : lundi un réglage à garder (abonnés), mercredi une démo (inscriptions), vendredi une vidéo à envoyer à un pote (vues).",
-  "Chaque vidéo de la bêta annonce 50 places Android et 50 places iPhone. Jamais un nombre de places restantes sans l’avoir vérifié."
+  "8 contenus retirés : en double, dépassés ou trop faibles. Une seule publication par jour.",
+  "Chaque réseau a son heure de pointe : Facebook à midi, TikTok à 18 h, Instagram à 19 h.",
+  "Une série de 5 lundis de réglages, du 11 janvier au 8 février, pour donner une raison de s’abonner.",
+  "Mercredi, une démo pour les inscriptions. Vendredi, une vidéo à envoyer à un pote pour les vues.",
+  "Les mercredis et vendredis de février seront choisis le 24 janvier, d’après tes chiffres."
  ],
  "publications": [
   {
    "id": "v7",
    "date": "2027-01-01",
-   "heure": "18:30",
    "titre": "Pression des pneus : à chaque sortie ?",
    "but": "commentaires",
    "pourquoi": "Déjà validée par toi, rien ne change.",
@@ -20,11 +20,14 @@
     "instagram",
     "facebook"
    ],
-   "etat": "prête"
+   "etat": "prête",
+   "heures": {
+    "facebook": "18:00",
+    "instagram": "19:00"
+   }
   },
   {
    "date": "2027-01-02",
-   "heure": "12:30",
    "titre": "Ta dernière panne, c’était quoi ?",
    "but": "commentaires",
    "pourquoi": "Tout vététiste a une panne à raconter.",
@@ -33,7 +36,7 @@
     "facebook",
     "tiktok"
    ],
-   "etat": "raccourcie",
+   "etat": "programmée",
    "video": "videos/court-panne.mp4",
    "metricool": {
     "instagram": "-7663852091929377960",
@@ -44,11 +47,16 @@
     "instagram": "Ta dernière panne en VTT, c'était quoi ? 🔧\n\nCrevaison, chaîne, frein : raconte en commentaire. Dans MTB Explorer, tu suis l'entretien de ton vélo et tu as un guide de dépannage pour le bord du sentier.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #entretienvtt #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
     "facebook": "Ta dernière panne en VTT, c'était quoi ? 🔧\n\nCrevaison, chaîne, frein : raconte en commentaire. Dans MTB Explorer, tu suis l'entretien de ton vélo et tu as un guide de dépannage pour le bord du sentier.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
     "tiktok": "Ta dernière panne en VTT, c'était quoi ? 🔧\n\nCrevaison, chaîne, frein : raconte en commentaire. Dans MTB Explorer, tu suis l'entretien de ton vélo et tu as un guide de dépannage pour le bord du sentier.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #entretienvtt #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA."
-   }
+   },
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "12:00",
+    "instagram": "19:00"
+   },
+   "id": "m02"
   },
   {
    "date": "2027-01-04",
-   "heure": "18:30",
    "titre": "Ton objectif VTT pour 2027 ?",
    "but": "commentaires",
    "pourquoi": "La question du moment, le premier lundi de l’année.",
@@ -57,7 +65,7 @@
     "facebook",
     "tiktok"
    ],
-   "etat": "raccourcie",
+   "etat": "programmée",
    "video": "videos/court-objectif.mp4",
    "metricool": {
     "instagram": "8075271371024322390",
@@ -68,11 +76,16 @@
     "instagram": "Ton objectif VTT pour 2027 ? 🎯\n\nUn sentier, une distance, une peur à passer : écris-le en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #objectif2027 #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
     "facebook": "Ton objectif VTT pour 2027 ? 🎯\n\nUn sentier, une distance, une peur à passer : écris-le en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
     "tiktok": "Ton objectif VTT pour 2027 ? 🎯\n\nUn sentier, une distance, une peur à passer : écris-le en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #objectif2027 #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA."
-   }
+   },
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "m04"
   },
   {
    "date": "2027-01-06",
-   "heure": "18:30",
    "titre": "Tu roules solo ou avec ta team ?",
    "but": "partages",
    "pourquoi": "On l’envoie naturellement à ses potes de sortie.",
@@ -81,7 +94,7 @@
     "facebook",
     "tiktok"
    ],
-   "etat": "raccourcie",
+   "etat": "programmée",
    "video": "videos/court-solo-team.mp4",
    "metricool": {
     "instagram": "4883381671664176799",
@@ -92,11 +105,16 @@
     "instagram": "Tu roules solo ou avec ta team ? 🚵\n\nEnvoie cette vidéo à celui avec qui tu roules toujours. Dans MTB Explorer, tu retrouves tes amis, une discussion et la carte des pistes pour préparer la prochaine sortie.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #vttentrepotes #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
     "facebook": "Tu roules solo ou avec ta team ? 🚵\n\nEnvoie cette vidéo à celui avec qui tu roules toujours. Dans MTB Explorer, tu retrouves tes amis, une discussion et la carte des pistes pour préparer la prochaine sortie.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
     "tiktok": "Tu roules solo ou avec ta team ? 🚵\n\nEnvoie cette vidéo à celui avec qui tu roules toujours. Dans MTB Explorer, tu retrouves tes amis, une discussion et la carte des pistes pour préparer la prochaine sortie.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #vttentrepotes #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA."
-   }
+   },
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "m06"
   },
   {
    "date": "2027-01-08",
-   "heure": "19:00",
    "titre": "On cherche 100 testeurs : 50 Android, 50 iPhone",
    "but": "inscriptions",
    "pourquoi": "L’ancienne version ne parlait que d’Android.",
@@ -105,7 +123,7 @@
     "facebook",
     "tiktok"
    ],
-   "etat": "raccourcie",
+   "etat": "programmée",
    "video": "videos/court-testeurs.mp4",
    "metricool": {
     "instagram": "2081013683639372635",
@@ -116,39 +134,56 @@
     "instagram": "On cherche des riders comme toi : 50 sur Android, 50 sur iPhone. 🤘\n\nTous niveaux. Pendant 14 jours, tu testes MTB Explorer sur tes sorties et tu nous dis ce qui va et ce qui ne va pas. Les places sont limitées à 50 par téléphone.\n\nAbonne-toi : un réglage VTT chaque lundi.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #betatest #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
     "facebook": "On cherche des riders comme toi : 50 sur Android, 50 sur iPhone. 🤘\n\nTous niveaux. Pendant 14 jours, tu testes MTB Explorer sur tes sorties et tu nous dis ce qui va et ce qui ne va pas. Les places sont limitées à 50 par téléphone.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA.",
     "tiktok": "On cherche des riders comme toi : 50 sur Android, 50 sur iPhone. 🤘\n\nTous niveaux. Pendant 14 jours, tu testes MTB Explorer sur tes sorties et tu nous dis ce qui va et ce qui ne va pas. Les places sont limitées à 50 par téléphone.\n\nAbonne-toi : un réglage VTT chaque lundi. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #betatest #MTBExplorer\n\nImages de terrain, captures réelles de l'application. Visuel de fin et musique générés avec l'IA."
-   }
+   },
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "m08"
   },
   {
    "date": "2027-01-11",
-   "heure": "18:30",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "v1",
    "titre": "Tu comptes tes clics à l’envers ?",
    "but": "abonnés",
-   "pourquoi": "Le réglage du lundi. Une erreur courante, à garder sous la main.",
+   "pourquoi": "Série du lundi : une erreur courante, à garder sous la main.",
    "reseaux": [
     "instagram",
     "facebook",
     "tiktok"
-   ],
-   "etat": "à fabriquer",
-   "remplace": "v1"
+   ]
   },
   {
    "date": "2027-01-13",
-   "heure": "18:30",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "v2",
    "titre": "Trouve ton prochain sentier",
    "but": "inscriptions",
-   "pourquoi": "La carte est ce qui montre le mieux l’appli. Déjà validée par toi.",
+   "pourquoi": "La carte est ce qui montre le mieux l’appli. Elle est en train d’être refaite sur ton nouveau modèle.",
    "reseaux": [
     "instagram",
     "facebook",
     "tiktok"
-   ],
-   "etat": "prête",
-   "id": "v2"
+   ]
   },
   {
    "date": "2027-01-15",
-   "heure": "18:30",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "v14",
    "titre": "Envoie ça au pote qui part sans chambre à air",
    "but": "partages",
    "pourquoi": "On a tous ce pote. Montre le dépannage sans réseau.",
@@ -156,25 +191,33 @@
     "instagram",
     "facebook",
     "tiktok"
-   ],
-   "etat": "à fabriquer"
+   ]
   },
   {
    "date": "2027-01-18",
-   "heure": "18:30",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "v15",
    "titre": "Ton SAG : mesuré ou au pif ?",
    "but": "abonnés",
-   "pourquoi": "Le réglage du lundi, pas à pas.",
+   "pourquoi": "Série du lundi : la mesure, pas à pas.",
    "reseaux": [
     "instagram",
     "facebook",
     "tiktok"
-   ],
-   "etat": "à fabriquer"
+   ]
   },
   {
    "date": "2027-01-20",
-   "heure": "18:30",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "v4",
    "titre": "3 choses à voir avant de partir",
    "but": "inscriptions",
    "pourquoi": "L’écran Rouler en situation.",
@@ -182,13 +225,16 @@
     "instagram",
     "facebook",
     "tiktok"
-   ],
-   "etat": "à fabriquer",
-   "remplace": "v4"
+   ]
   },
   {
    "date": "2027-01-22",
-   "heure": "18:30",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "v3",
    "titre": "Envoie ça à celui qui organise toujours les sorties",
    "but": "partages",
    "pourquoi": "Montre l’espace Équipe sans faire une liste de fonctions.",
@@ -196,35 +242,92 @@
     "instagram",
     "facebook",
     "tiktok"
-   ],
-   "etat": "à fabriquer",
-   "remplace": "v3"
+   ]
   },
   {
    "date": "2027-01-25",
-   "heure": "18:30",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "v16",
    "titre": "Ton vélo te catapulte ? Regarde ton rebond",
    "but": "abonnés",
-   "pourquoi": "Le réglage du lundi.",
+   "pourquoi": "Série du lundi : un symptôme que tout le monde a senti.",
    "reseaux": [
     "instagram",
     "facebook",
     "tiktok"
-   ],
-   "etat": "à fabriquer"
+   ]
   },
   {
    "date": "2027-01-27",
-   "heure": "18:30",
-   "titre": "50 Android, 50 iPhone : pourquoi si peu ?",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": null,
+   "titre": "Tu sais ce que tu as vraiment roulé cette semaine ?",
    "but": "inscriptions",
-   "pourquoi": "Une vraie limite, expliquée franchement.",
+   "pourquoi": "Le résumé de sortie : kilomètres, dénivelé, profil.",
    "reseaux": [
     "instagram",
     "facebook",
     "tiktok"
-   ],
-   "etat": "à fabriquer"
+   ]
+  },
+  {
+   "date": "2027-01-29",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": null,
+   "titre": "Mets ton pote au défi : 40 km en une sortie",
+   "but": "partages",
+   "pourquoi": "Le défi du mois de l’appli, à envoyer à un ami.",
+   "reseaux": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ]
+  },
+  {
+   "date": "2027-02-01",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "v17",
+   "titre": "Tu mesures ton SAG molettes fermées ?",
+   "but": "abonnés",
+   "pourquoi": "Série du lundi : l’erreur qui fausse la mesure.",
+   "reseaux": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ]
+  },
+  {
+   "date": "2027-02-08",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   },
+   "id": "v18",
+   "titre": "Ta fourche : trop dure ou trop molle ?",
+   "but": "abonnés",
+   "pourquoi": "Série du lundi : la pression, pour finir les 5 semaines.",
+   "reseaux": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ]
   }
  ],
  "ecarter": {
@@ -237,9 +340,6 @@
   "v12": "même sujet que le 4 janvier",
   "v13": "même question que le 4 janvier"
  },
- "tiktok": [
-  "v2"
- ],
  "objectifs": [
   "Le 10 janvier : plus de 5 secondes regardées en moyenne sur les vidéos raccourcies.",
   "Le 17 janvier : 10 abonnés sur Instagram et 10 sur TikTok, et une vidéo TikTok au-dessus de 300 vues.",

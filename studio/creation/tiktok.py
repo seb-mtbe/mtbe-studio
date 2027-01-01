@@ -15,7 +15,7 @@ if action == "verifier":
     if t.get("etat") != "demandé" or t.get("media") != f or sys.argv[3] != f: sys.exit("REFUS : pas d'accord de seb pour ce rendu précis.")
     if not v["legendes"].get("tiktok"): sys.exit("REFUS : pas de légende TikTok.")
     url = "https://seb-mtbe.github.io/mtbe-studio/" + f
-    now = datetime.now(ZoneInfo("Europe/Paris")); quand = datetime.fromisoformat(f"{v['date']}T{v['heure']}").replace(tzinfo=now.tzinfo)
+    now = datetime.now(ZoneInfo("Europe/Paris")); quand = datetime.fromisoformat(f"{v['date']}T{v.get('heures', {}).get('tiktok') or v['heure']}").replace(tzinfo=now.tzinfo)
     if quand < now + timedelta(minutes=4): quand = now + timedelta(minutes=5)
     print(json.dumps({"date": quand.isoformat(timespec="seconds"), "titre": v["titre"], "texte": v["legendes"]["tiktok"], "media": url, "ia": bool(v.get("ia")), "uuid": t.get("uuid")}, ensure_ascii=False, indent=1))
 elif action == "noter":

@@ -15,7 +15,12 @@
     "tiktok": "Tu comptes tes clics à l'envers ? 🔧\n\nVisse à fond sans forcer : c'est le zéro. Puis dévisse en comptant chaque clic. MTB Explorer te le montre molette par molette.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #suspensionvtt #reglagevtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Molette animée dessinée pour la vidéo. Voix de synthèse."
    },
    "statut": "à valider",
-   "note": ""
+   "note": "",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   }
   },
   {
    "id": "v2",
@@ -31,7 +36,12 @@
     "tiktok": "Trouve ton prochain sentier : sentiers colorés par niveau, boucles prêtes à rouler. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #MTBExplorer #VTT #MTBFrance #Carte3D #BetaTest"
    },
    "statut": "validé",
-   "note": ""
+   "note": "",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   }
   },
   {
    "id": "v3",
@@ -47,7 +57,12 @@
    "statut": "à valider",
    "note": "",
    "version": 4,
-   "format": "video"
+   "format": "video",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   }
   },
   {
    "id": "v4",
@@ -63,7 +78,12 @@
    "statut": "à valider",
    "note": "",
    "version": 4,
-   "format": "video"
+   "format": "video",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   }
   },
   {
    "id": "v5",
@@ -77,7 +97,7 @@
     "instagram": "Ta suspension est réglée… à l'aveugle ? 👀 Dans MTB Explorer, un menu entier t'accompagne pas à pas dans le réglage de ton vélo. Dis-moi en commentaire comment tu fais aujourd'hui. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb",
     "facebook": "Ta suspension est-elle vraiment adaptée à ton poids et à ton terrain ? Dans MTB Explorer, un menu entier t'accompagne dans le réglage de ton vélo. Dis-nous comment tu fais aujourd'hui 👇 Bêta : https://tally.so/r/yXDGL0"
    },
-   "statut": "à valider",
+   "statut": "écarté",
    "note": ""
   },
   {
@@ -91,7 +111,7 @@
    "legendes": {
     "instagram": ""
    },
-   "statut": "à valider",
+   "statut": "écarté",
    "note": ""
   },
   {
@@ -107,7 +127,11 @@
     "facebook": "Ta pression de pneus, tu la vérifies à chaque sortie ? Dis-nous en commentaire : toujours, parfois, ou au feeling ? 👇 Dans MTB Explorer, ton suivi d'entretien te rappelle ce qu'il faut vérifier avant de partir. Bêta : https://tally.so/r/yXDGL0"
    },
    "statut": "validé",
-   "note": ""
+   "note": "",
+   "heures": {
+    "facebook": "18:00",
+    "instagram": "19:00"
+   }
   },
   {
    "id": "v8",
@@ -121,7 +145,7 @@
     "instagram": "Ta pire crevaison, c'était où ? 😅 Raconte-nous ta galère en commentaire. Dans MTB Explorer, tu retrouves un guide de dépannage pour te sortir d'affaire au bord du sentier. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #crevaison #MTBExplorer",
     "facebook": "Ta pire crevaison, c'était où ? Raconte-nous ta galère en commentaire 👇 Dans MTB Explorer, tu retrouves un guide de dépannage pour te sortir d'affaire au bord du sentier. Bêta : https://tally.so/r/yXDGL0"
    },
-   "statut": "à valider",
+   "statut": "écarté",
    "note": "Remplacé par le Reel du même jour"
   },
   {
@@ -136,7 +160,7 @@
     "instagram": "Tu roules plutôt seul ou en groupe ? 🚵 Dis-nous pourquoi en commentaire. Dans MTB Explorer, tu indiques à tes amis quand et où tu roules, et si tu roules seul, un proche peut te suivre sur son téléphone. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #MTBExplorer",
     "facebook": "Tu roules plutôt seul ou en groupe ? Dis-nous pourquoi en commentaire 👇 Dans MTB Explorer, tu indiques à tes amis quand et où tu roules, et si tu roules seul, un proche peut te suivre sur son téléphone. Bêta : https://tally.so/r/yXDGL0"
    },
-   "statut": "validé",
+   "statut": "écarté",
    "note": ""
   },
   {
@@ -151,7 +175,7 @@
     "instagram": "Ta résolution VTT pour 2027 ? 🎯 Un défi, un sentier, un objectif : dis-nous en commentaire. Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir. Bêta ouverte, Android et iPhone : lien en bio ou https://tally.so/r/yXDGL0 #vtt #mtb #2027 #MTBExplorer",
     "facebook": "Ta résolution VTT pour 2027 ? Un défi, un sentier, un objectif : dis-nous en commentaire 👇 Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir. Bêta : https://tally.so/r/yXDGL0"
    },
-   "statut": "à valider",
+   "statut": "écarté",
    "note": "Remplacé par le Reel du même jour"
   },
   {
@@ -167,7 +191,7 @@
     "facebook": "Ta pire crevaison, c'était où ? Raconte-nous ta galère en commentaire 👇 Dans MTB Explorer, tu retrouves un guide de dépannage pour te sortir d'affaire au bord du sentier. Bêta : https://tally.so/r/yXDGL0",
     "tiktok": "Ta pire crevaison, c'était où ? Raconte en commentaire. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #vtt #mtb #crevaison #MTBExplorer"
    },
-   "statut": "validé",
+   "statut": "écarté",
    "note": "",
    "tiktok": {
     "uuid": "2060806275046133017"
@@ -186,7 +210,7 @@
     "facebook": "Ta résolution VTT pour 2027 ? Un défi, un sentier, un objectif : dis-nous en commentaire 👇 Dans MTB Explorer, les défis de la semaine et du mois t'aident à t'y tenir. Bêta : https://tally.so/r/yXDGL0",
     "tiktok": "Ta résolution VTT pour 2027 ? Dis-nous en commentaire. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #vtt #mtb #2027 #MTBExplorer"
    },
-   "statut": "validé",
+   "statut": "écarté",
    "note": ""
   },
   {
@@ -202,7 +226,7 @@
     "facebook": "Bonne année 2027 ! 🎆 Découvrir, préparer, régler, rouler : ta saison commence maintenant. Quel est ton premier objectif VTT de l'année ? Dis-le-nous en commentaire 👇 Bêta : https://tally.so/r/yXDGL0",
     "tiktok": "Bonne année 2027 ! Quel est ton premier objectif VTT de l'année ? Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #bonneannee #vtt #mtb #MTBExplorer"
    },
-   "statut": "à valider",
+   "statut": "écarté",
    "note": ""
   },
   {
@@ -219,7 +243,12 @@
     "tiktok": "Envoie ça au pote qui part sans chambre à air 😅\n\nCrevé, et pas de réseau. Dans MTB Explorer, le dépannage au bord du sentier marche sans réseau. L'appli ne remplace pas la chambre à air, mais elle lui dit quoi faire. Envoie-lui.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #crevaison #depannagevtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Roue animée dessinée pour la vidéo. Voix de synthèse."
    },
    "statut": "à valider",
-   "note": ""
+   "note": "",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   }
   },
   {
    "id": "v15",
@@ -235,7 +264,12 @@
     "tiktok": "Ton SAG : mesuré ou au pif ? 🔧\n\nMonte sur le vélo : le joint remonte. Redescends : il reste en place. L'écart, c'est ton SAG. MTB Explorer le compare à la valeur conseillée pour ta fourche.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #sag #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse."
    },
    "statut": "à valider",
-   "note": ""
+   "note": "",
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
+   }
   },
   {
    "id": "v16",
@@ -251,6 +285,11 @@
     "instagram": "Ton vélo te catapulte ? Regarde ton rebond 🔧\n\nLe rebond, c'est la vitesse à laquelle ta suspension se détend. Trop rapide : la fourche te renvoie comme un ressort. Trop lent : elle reste enfoncée et tu perds le grip. Pars du réglage du fabricant, affiché dans MTB Explorer, puis ajuste clic par clic.\n\nEnregistre pour ton prochain réglage. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #rebond #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse.",
     "facebook": "Ton vélo te catapulte ? Regarde ton rebond 🔧\n\nLe rebond, c'est la vitesse à laquelle ta suspension se détend. Trop rapide : la fourche te renvoie comme un ressort. Trop lent : elle reste enfoncée et tu perds le grip. Pars du réglage du fabricant, affiché dans MTB Explorer, puis ajuste clic par clic.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse.",
     "tiktok": "Ton vélo te catapulte ? Regarde ton rebond 🔧 Trop rapide : la fourche te renvoie comme un ressort. Trop lent : elle reste enfoncée et tu perds le grip. Pars du réglage du fabricant, puis ajuste clic par clic.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #rebond #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse."
+   },
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
    }
   },
   {
@@ -267,6 +306,11 @@
     "instagram": "Tu mesures ton SAG molettes fermées ? 🔧\n\nAvant de mesurer : note tes clics, puis ouvre tout. Dévisse à fond la compression et la détente. Les molettes freinent le mouvement, elles ne portent pas ton poids : ouvertes, la suspension se pose à sa vraie hauteur. Mesure ton SAG, puis remets tes clics avant de rouler. La marche à suivre est dans MTB Explorer.\n\nEnregistre pour ton prochain réglage. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #sag #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Molette et fourche animées dessinées pour la vidéo. Voix de synthèse.",
     "facebook": "Tu mesures ton SAG molettes fermées ? 🔧\n\nAvant de mesurer : note tes clics, puis ouvre tout. Dévisse à fond la compression et la détente. Les molettes freinent le mouvement, elles ne portent pas ton poids. Mesure ton SAG, puis remets tes clics avant de rouler. La marche à suivre est dans MTB Explorer.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Molette et fourche animées dessinées pour la vidéo. Voix de synthèse.",
     "tiktok": "Tu mesures ton SAG molettes fermées ? 🔧 Note tes clics, dévisse à fond la compression et la détente, mesure, puis remets tes clics avant de rouler.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #sag #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Molette et fourche animées dessinées pour la vidéo. Voix de synthèse."
+   },
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
    }
   },
   {
@@ -283,6 +327,11 @@
     "instagram": "Ta fourche : trop dure ou trop molle ? 🔧\n\nLa pression dépend de ton poids, équipé : casque, sac et eau compris. Pars de la valeur du fabricant. Exemple affiché dans MTB Explorer pour une FOX 36 et un pilote de 85 kg : 89 psi. Ensuite, vérifie ton SAG et ajuste.\n\nEnregistre pour ton prochain réglage. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta.\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : lien en bio ou https://tally.so/r/yXDGL0\n\n#vtt #mtb #fourche #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse.",
     "facebook": "Ta fourche : trop dure ou trop molle ? 🔧\n\nLa pression dépend de ton poids, équipé : casque, sac et eau compris. Pars de la valeur du fabricant. Exemple affiché dans MTB Explorer pour une FOX 36 et un pilote de 85 kg : 89 psi. Ensuite, vérifie ton SAG et ajuste.\n\nBêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Candidature : https://tally.so/r/yXDGL0\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse.",
     "tiktok": "Ta fourche : trop dure ou trop molle ? 🔧 La pression dépend de ton poids équipé. Pars de la valeur du fabricant (exemple : FOX 36, 85 kg, 89 psi), vérifie ton SAG et ajuste.\n\nEnregistre. Abonne-toi : un réglage VTT chaque lundi. Envoie-la à un ami qui en a besoin, et essaie tes propres réglages dans la bêta. Bêta : 50 testeurs Android et 50 testeurs iPhone, pendant 14 jours. Inscription sur Instagram : @mtbexplorer.fr\n\n#vtt #mtb #fourche #suspensionvtt #MTBExplorer\n\nCapture réelle de l'application (exemple : FOX 36, données de démonstration). Fourche animée dessinée pour la vidéo. Voix de synthèse."
+   },
+   "heures": {
+    "facebook": "12:00",
+    "tiktok": "18:00",
+    "instagram": "19:00"
    }
   }
  ],
@@ -299,28 +348,68 @@
   },
   {
    "date": "2027-01-02",
-   "heure": "12:30",
-   "titre": "« Quelle est la dernière… » (Metricool)"
+   "heure": "12:00",
+   "titre": "« Ta dernière panne, c’était quoi ? » (Facebook, Tiktok, Metricool)"
+  },
+  {
+   "date": "2027-01-02",
+   "heure": "19:00",
+   "titre": "« Ta dernière panne, c’était quoi ? » (Instagram, Metricool)"
   },
   {
    "date": "2027-01-04",
-   "heure": "18:30",
-   "titre": "« C'est quoi TON… » (Metricool)"
+   "heure": "12:00",
+   "titre": "« Ton objectif VTT pour 2027 ? » (Facebook, Metricool)"
+  },
+  {
+   "date": "2027-01-04",
+   "heure": "18:00",
+   "titre": "« Ton objectif VTT pour 2027 ? » (Tiktok, Metricool)"
+  },
+  {
+   "date": "2027-01-04",
+   "heure": "19:00",
+   "titre": "« Ton objectif VTT pour 2027 ? » (Instagram, Metricool)"
   },
   {
    "date": "2027-01-06",
-   "heure": "18:30",
-   "titre": "« Le VTT, c'est… » (Metricool)"
+   "heure": "12:00",
+   "titre": "« Tu roules solo ou avec ta team ? » (Facebook, Metricool)"
+  },
+  {
+   "date": "2027-01-06",
+   "heure": "18:00",
+   "titre": "« Tu roules solo ou avec ta team ? » (Tiktok, Metricool)"
+  },
+  {
+   "date": "2027-01-06",
+   "heure": "19:00",
+   "titre": "« Tu roules solo ou avec ta team ? » (Instagram, Metricool)"
+  },
+  {
+   "date": "2027-01-08",
+   "heure": "12:00",
+   "titre": "« On cherche 100 testeurs : 50 Android, 50 iPhone » (Facebook, Metricool)"
+  },
+  {
+   "date": "2027-01-08",
+   "heure": "18:00",
+   "titre": "« On cherche 100 testeurs : 50 Android, 50 iPhone » (Tiktok, Metricool)"
   },
   {
    "date": "2027-01-08",
    "heure": "19:00",
-   "titre": "« Vététistes, j'ai besoin… » (Metricool)"
+   "titre": "« On cherche 100 testeurs : 50 Android, 50 iPhone » (Instagram, Metricool)"
   }
  ],
  "affluence": {
   "source": "estimation générale",
   "note": "Estimation générale pour la France, faute d'audience assez grande. Sera remplacée par les vraies données Instagram (abonnés en ligne par heure) quand elles seront disponibles."
  },
- "dernier": 18
+ "dernier": 18,
+ "pointes": {
+  "facebook": "12:00",
+  "tiktok": "18:00",
+  "instagram": "19:00"
+ }
 }
