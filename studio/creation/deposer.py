@@ -17,6 +17,8 @@ def change():
         v = d["videos"][i]
         if v.get("publie") or v["statut"] == "publié": sys.exit("ERREUR : déjà publié entre-temps, crée une nouvelle publication.")
         if v.get("version", 1) >= neuf["version"]: sys.exit("ERREUR : cet identifiant vient d'être pris ou modifié, relance creer.py.")
+        if v.get("tiktok", {}).get("etat") in ("demandé", "programmé", "annulation"):
+            print("ATTENTION : l'ancienne version est prévue sur TikTok. Remets-la en brouillon dans Metricool, uuid", v["tiktok"].get("uuid", "à retrouver par le texte"))
         d["videos"][i] = neuf
     d["dernier"] = max(d.get("dernier", 0), int(ident[1:]))
     json.dump(d, open("data.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

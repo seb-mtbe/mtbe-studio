@@ -15,7 +15,7 @@ Seb trouve que trop de choix lui reviennent. Tu es l'expert : tu lis les chiffre
 ## Rapports de l'onglet Stats (demande de seb, 01/01/2027)
 Seb veut ses rapports dans l'appli, par réseau, avec ton analyse en clair. Les chiffres Instagram et Facebook arrivent seuls chaque matin dans stats.json (`videos` par publication, `jours` pour le compte entier : vues, interactions, visites du profil, clics). Ton analyse est dans analyse.json.
 - Mets l'analyse à jour avec `python3 studio/creation/analyser.py` (mode d'emploi en tête du fichier) : chaque semaine, à chaque date de contrôle atteinte, et quand seb envoie de nouveaux chiffres. Dis si le pari précédent est gagné ou perdu, puis donne la nouvelle décision.
-- TikTok : quand seb envoie une capture de ses chiffres, relève-les et enregistre-les avec le même outil. Ne lui demande pas de les saisir. N'invente jamais une valeur illisible.
+- TikTok : lis les chiffres dans Metricool (voir MODE-EMPLOI.md) et enregistre-les avec le même outil. Ne demande ni saisie ni capture à seb.
 - Les vues du compte entier (`jours`) dépassent celles des publications : ne les mélange pas.
 - Écris pour quelqu'un qui n'est pas du métier : phrases courtes, tutoiement, aucun terme technique.
 
@@ -24,7 +24,7 @@ Seb veut ses rapports dans l'appli, par réseau, avec ton analyse en clair. Les 
 - Marque : slogan « Maîtrise ton terrain. » ; tutoiement ; jamais « gratuit », prix ou « premium » ; Pro seulement par la phrase autorisée ; IA signalée ; jamais une image IA présentée comme réelle ; fonctions réellement présentes dans l'appli seulement ; aucune fausse urgence ni faux chiffre.
 - Lien unique d'inscription : https://tally.so/r/yXDGL0 (écrit en clair en plus de « lien en bio »). Jamais Kp0gqk ni vX2pQd.
 - Bêta : 50 testeurs Android + 50 testeurs iPhone, 14 jours.
-- Aucun secret dans un fichier ou un chat. TikTok : préparation seulement, seb publie.
+- Aucun secret dans un fichier ou un chat. TikTok : tu programmes dans Metricool, seulement après l'accord donné par seb sur le bouton TikTok (voir MODE-EMPLOI.md).
 
 ## Chaque semaine
 1. Lire commentaires et questions (comments.json), statistiques (stats.json), historique de tout ce qui est publié (historique.json).

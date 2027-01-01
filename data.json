@@ -162,7 +162,10 @@
     "tiktok": "Ta pire crevaison, c'était où ? Raconte en commentaire. Bêta Android et iPhone. Inscription sur Instagram : @mtbexplorer.fr ou tape https://tally.so/r/yXDGL0 #vtt #mtb #crevaison #MTBExplorer"
    },
    "statut": "validé",
-   "note": ""
+   "note": "",
+   "tiktok": {
+    "uuid": "2060806275046133017"
+   }
   },
   {
    "id": "v12",

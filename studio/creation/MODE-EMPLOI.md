@@ -26,3 +26,15 @@ Vidéo avec les images de seb : `"video_fond":"/chemin/video.mp4"`, `"debut":4` 
 
 ## Mettre à jour les rapports
 `python3 studio/creation/analyser.py /tmp/demande.json /tmp/commit.txt /tmp/corps.md` enregistre ton analyse et les chiffres TikTok dans l'onglet Stats (format en tête du fichier).
+
+## TikTok, avec les outils Metricool
+Chiffres : `getBrandSettings` donne l'identifiant de la marque, puis `getAnalyticsDataByMetrics` avec TKPO02 (date, en heure UTC), TKPO05 (texte), TKPO07 (vues), TKPO08 (j'aime), TKPO09 (commentaires), TKPO10 (partages), TKPO15 (durée regardée), et dans un second appel TKEV07 (abonnés). Enregistre-les avec `analyser.py`. Une valeur vide n'est pas un zéro. Pour une vidéo déjà présente, garde le même début de titre et la même date : elle est mise à jour, pas doublée.
+
+Programmer, quand un message contient `<!-- tiktok:ID:FICHIER -->` :
+1. `python3 studio/creation/tiktok.py verifier ID FICHIER`. REFUS : ne programme rien, explique à seb en une phrase.
+2. Regarde avec `getScheduledPosts` si cette vidéo y est déjà. Un brouillon (même uuid, ou même texte) se complète avec `updateScheduledPost` et `draft: false`. Rien : `createScheduledPost`. Jamais deux fois la même vidéo.
+3. Un seul réseau, `tiktok` : Instagram et Facebook partent déjà par l'appli. `media` = l'adresse donnée, `text` = le texte donné, `autoPublish: true`, heure de Paris, `tiktokData` : `privacyOption: PUBLIC_TO_EVERYONE`, `commercialContentOwnBrand: true`, `title` = le titre, `isAigc` = la valeur `ia`. Une image donne aussi un fichier public.
+4. `tiktok.py noter ID programmé UUID - /tmp/commit.txt /tmp/corps.md`, puis confirme à seb en une phrase. Si Metricool refuse : note `échec`, donne la raison simplement, n'essaie pas une autre voie.
+Annuler (`verifier` répond ANNULER) : `updateScheduledPost` avec `draft: true` (aucune suppression possible), puis note `annulé`. Si c'est déjà publié, dis-le et note `publié`.
+Quand l'heure est passée, `getScheduledPosts` donne PUBLISHED et l'adresse : note `publié` avec l'adresse.
+Ne touche jamais aux autres publications de Metricool, que seb a programmées lui-même. La formule sans frais limite le nombre de publications par mois (environ 20, chaque réseau compte à part) : si Metricool parle de limite ou de paiement, arrête-toi et dis-le à seb.
