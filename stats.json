@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01",
+ "maj": "2027-01-02",
  "reseaux": {
   "instagram": {
    "abonnes": [
@@ -22,9 +22,26 @@
     {
      "date": "2027-01-01",
      "valeur": 5
+    },
+    {
+     "date": "2027-01-02",
+     "valeur": 5
     }
    ],
    "videos": [
+    {
+     "id": "18151693909593170",
+     "titre": "Ta pression de pneus, tu la vérifies à chaque sortie ? 🚵 Dis-nous en commentaire : toujour",
+     "date": "2027-01-01",
+     "heure": "19:00",
+     "format": "Image",
+     "likes": 0,
+     "commentaires": 0,
+     "vues": 6,
+     "portee": 3,
+     "partages": 0,
+     "enregistrements": 0
+    },
     {
      "id": "18657757360002333",
      "titre": "Ton VTT te tape dans les bras en descente ? 🤔\n\nFourche trop dure, manque de grip ou rebond",
@@ -33,11 +50,11 @@
      "format": "Reel",
      "likes": 0,
      "commentaires": 0,
-     "vues": 13,
-     "portee": 14,
+     "vues": 16,
+     "portee": 17,
      "partages": 0,
      "enregistrements": 0,
-     "duree_moy_ms": 3067
+     "duree_moy_ms": 2800
     },
     {
      "id": "18122839484092868",
@@ -60,11 +77,11 @@
      "format": "Reel",
      "likes": 3,
      "commentaires": 0,
-     "vues": 235,
+     "vues": 236,
      "portee": 201,
      "partages": 2,
      "enregistrements": 1,
-     "duree_moy_ms": 3882
+     "duree_moy_ms": 3880
     },
     {
      "id": "18136579867893762",
@@ -321,6 +338,14 @@
      "interactions": 0,
      "visites": 0,
      "clics": 0
+    },
+    {
+     "date": "2027-01-01",
+     "vues": 10,
+     "portee": 7,
+     "interactions": 0,
+     "visites": 0,
+     "clics": 0
     }
    ]
   },
@@ -341,20 +366,13 @@
     {
      "date": "2027-01-01",
      "valeur": 4
+    },
+    {
+     "date": "2027-01-02",
+     "valeur": 4
     }
    ],
    "videos": [
-    {
-     "id": "2263654647828014",
-     "titre": "Ton VTT te tape dans les bras en descente ? 🤔\n\nFourche trop dure, manque de grip ou rebond",
-     "date": "2026-12-31",
-     "heure": "12:31",
-     "format": "Reel",
-     "likes": 0,
-     "commentaires": 0,
-     "vues": 156,
-     "duree_moy_ms": 2544
-    },
     {
      "id": "2579086905949301",
      "titre": "Quel est le sentier que tu rêves de découvrir près de chez toi ? 🗺️\nDis-nous ta région et ",
@@ -363,30 +381,18 @@
      "format": "Reel",
      "likes": 0,
      "commentaires": 0,
-     "vues": 278,
-     "duree_moy_ms": 2453
+     "vues": 281,
+     "duree_moy_ms": 2461
     },
     {
-     "id": "1130467500012682",
-     "titre": "Et si une seule appli suffisait pour tes sorties VTT ? 🤘\nDécouvre la nouvelle interface de",
-     "date": "2026-12-27",
-     "heure": "18:30",
-     "format": "Reel",
+     "id": "122104936767600568",
+     "titre": "Ta pression de pneus, tu la vérifies à chaque sortie ? Dis-nous en commentaire : toujours,",
+     "date": "2027-01-01",
+     "heure": "18:00",
+     "format": "Image",
      "likes": 0,
      "commentaires": 0,
-     "vues": 260,
-     "duree_moy_ms": 2850
-    },
-    {
-     "id": "2397277207738541",
-     "titre": "🎄 Joyeux Noël à tous les riders !\n\nCette année, une nouvelle aventure se prépare…\n\n🚵 MTB E",
-     "date": "2026-12-25",
-     "heure": "18:30",
-     "format": "Reel",
-     "likes": 0,
-     "commentaires": 0,
-     "vues": 228,
-     "duree_moy_ms": 1690
+     "vues": 2
     },
     {
      "id": "122102600337600568",
@@ -396,7 +402,7 @@
      "format": "Image",
      "likes": 0,
      "commentaires": 0,
-     "vues": 12
+     "vues": 13
     }
    ],
    "jours": [
@@ -456,9 +462,15 @@
     },
     {
      "date": "2026-12-31",
-     "vues": 230,
-     "interactions": 2,
+     "vues": 231,
+     "interactions": 3,
      "visites": 6
+    },
+    {
+     "date": "2027-01-01",
+     "vues": 65,
+     "interactions": 4,
+     "visites": 7
     }
    ]
   },
